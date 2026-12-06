@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="it">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizza Percoto · al taglio, tonda e kebab · Via Aquileia 45</title>
+<meta name="description" content="Pizza al taglio, pizza tonda e kebab a Percoto, in Via Aquileia 45. Prepara l'ordine dal telefono e chiama per ritiro o consegna a domicilio.">
+<meta name="theme-color" content="#acd34b">
+<link rel="preload" href="../caratteri/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="../caratteri/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/json" id="locale">{"nome":"Pizza Percoto","chiave":"percoto-maps-20261018","telefono":"+390432686917","orari":{"2":[["11:30","14:00"],["17:30","22:00"]],"3":[["11:30","14:00"],["17:30","22:00"]],"4":[["11:30","14:00"],["17:30","22:00"]],"5":[["11:30","14:00"],["17:30","22:30"]],"6":[["11:30","14:00"],["17:30","22:30"]],"0":[["17:30","22:00"]]}}</script>
+<style>
+@font-face{font-family:"Barlow Condensed";src:url(../caratteri/barlow-condensed-700.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(../caratteri/barlow-condensed-800.ttf) format("truetype");font-weight:800;font-display:swap}
+@font-face{font-family:"Inter Tight";src:url(../caratteri/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{
+ --verde:#acd34b;--verde-2:#cce58b;--bosco:#0b3d22;--bosco-2:#062a16;--crema:#f4faee;--carta:#fafcf6;
+ --inchiostro:#0c1f14;--tenue:#4f6657;--linea:rgba(12,31,20,.12);--acciaio:#d9d4ce;--ok:#21a25b;
+ --r:18px;--ombra:0 18px 40px -18px rgba(6,42,22,.45);--molla:cubic-bezier(.2,.9,.25,1.15);--dolce:cubic-bezier(.2,.8,.2,1);
+ color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:132px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--carta);color:var(--inchiostro);font:400 16px/1.5 "Inter Tight",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.giro{width:min(1180px,100% - 32px);margin-inline:auto}
+.salta{position:absolute;left:-999px}.salta:focus{left:16px;top:16px;z-index:99;background:#fff;padding:10px 14px;border-radius:10px}
+:focus-visible{outline:3px solid var(--bosco);outline-offset:3px;border-radius:8px}
+
+/* testata */
+.testata{position:sticky;top:0;z-index:30;transition:background .35s var(--dolce),box-shadow .35s}
+.testata .giro{display:flex;align-items:center;gap:12px;height:68px;transition:height .35s var(--dolce)}
+.testata.scorre{background:rgba(250,252,246,.82);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 1px 0 var(--linea)}
+.testata.scorre .giro{height:56px}
+.marchio{font-weight:850;letter-spacing:-.04em;font-size:20px;text-decoration:none;line-height:1;text-transform:uppercase}
+.marchio span{color:var(--bosco)}
+.testata:not(.scorre) .marchio span{color:var(--crema)}
+.stato{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(12,31,20,.06);white-space:nowrap}
+.stato i{width:8px;height:8px;border-radius:50%;background:#b8a79c;flex:none}
+.stato.aperto i{background:var(--ok);box-shadow:0 0 0 0 rgba(33,162,91,.5);animation:pulsa 2.2s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(33,162,91,0)}100%{box-shadow:0 0 0 0 rgba(33,162,91,0)}}
+.testata .stato{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:99px;border:0;font-weight:700;font-size:15px;text-decoration:none;position:relative;overflow:hidden;transition:transform .25s var(--molla),background .25s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.97)}
+.btn.scuro{background:var(--inchiostro);color:var(--crema)}
+.btn.chiaro{background:var(--crema);color:var(--inchiostro)}
+.btn.vuoto{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.testata .btn{min-height:40px;padding:0 16px;font-size:14px}
+@media (max-width:640px){.testata .btn{display:none}.marchio{font-size:18px}}
+
+/* apertura */
+.apertura{background:var(--verde);color:var(--inchiostro);margin-top:-68px;padding:120px 0 0;position:relative;overflow:hidden;isolation:isolate}
+.apertura .giro{display:grid;gap:28px}
+.occhiello{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.titolone{margin:0;font-weight:850;font-size:clamp(64px,min(17vw,19vh),176px);line-height:.86;letter-spacing:-.06em;text-transform:uppercase}
+.titolone .verso{display:block;overflow:hidden;padding-bottom:.04em}
+.titolone .verso>span{display:block;transform:translateY(105%);animation:sali .9s var(--dolce) forwards;animation-delay:calc(.12s + var(--i) * .1s)}
+.titolone .verso:nth-child(2)>span{color:var(--bosco)}
+.titolone .verso:nth-child(3)>span{color:var(--bosco)}
+@keyframes sali{to{transform:none}}
+.apertura p.sotto{max-width:34ch;font-size:clamp(17px,2.2vw,20px);font-weight:500;margin:0;opacity:0;animation:appari .8s .55s var(--dolce) forwards}
+.azioni{display:flex;flex-wrap:wrap;gap:10px;opacity:0;animation:appari .8s .7s var(--dolce) forwards}
+@keyframes appari{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vetrina{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:10px;margin-top:20px;padding-bottom:28px}
+.vetrina figure{margin:0;border-radius:var(--r);overflow:hidden;background:var(--bosco);box-shadow:var(--ombra);aspect-ratio:4/5;opacity:0;animation:appari 1s var(--dolce) forwards;animation-delay:calc(.8s + var(--i) * .12s)}
+.vetrina figure:first-child{aspect-ratio:auto;grid-row:span 1}
+.vetrina img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+@supports (animation-timeline:view()){
+ .vetrina img{animation:deriva linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes deriva{from{transform:scale(1.12) translateY(-4%)}to{transform:scale(1.12) translateY(4%)}}
+}
+.banco-vetro{height:22px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12));border-top:1px solid rgba(255,255,255,.7);margin-top:-6px}
+.banco-legno{height:36px;background:repeating-linear-gradient(90deg,var(--bosco) 0 46px,var(--bosco-2) 46px 48px)}
+@media (min-width:900px){
+ .apertura{padding-top:150px}
+ .apertura .giro{grid-template-columns:1.1fr 1fr;align-items:end}
+ .vetrina{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;height:520px;margin:0}
+ .vetrina figure{aspect-ratio:auto}
+ .vetrina figure:first-child{grid-row:span 2}
+}
+
+/* la pizza che gira e si taglia scorrendo */
+.giradisco{position:relative;width:min(84vw,520px);aspect-ratio:1;margin:8px -8vw -60px auto;--p:0}
+.tonda{position:absolute;inset:0;border-radius:50%;filter:drop-shadow(0 26px 30px rgba(6,42,22,.45));transform:rotate(calc(var(--p) * 420deg)) scale(calc(.92 + var(--p) * .16));will-change:transform;animation:arriva 1.1s .5s var(--dolce) backwards}
+@keyframes arriva{from{transform:translateY(40px) rotate(-60deg) scale(.8);opacity:0}}
+.tonda .disegno{width:100%;height:100%;display:block}
+.tagli{position:absolute;inset:0;width:100%;height:100%}
+.tagli line{stroke:#5c190f;stroke-width:.7;stroke-linecap:round;stroke-dasharray:100px;stroke-dashoffset:calc((100 - clamp(0, (var(--p) - .03 - var(--n) * .045) * 520, 100)) * 1px);opacity:.95;filter:drop-shadow(0 0 1px rgba(12,31,20,.5))}
+.rotella{position:absolute;right:4%;top:6%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--acciaio) 0 30%,#9aa0a4 31% 34%,var(--acciaio) 35% 100%);box-shadow:inset 0 0 0 3px #b8bdc1,0 8px 18px -6px rgba(0,0,0,.4);transform:rotate(calc(var(--p) * -900deg));opacity:clamp(0,(var(--p) - .01) * 10,1)}
+.rotella::after{content:"";position:absolute;left:46%;top:46%;width:90%;height:12%;background:var(--bosco);border-radius:6px;transform-origin:0 50%;transform:rotate(calc(var(--p) * 900deg + 35deg))}
+@media (min-width:900px){.giradisco{margin:-40px -60px -80px auto;width:min(560px,56vh)}}
+.apertura{overflow-x:clip}
+
+/* nastro */
+.nastro{background:var(--inchiostro);color:var(--crema);overflow:hidden;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(18px,3vw,26px);padding:14px 0}
+.nastro div{display:inline-flex;gap:28px;padding-right:28px;will-change:transform}
+.nastro b{color:var(--verde)}
+
+/* il tabellone: la lista dei gusti in grande, come la lavagna del banco */
+.forno{padding:64px 0 20px}
+.forno h2{margin:0 0 20px;font-size:clamp(40px,7vw,72px);line-height:.92;letter-spacing:-.05em;font-weight:850;text-transform:uppercase}
+.elenco{list-style:none;margin:30px 0 0;padding:0;border-top:3px solid var(--inchiostro)}
+.elenco li{display:grid;grid-template-columns:40px minmax(0,1fr) 104px;gap:12px;align-items:center;padding:14px 0;border-bottom:3px solid var(--inchiostro);transition:background .3s}
+/* L’hover cambia il colore, senza restringere il testo o spostare le righe. */
+.elenco li>div{min-width:0;overflow-wrap:anywhere}
+.elenco .n{font-weight:850;font-size:14px;letter-spacing:.06em;color:var(--tenue);align-self:start;padding-top:10px}
+.elenco b{display:block;font-size:clamp(30px,8vw,92px);line-height:.9;letter-spacing:-.055em;font-weight:850;text-transform:uppercase}
+.elenco small{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--tenue)}
+.elenco img{display:block;width:100%;height:auto;aspect-ratio:640/440;object-fit:cover;border-radius:4px;background:var(--bosco);transition:transform .5s var(--molla)}
+@media (min-width:760px){.elenco li{grid-template-columns:70px minmax(0,1fr) minmax(200px,26%);padding:20px 0}.elenco small{font-size:16px}}
+@media (hover:hover){.elenco li:hover{background:var(--verde)}.elenco li:hover .n,.elenco li:hover small{color:var(--inchiostro)}.elenco li:hover img{transform:rotate(-3deg) scale(1.06)}}
+
+/* menu */
+.sezione{padding:72px 0}
+.testa-sez{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.testa-sez h2{margin:0;font-size:clamp(40px,7vw,72px);line-height:.92;letter-spacing:-.05em;font-weight:850;text-transform:uppercase}
+.testa-sez p{margin:0;color:var(--tenue);max-width:36ch}
+.esempio{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;background:#e2f3e5;color:var(--bosco);padding:8px 12px;border-radius:10px;margin-bottom:18px}
+.comandi{position:sticky;top:56px;z-index:20;background:var(--carta);padding:10px 0 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-shadow:0 12px 14px -14px rgba(12,31,20,.25)}
+.schede{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;background:rgba(12,31,20,.06);border-radius:99px;width:max-content;max-width:100%}
+.schede::-webkit-scrollbar{display:none}
+.schede a{position:relative;z-index:1;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:99px;white-space:nowrap;transition:color .3s}
+.schede a[aria-current=true]{color:var(--crema)}
+.indicatore{position:absolute;left:0;top:4px;bottom:4px;border-radius:99px;background:var(--inchiostro);transition:transform .45s var(--molla),width .45s var(--molla)}
+.cerca{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:0 14px;min-height:48px;max-width:420px;transition:border-color .2s,box-shadow .2s}
+.cerca:focus-within{border-color:var(--verde);box-shadow:0 0 0 4px rgba(172,211,75,.18)}
+.cerca input{border:0;outline:0;background:none;font:inherit;flex:1;min-width:0}
+.gruppo{padding-top:34px}
+.gruppo h3{display:flex;align-items:baseline;gap:12px;margin:0 0 14px;font-size:26px;letter-spacing:-.03em;text-transform:uppercase;font-weight:850}
+.gruppo h3 small{font-size:13px;font-weight:600;color:var(--tenue);text-transform:none;letter-spacing:0}
+.teglie{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:760px){.teglie{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1080px){.teglie{grid-template-columns:repeat(4,1fr)}}
+.teglia{position:relative;background:#fff;border-radius:var(--r);padding:16px 16px 14px;border:1.5px solid var(--linea);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .3s var(--molla),border-color .25s,box-shadow .3s}
+.teglia:hover{transform:translateY(-4px);box-shadow:var(--ombra)}
+.teglia h4,.riga h4{margin:0;font-size:17px;letter-spacing:-.02em;font-weight:750}
+.teglia p,.riga p{margin:0;font-size:13.5px;color:var(--tenue);line-height:1.35}
+.teglia .piede{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px}
+.prezzo{font-weight:800;font-variant-numeric:tabular-nums}
+.prezzo small{font-weight:600;color:var(--tenue);font-size:12px}
+.righe{display:grid;gap:0;border-top:1.5px solid var(--linea)}
+@media (min-width:900px){.righe{grid-template-columns:1fr 1fr;column-gap:40px}}
+.riga{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center;padding:14px 4px;border-bottom:1.5px solid var(--linea);transition:background .25s}
+.scelto{border-color:var(--verde)!important}
+.riga.scelto{background:linear-gradient(90deg,rgba(172,211,75,.1),transparent)}
+.piu{position:relative;width:44px;height:44px;border-radius:50%;border:0;background:var(--inchiostro);color:var(--crema);font-size:22px;font-weight:600;display:grid;place-items:center;transition:transform .35s var(--molla),background .25s}
+.piu:active{transform:scale(.9)}
+.scelto .piu{background:var(--verde);color:var(--inchiostro)}
+.qta{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:var(--bosco);color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--molla)}
+.scelto .qta{transform:scale(1)}
+.vuoto-msg{padding:28px 0;color:var(--tenue)}
+.vuoto-msg button{background:none;border:0;text-decoration:underline;font-weight:700}
+
+/* orari e dove */
+.info{display:grid;gap:14px}
+@media (min-width:900px){.info{grid-template-columns:1fr 1fr}}
+.scheda{background:#fff;border:1.5px solid var(--linea);border-radius:var(--r);padding:24px;overflow:hidden}
+.scheda h3{margin:0 0 14px;font-size:22px;text-transform:uppercase;letter-spacing:-.03em;font-weight:850}
+.orari{list-style:none;margin:0;padding:0}
+.orari li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.orari li:last-child{border:0}
+.orari li span:last-child{font-variant-numeric:tabular-nums;text-align:right}
+.orari li.oggi{font-weight:800;color:var(--bosco)}
+.orari li.oggi span:first-child::after{content:" · oggi";font-weight:600}
+.scheda.foto{padding:0;min-height:260px;position:relative}
+.scheda.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scheda.foto span{position:absolute;left:14px;bottom:14px;background:rgba(12,31,20,.75);color:var(--crema);font-size:12px;padding:6px 10px;border-radius:8px;backdrop-filter:blur(6px)}
+.indirizzo{font-size:30px;line-height:1.05;letter-spacing:-.04em;font-weight:850;margin:0 0 6px}
+.scheda .azioni{opacity:1;animation:none;margin-top:18px}
+.scheda.dove{display:flex;flex-direction:column;background:var(--verde);border-color:transparent}
+.scheda.dove .indirizzo{font-size:clamp(44px,5.4vw,72px);line-height:.92;letter-spacing:-.05em;font-weight:850;text-transform:uppercase;margin:6px 0 10px}
+.scheda.dove .azioni{margin-top:auto;padding-top:24px}
+.scheda.dove .btn.vuoto{color:var(--inchiostro)}
+
+
+/* identità Percoto: spigoli vivi, blocchi scuri, prezzi grandi */
+.teglia{background:var(--bosco);color:var(--crema);border:0;border-radius:4px;min-height:170px}
+.teglia h4{font-size:20px;font-weight:850;text-transform:uppercase;letter-spacing:-.03em}
+.teglia p{color:rgba(244,250,238,.74)}
+.teglia .prezzo{font-size:30px;letter-spacing:-.04em;color:var(--verde-2)}
+.teglia .prezzo small{color:rgba(244,250,238,.7);font-size:12px;letter-spacing:0}
+.teglia .piu{background:var(--verde);color:var(--inchiostro)}
+.teglia .qta{background:var(--crema);color:var(--bosco)}
+.teglia.scelto{outline:3px solid var(--verde-2);outline-offset:-3px}
+.righe{border-top:3px solid var(--inchiostro)}
+.riga h4{font-size:19px;font-weight:850;text-transform:uppercase;letter-spacing:-.03em}
+.riga .prezzo{font-size:20px;letter-spacing:-.03em}
+.scheda{border-radius:4px}
+.scheda:not(.dove):not(.foto){background:var(--bosco);color:var(--crema);border-color:transparent}
+.scheda:not(.dove) .orari li{border-color:rgba(244,250,238,.18)}
+.scheda:not(.dove) .orari li.oggi{color:var(--verde-2)}
+
+/* comparse */
+[data-rivela]{opacity:0;transform:translateY(18px);transition:opacity .6s var(--dolce),transform .6s var(--dolce)}
+[data-rivela].visto{opacity:1;transform:none}
+
+/* il vassoio dell'ordine */
+.vassoio{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(560px,100% - 20px)}
+.barra{display:flex;align-items:center;gap:6px;padding:6px;border-radius:22px;background:rgba(12,31,20,.92);color:var(--crema);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 20px 40px -16px rgba(12,31,20,.6)}
+.barra a,.barra button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;border:0;background:none;color:inherit;text-decoration:none;font-weight:700;font-size:15px}
+.barra .chiama{background:var(--verde);color:var(--inchiostro)}
+.barra .riepilogo{display:none;justify-content:flex-start;padding:0 14px;text-align:left}
+.riepilogo b{display:block;font-size:15px}.riepilogo small{display:block;font-size:12.5px;opacity:.75;font-weight:500}
+.vassoio.pieno .rapido{display:none}.vassoio.pieno .riepilogo{display:flex;flex:2}
+.vassoio.urto .barra{animation:urto .45s var(--molla)}
+@keyframes urto{40%{transform:scale(1.04)}}
+.foglio{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:var(--carta);color:var(--inchiostro);border-radius:24px;padding:20px;box-shadow:0 30px 60px -20px rgba(12,31,20,.55);transform:translateY(16px) scale(.98);opacity:0;visibility:hidden;transition:transform .45s var(--molla),opacity .3s,visibility 0s .45s;max-height:min(70vh,560px);overflow:auto}
+.vassoio.aperto .foglio{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--molla),opacity .3s}
+.foglio h3{margin:0 0 4px;font-size:22px;text-transform:uppercase;letter-spacing:-.03em;font-weight:850}
+.foglio .nota{margin:0 0 12px;color:var(--tenue);font-size:13.5px}
+.foglio ul{list-style:none;margin:0;padding:0}
+.foglio li{display:grid;grid-template-columns:1fr auto 74px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--linea)}
+.foglio .nome{font-weight:700;font-size:17px}
+.passo{display:flex;align-items:center;gap:6px}
+.passo button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--linea);background:#fff;font-weight:700}
+.passo b{min-width:20px;text-align:center}
+.foglio li .prezzo{text-align:right}
+.foglio .totale{display:flex;justify-content:space-between;font-size:20px;font-weight:850;padding:14px 0}
+.foglio .azioni{opacity:1;animation:none}
+.foglio .azioni .btn{flex:1}
+.foglio .piccoli{display:flex;gap:14px;justify-content:center;margin-top:10px}
+.foglio .piccoli button{background:none;border:0;font-size:13.5px;font-weight:600;color:var(--tenue);text-decoration:underline}
+
+.volo{position:fixed;z-index:60;width:34px;height:34px;pointer-events:none;background:var(--verde);clip-path:polygon(50% 100%,0 0,100% 0);border-top:6px solid #e9c48a;filter:drop-shadow(0 6px 8px rgba(12,31,20,.35))}
+.volo::after{content:"";position:absolute;left:30%;top:30%;width:22%;height:22%;border-radius:50%;background:#b8321c;box-shadow:8px 4px 0 #b8321c}
+footer{background:var(--inchiostro);color:rgba(244,250,238,.72);padding:40px 0 130px;font-size:13.5px}
+footer strong{color:var(--crema);font-size:22px;letter-spacing:-.04em;text-transform:uppercase;display:block;margin-bottom:8px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.titolone .verso>span{transform:none}.apertura p.sotto,.azioni,.vetrina figure,[data-rivela]{opacity:1;transform:none}}
+.nota-illustrazioni{font:inherit;font-size:14px;line-height:1.5;max-width:48ch;margin:0 0 20px;color:var(--inchiostro)}
+
+/* Listino fotografato: misure distinte, lista e ricerca condivise. */
+.vocePercoto{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:16px 4px;border-bottom:1.5px solid var(--linea)}
+.vocePercoto{animation:appari .5s var(--dolce) both;transition:background .25s,padding-left .25s var(--molla)}.vocePercoto:nth-child(2){animation-delay:.04s}.vocePercoto:nth-child(3){animation-delay:.08s}.vocePercoto:nth-child(4){animation-delay:.12s}.vocePercoto:nth-child(n+5){animation-delay:.16s}@media (hover:hover){.vocePercoto:hover{background:rgba(112,197,44,.12)}}
+.vocePercoto h4{margin:0;font-size:17px;font-weight:750;letter-spacing:-.02em}
+.vocePercoto p{margin:4px 0 0;font-size:13.5px;color:var(--tenue);line-height:1.4;overflow-wrap:anywhere}
+.misurePercoto{display:flex;gap:7px;align-items:center}
+.misurePercoto>span{position:relative}
+.misuraPercoto.piu{width:auto;min-width:64px;min-height:52px;height:auto;padding:8px;font-size:14px;border-radius:8px;display:flex;flex-direction:column;gap:2px;background:var(--verde);color:var(--inchiostro)}
+.misuraPercoto small{font-size:10px;font-weight:650;text-transform:uppercase}
+@media(max-width:550px){.vocePercoto{grid-template-columns:minmax(0,1fr)}.misurePercoto{justify-content:flex-end}.gruppo h3{flex-wrap:wrap}}
+
+/* Banco di paese: carattere da insegna e listino a muro (direzione artistica Percoto) */
+:root{--arancio:#e8761e;--rosso:#c63a22;--insegna:"Barlow Condensed","Arial Narrow",Impact,sans-serif}
+.titolone,.marchio,.forno h2,.elenco b,.testa-sez h2,.gruppo h3,.scheda h3,.scheda.dove .indirizzo,.teglia h4,.riga h4,.foglio h3,.foglio .totale,footer strong,.occhiello{font-family:var(--insegna);font-weight:800}
+.titolone{letter-spacing:-.01em;line-height:.88;font-size:clamp(84px,min(23vw,25vh),232px)}
+.marchio{letter-spacing:.01em;font-size:25px}
+.forno h2,.testa-sez h2,.scheda.dove .indirizzo{letter-spacing:0;line-height:.94}
+.elenco b{letter-spacing:0;line-height:.92}
+.gruppo h3,.scheda h3,.teglia h4,.riga h4,.foglio h3,footer strong{letter-spacing:.02em}
+.occhiello{letter-spacing:.22em;font-weight:700}
+.apertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--rosso) 0 33.4%,var(--arancio) 0 66.7%,var(--bosco) 0);z-index:2}
+.gruppo h3{border-bottom:3px solid var(--bosco);padding-bottom:6px;font-size:32px}
+.gruppo h3 small{font-family:"Inter Tight",sans-serif;letter-spacing:0;text-transform:none;font-weight:600;color:var(--tenue)}
+.vocePercoto{background-image:radial-gradient(circle,rgba(12,31,20,.35) 1.2px,transparent 1.5px);background-size:9px 4px;background-repeat:repeat-x;background-position:0 calc(100% - 1px);border-bottom:0;padding:15px 4px 17px}
+.vocePercoto h4{font-family:var(--insegna);font-size:24px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;line-height:1}
+.misuraPercoto.piu{background:var(--bosco);color:var(--crema);border-radius:6px;font-family:var(--insegna);font-size:19px;font-weight:700}
+.misuraPercoto.piu small{font-family:"Inter Tight",sans-serif;color:var(--verde-2)}
+.prezzo{font-family:var(--insegna);font-weight:800;font-size:1.15em;color:var(--rosso)}
+.teglia .prezzo,.foglio li .prezzo{color:inherit}
+@media (hover:hover){.vocePercoto:hover{background-color:rgba(232,118,30,.12)}}
+@media(max-width:480px){.marchio{font-size:21px}.testata .stato{font-size:12px;padding:6px 10px}}
+@media(max-width:550px){.titolone{font-size:clamp(76px,26vw,140px)}.vocePercoto h4{font-size:22px}}
+
+/* Composizione su misura: insegna, piatto e listino. */
+.giro{width:min(1240px,100% - 48px)}
+.testata{background:var(--verde);border-bottom:1px solid #0b3d2225}
+.testata .giro{height:76px}.testata:not(.scorre) .marchio span{color:var(--bosco)}
+.marchio{font-size:28px}.stato{font-size:12px;background:transparent;border:1px solid #0b3d2230}
+.apertura{margin-top:0;padding:58px 0 64px}
+.apertura .giro{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:28px}
+.apertura-testo{position:relative;z-index:2;display:grid;gap:24px}
+.occhiello{font:500 13px/1.5 "Inter Tight",sans-serif;letter-spacing:0;text-transform:none;margin:0}
+.titolone{font-size:clamp(84px,11.7vw,168px);line-height:.87;letter-spacing:-.015em}
+.titolone .verso{padding-bottom:.07em;margin-bottom:-.04em}
+.apertura p.sotto{font-size:17px;line-height:1.65;max-width:39ch}
+.btn{border-radius:6px;min-height:50px;font-size:14px;padding-inline:22px}
+.apertura .btn.scuro{background:var(--bosco)}
+.apertura-grafica{position:relative;min-width:0;padding:52px 0 28px;isolation:isolate}
+.apertura-grafica::before{content:"";position:absolute;inset:4% 0 0;border:1px solid #0b3d2230;border-radius:50%;z-index:-1}
+.apertura-grafica::after{content:"Pizza Percoto";display:block;text-align:center;margin-top:28px;font:700 15px/1.4 var(--insegna);letter-spacing:.18em;text-transform:uppercase;color:var(--bosco)}
+.grafica-nota{display:block;text-align:center;font-size:12px;margin-bottom:20px;color:var(--bosco)}
+.giradisco{width:94%;max-width:490px;margin:0 auto;aspect-ratio:1}
+.tonda{filter:drop-shadow(0 18px 15px #0b3d2235);transform:rotate(calc(var(--p) * 24deg));animation:appari 1s .25s both}
+.rotella,.tagli,.banco-vetro,.banco-legno{display:none}
+.apertura::after{height:6px}.nastro{font-size:17px;padding:17px 0;background:var(--bosco)}
+.forno{padding:80px 0 28px}.forno h2{font-size:clamp(42px,6vw,76px);max-width:15ch}
+.nota-illustrazioni{color:var(--tenue);font-size:14px}
+.elenco{margin-top:32px;border-top:1px solid var(--linea)}
+.elenco li{grid-template-columns:28px minmax(0,1fr) 150px;border-bottom:1px solid var(--linea);padding:18px 0;gap:20px}
+.elenco .n{font-size:22px;color:var(--rosso);padding-top:0;align-self:center}
+.elenco b{font-size:clamp(32px,4vw,55px);line-height:1.05}.elenco b a{text-decoration:none}.elenco b a::after{content:"";position:absolute;inset:0}.elenco li{position:relative}
+.elenco small{font-weight:400;font-size:14px}.elenco img{aspect-ratio:1.6;box-shadow:none;border-radius:3px}
+.testa-sez h2{font-size:clamp(48px,7vw,88px)}.testa-sez p{font-size:15px;line-height:1.6}
+.comandi{gap:12px;padding-block:14px}.schede{border-radius:6px;background:#e9efdf}.schede a,.indicatore{border-radius:4px}.cerca{border-radius:6px;font-size:15px}
+.righe{border-top:0;column-gap:44px}.vocePercoto{padding:20px 0;background-image:none;border-bottom:1px solid var(--linea);grid-template-columns:minmax(0,1fr) auto}
+.vocePercoto h4{font-size:24px;letter-spacing:0;line-height:1.1}.vocePercoto p{font-size:13px;line-height:1.5;margin-top:5px;max-width:32ch}
+.misuraPercoto.piu{background:transparent;color:var(--bosco);border:1px solid #0b3d2235;font-size:21px;min-width:64px;min-height:58px;border-radius:4px}
+.misuraPercoto.piu small{color:var(--tenue);font-size:10px}.misuraPercoto.piu:hover,.scelto .misuraPercoto.piu{background:var(--bosco);color:var(--crema)}
+.misuraPercoto.piu:hover small,.scelto .misuraPercoto.piu small{color:var(--verde-2)}
+.scheda{padding:32px}.scheda h3{font-size:30px}.scheda.dove{background:var(--verde-2)}
+.barra{border-radius:10px;padding:5px;box-shadow:0 8px 32px #0b3d2225}.barra a,.barra button{border-radius:6px;font-size:14px}
+@media(max-width:899px){.apertura .giro{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.apertura{padding-top:40px}.titolone{font-size:clamp(84px,13vw,118px)}.giradisco{width:100%}.apertura-grafica{padding-top:35px}.grafica-nota{font-size:11px}.elenco li{grid-template-columns:24px minmax(0,1fr) 120px}}
+@media(max-width:600px){.giro{width:calc(100% - 40px)}.testata .giro{height:66px}.marchio{font-size:24px}.testata .stato{font-size:11px;padding:6px 8px}.apertura{padding:32px 0 34px}.apertura .giro{grid-template-columns:minmax(0,1fr);gap:20px}.apertura-testo{gap:20px}.titolone{font-size:clamp(84px,26vw,142px)}.apertura p.sotto{font-size:16px;max-width:34ch}.apertura .azioni{gap:8px}.apertura .btn{padding-inline:16px;font-size:13px}.apertura-grafica{width:min(100%,360px);margin:auto;padding-top:24px}.giradisco{width:86%}.apertura-grafica::after{margin-top:18px}.grafica-nota{margin-bottom:14px}.forno{padding-top:48px}.elenco li{grid-template-columns:18px minmax(0,1fr) 86px;gap:12px;padding-block:18px}.elenco b{font-size:31px}.elenco small{font-size:12px}.sezione{padding-block:52px}.vocePercoto{grid-template-columns:minmax(0,1fr);gap:12px}.misurePercoto{justify-content:flex-start}.gruppo h3{font-size:28px;gap:8px}.scheda{padding:24px}.foglio{padding:18px}.cerca input{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.tonda{transform:none;animation:none}.apertura-grafica *{will-change:auto}}
+
+/* Il titolo resta su tre righe anche dopo il caricamento del font locale. */
+.titolone{font-size:clamp(64px,10vw,142px)}.titolone .verso{white-space:nowrap}
+html{scroll-padding-top:210px}.marchio{white-space:nowrap}
+.testata .stato{min-width:0;flex-shrink:1}.testata .stato>span{white-space:normal;text-align:right}.marchio{flex-shrink:0}
+@media(max-width:600px){.titolone{font-size:clamp(64px,23vw,126px)}.testata .stato{gap:5px;line-height:1.3}.testata .stato i{flex:none}}
+/* Riscontri da banco: movimento breve, nessuno spostamento del listino. */
+.misuraPercoto.piu{transition:background .2s,color .2s,border-color .2s}
+.elenco img{transition:transform .35s var(--dolce)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.elenco li:hover img,.elenco li:focus-within img{transform:translateX(-6px) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.elenco img{transform:none!important}}
+</style>
+</head>
+<body>
+<a class="salta" href="#menu">Vai al menu</a>
+<header class="testata" data-testata>
+ <div class="giro">
+  <a class="marchio" href="#">Pizza <span>Percoto</span></a>
+  <span class="stato" data-stato-box><i></i><span data-stato>Orari</span></span>
+  <a class="btn scuro" href="tel:+390432686917">Chiama</a>
+ </div>
+</header>
+
+<main>
+<section class="apertura">
+ <div class="giro">
+  <div class="apertura-testo">
+   <p class="occhiello">Pizzeria · Via Aquileia 45 · Percoto</p>
+   <h1 class="titolone" aria-label="Al taglio, tonda, kebab">
+    <span class="verso"><span style="--i:0">Al taglio.</span></span>
+    <span class="verso"><span style="--i:1">Tonda.</span></span>
+    <span class="verso"><span style="--i:2">Kebab.</span></span>
+   </h1>
+
+   <p class="sotto">Guarda cosa c'è in teglia, segnati cosa vuoi e chiamaci. Ritiri al banco o chiedi la consegna a domicilio.</p>
+   <div class="azioni">
+    <a class="btn scuro" href="#menu">Prepara l'ordine</a>
+    <a class="btn vuoto" href="tel:+390432686917">0432 686917</a>
+   </div>
+
+  </div>
+  <div class="apertura-grafica"><span class="grafica-nota">La tonda, illustrata</span>
+   <div class="giradisco" data-scorre aria-hidden="true">
+    <div class="tonda">
+     <img class="disegno" src="../grafica-pizza.svg" alt="" width="600" height="600" fetchpriority="high">
+     <svg viewBox="0 0 100 100" class="tagli" style="position:absolute;inset:0"><line pathLength="100" x1="50" y1="2" x2="50" y2="98" style="--n:0"/><line pathLength="100" x1="2" y1="50" x2="98" y2="50" style="--n:1"/><line pathLength="100" x1="16" y1="16" x2="84" y2="84" style="--n:2"/><line pathLength="100" x1="84" y1="16" x2="16" y2="84" style="--n:3"/></svg>
+    </div>
+    <span class="rotella"></span>
+   </div>
+  </div>
+ </div>
+ <div class="banco-vetro" aria-hidden="true"></div>
+ <div class="banco-legno" aria-hidden="true"></div>
+</section>
+
+<div class="nastro" aria-hidden="true"><div data-nastro>
+ <span>Al taglio</span><b>/</b><span>Tonde</span><b>/</b><span>Kebab</span><b>/</b><span>Asporto e consegne</span><b>/</b><span>Via Aquileia 45</span><b>/</b>
+ <span>Al taglio</span><b>/</b><span>Tonde</span><b>/</b><span>Kebab</span><b>/</b><span>Asporto e consegne</span><b>/</b><span>Via Aquileia 45</span><b>/</b>
+</div></div>
+
+<section class="forno" aria-labelledby="titolo-forno">
+ <div class="giro"><h2 id="titolo-forno">Dal banco alla tua tavola.</h2><p class="nota-illustrazioni">Al taglio, tonda o kebab: scegli il tuo modo. Immagini illustrative.</p>
+  <ol class="elenco">
+   <li data-rivela><span class="n" aria-hidden="true">↗</span><div><b><a href="#taglio">Al taglio</a></b><small>Un pezzo alla volta, dalla teglia</small></div><img src="illustrazione-teglia.svg" alt="Illustrazione: al taglio" width="640" height="440" loading="lazy" decoding="async"></li>
+   <li data-rivela><span class="n" aria-hidden="true">↗</span><div><b><a href="#tonde">La tonda</a></b><small>Dal forno, da portare via</small></div><img src="illustrazione-margherita.svg" alt="Illustrazione: la tonda" width="640" height="440" loading="lazy" decoding="async"></li>
+   <li data-rivela><span class="n" aria-hidden="true">↗</span><div><b><a href="#tonde">Con la rucola</a></b><small>Fresca, sopra la pizza</small></div><img src="illustrazione-rucola.svg" alt="Illustrazione: con la rucola" width="640" height="440" loading="lazy" decoding="async"></li>
+   <li data-rivela><span class="n" aria-hidden="true">↗</span><div><b><a href="#tonde">Un tocco piccante</a></b><small>Per chi vuole di più</small></div><img src="illustrazione-salamino.svg" alt="Illustrazione: un tocco piccante" width="640" height="440" loading="lazy" decoding="async"></li>
+   <li data-rivela><span class="n" aria-hidden="true">↗</span><div><b><a href="#kebab">Kebab e asporto</a></b><small>Da portare con te o ricevere a casa</small></div><img src="illustrazione-asporto.svg" alt="Illustrazione: kebab e asporto" width="640" height="440" loading="lazy" decoding="async"></li>
+  </ol></div>
+</section>
+
+<section class="sezione giro" id="menu">
+ <div class="testa-sez" data-rivela>
+  <h2>Il banco</h2>
+  <p>Premi + su quello che vuoi. In fondo allo schermo ti resta la lista, così al telefono non devi ricordarti niente.</p>
+ </div>
+ <p class="esempio">Menu dalla foto del locale su Google Maps, consultata il 18/10/2026. Prezzi e disponibilità da confermare al telefono.</p>
+ <div class="comandi">
+  <nav class="schede" data-schede aria-label="Categorie del menu">
+   <span class="indicatore" data-indicatore></span>
+   <a href="#taglio">Tranci</a><a href="#tonde">Tonde</a><a href="#kebab">Kebab</a><a href="#altro">Teglie e altro</a><a href="#bibite">Bibite</a>
+  </nav>
+  <label class="cerca"><span aria-hidden="true">⌕</span><input type="search" data-cerca placeholder="Cerca: diavola, patate, wurstel…" aria-label="Cerca nel menu"></label>
+ </div>
+
+<div class="gruppo" id="taglio" data-gruppo><h3>Tranci</h3><div class="righe"><article class="riga" data-piatto data-id="maps-trancio-margherita" data-nome="Trancio Margherita" data-prezzo="2.5"><div><h4>Trancio Margherita</h4><p>Tranci tagliati in sei spicchi, come indicato sul listino</p></div><span class="prezzo">2,50 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Trancio Margherita">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-trancio-farcito" data-nome="Trancio farcito" data-prezzo="3"><div><h4>Trancio farcito</h4><p>Farcitura da chiedere al banco</p></div><span class="prezzo">3,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Trancio farcito">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-trancio-kebab" data-nome="Trancio kebab" data-prezzo="3"><div><h4>Trancio kebab</h4><p>Tranci tagliati in sei spicchi, come indicato sul listino</p></div><span class="prezzo">3,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Trancio kebab">+<span class="qta" data-qta></span></button></article></div></div>
+<div class="gruppo" id="tonde" data-gruppo><h3>Tonde e calzoni <small>prezzi normale / maxi</small></h3><div class="righe"><article class="vocePercoto" data-voce><div><h4>Marinara</h4><p>Pomodoro, aglio, olio, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-marinara-normale" data-nome="Marinara" data-prezzo="4.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Marinara"><small>normale</small>4,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-marinara-maxi" data-nome="Marinara maxi" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Marinara maxi"><small>maxi</small>10,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Margherita</h4><p>Pomodoro, mozzarella, basilico</p></div><div class="misurePercoto"><span data-piatto data-id="maps-margherita-normale" data-nome="Margherita" data-prezzo="6.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Margherita"><small>normale</small>6,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-margherita-maxi" data-nome="Margherita maxi" data-prezzo="13.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Margherita maxi"><small>maxi</small>13,50 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Romana</h4><p>Pomodoro, mozzarella, acciughe, capperi, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-romana-normale" data-nome="Romana" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Romana"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-romana-maxi" data-nome="Romana maxi" data-prezzo="17.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Romana maxi"><small>maxi</small>17,50 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Diavola</h4><p>Pomodoro, mozzarella, salamino piccante</p></div><div class="misurePercoto"><span data-piatto data-id="maps-diavola-normale" data-nome="Diavola" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Diavola"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-diavola-maxi" data-nome="Diavola maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Diavola maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Chips</h4><p>Pomodoro, mozzarella, patate fritte, würstel</p></div><div class="misurePercoto"><span data-piatto data-id="maps-chips-normale" data-nome="Chips" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Chips"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-chips-maxi" data-nome="Chips maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Chips maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Viennese</h4><p>Pomodoro, mozzarella, würstel</p></div><div class="misurePercoto"><span data-piatto data-id="maps-viennese-normale" data-nome="Viennese" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Viennese"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-viennese-maxi" data-nome="Viennese maxi" data-prezzo="17"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Viennese maxi"><small>maxi</small>17,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Tonno e cipolla</h4><p>Pomodoro, mozzarella, tonno, cipolla, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-tonno-e-cipolla-normale" data-nome="Tonno e cipolla" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Tonno e cipolla"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-tonno-e-cipolla-maxi" data-nome="Tonno e cipolla maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Tonno e cipolla maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Quattro formaggi</h4><p>Pomodoro, mozzarella, gorgonzola, emmenthal, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-quattro-formaggi-normale" data-nome="Quattro formaggi" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Quattro formaggi"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-quattro-formaggi-maxi" data-nome="Quattro formaggi maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Quattro formaggi maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Saporita</h4><p>Pomodoro, mozzarella, gorgonzola, salsiccia, peperoni</p></div><div class="misurePercoto"><span data-piatto data-id="maps-saporita-normale" data-nome="Saporita" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Saporita"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-saporita-maxi" data-nome="Saporita maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Saporita maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Nordica</h4><p>Pomodoro, mozzarella, prosciutto, würstel, salamino piccante</p></div><div class="misurePercoto"><span data-piatto data-id="maps-nordica-normale" data-nome="Nordica" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Nordica"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-nordica-maxi" data-nome="Nordica maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Nordica maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Mari e monti</h4><p>Pomodoro, mozzarella, porcini, gamberetti, rucola</p></div><div class="misurePercoto"><span data-piatto data-id="maps-mari-e-monti-normale" data-nome="Mari e monti" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Mari e monti"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-mari-e-monti-maxi" data-nome="Mari e monti maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Mari e monti maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>San Daniele</h4><p>Pomodoro, mozzarella, prosciutto crudo</p></div><div class="misurePercoto"><span data-piatto data-id="maps-san-daniele-normale" data-nome="San Daniele" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi San Daniele"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-san-daniele-maxi" data-nome="San Daniele maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi San Daniele maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Valtellina</h4><p>Pomodoro, mozzarella, bresaola, rucola, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-valtellina-normale" data-nome="Valtellina" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Valtellina"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-valtellina-maxi" data-nome="Valtellina maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Valtellina maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Panna e speck</h4><p>Pomodoro, mozzarella, panna, speck</p></div><div class="misurePercoto"><span data-piatto data-id="maps-panna-e-speck-normale" data-nome="Panna e speck" data-prezzo="9.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Panna e speck"><small>normale</small>9,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-panna-e-speck-maxi" data-nome="Panna e speck maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Panna e speck maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Boscaiola</h4><p>Pomodoro, mozzarella, speck, porcini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-boscaiola-normale" data-nome="Boscaiola" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Boscaiola"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-boscaiola-maxi" data-nome="Boscaiola maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Boscaiola maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Friulana</h4><p>Pomodoro, mozzarella, salsiccia, pancetta, cipolla, peperoni</p></div><div class="misurePercoto"><span data-piatto data-id="maps-friulana-normale" data-nome="Friulana" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Friulana"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-friulana-maxi" data-nome="Friulana maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Friulana maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Ortolana</h4><p>Pomodoro, mozzarella, melanzane, zucchine, peperoni, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-ortolana-normale" data-nome="Ortolana" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Ortolana"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-ortolana-maxi" data-nome="Ortolana maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Ortolana maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Prosciutto</h4><p>Pomodoro, mozzarella, prosciutto cotto</p></div><div class="misurePercoto"><span data-piatto data-id="maps-prosciutto-normale" data-nome="Prosciutto" data-prezzo="8"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Prosciutto"><small>normale</small>8,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-prosciutto-maxi" data-nome="Prosciutto maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Prosciutto maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Prosciutto e funghi</h4><p>Pomodoro, mozzarella, prosciutto cotto, funghi</p></div><div class="misurePercoto"><span data-piatto data-id="maps-prosciutto-e-funghi-normale" data-nome="Prosciutto e funghi" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Prosciutto e funghi"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-prosciutto-e-funghi-maxi" data-nome="Prosciutto e funghi maxi" data-prezzo="18.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Prosciutto e funghi maxi"><small>maxi</small>18,50 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Carciofini</h4><p>Pomodoro, mozzarella, carciofini, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-carciofini-normale" data-nome="Carciofini" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Carciofini"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-carciofini-maxi" data-nome="Carciofini maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Carciofini maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Parmigiana</h4><p>Pomodoro, mozzarella, melanzane, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-parmigiana-normale" data-nome="Parmigiana" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Parmigiana"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-parmigiana-maxi" data-nome="Parmigiana maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Parmigiana maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Primo amore</h4><p>Pomodoro, mozzarella di bufala, pomodorini, basilico</p></div><div class="misurePercoto"><span data-piatto data-id="maps-primo-amore-normale" data-nome="Primo amore" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Primo amore"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-primo-amore-maxi" data-nome="Primo amore maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Primo amore maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Bufalina</h4><p>Pizza bianca: mozzarella di bufala, pomodorini, basilico</p></div><div class="misurePercoto"><span data-piatto data-id="maps-bufalina-normale" data-nome="Bufalina" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Bufalina"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-bufalina-maxi" data-nome="Bufalina maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Bufalina maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Pizza Percoto</h4><p>Pomodoro, mozzarella di bufala, salamino piccante, porcini, pomodorini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-pizza-percoto-normale" data-nome="Pizza Percoto" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza Percoto"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-pizza-percoto-maxi" data-nome="Pizza Percoto maxi" data-prezzo="21"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza Percoto maxi"><small>maxi</small>21,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Doc</h4><p>Pomodoro, fiordilatte, basilico, origano, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-doc-normale" data-nome="Doc" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Doc"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-doc-maxi" data-nome="Doc maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Doc maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Klara</h4><p>Pomodoro, fiordilatte, olive nere, stracchino, pomodorini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-klara-normale" data-nome="Klara" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Klara"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-klara-maxi" data-nome="Klara maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Klara maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Otto gusti</h4><p>A scelta del pizzaiolo</p></div><div class="misurePercoto"><span data-piatto data-id="maps-otto-gusti-normale" data-nome="Otto gusti" data-prezzo="11"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Otto gusti"><small>normale</small>11,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-otto-gusti-maxi" data-nome="Otto gusti maxi" data-prezzo="22"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Otto gusti maxi"><small>maxi</small>22,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Brie e speck</h4><p>Pomodoro, mozzarella, brie, speck</p></div><div class="misurePercoto"><span data-piatto data-id="maps-brie-e-speck-normale" data-nome="Brie e speck" data-prezzo="9.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Brie e speck"><small>normale</small>9,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-brie-e-speck-maxi" data-nome="Brie e speck maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Brie e speck maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Trevisana</h4><p>Pomodoro, mozzarella, radicchio rosso, salsiccia, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-trevisana-normale" data-nome="Trevisana" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Trevisana"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-trevisana-maxi" data-nome="Trevisana maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Trevisana maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Braccio di ferro</h4><p>Pomodoro, mozzarella, spinaci, ricotta fresca, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-braccio-di-ferro-normale" data-nome="Braccio di ferro" data-prezzo="8"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Braccio di ferro"><small>normale</small>8,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-braccio-di-ferro-maxi" data-nome="Braccio di ferro maxi" data-prezzo="17"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Braccio di ferro maxi"><small>maxi</small>17,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Udinese</h4><p>Pomodoro, mozzarella, ricotta fresca, asparagi, olive nere, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-udinese-normale" data-nome="Udinese" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Udinese"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-udinese-maxi" data-nome="Udinese maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Udinese maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Frico</h4><p>Mozzarella, patate al forno, emmenthal, cipolla, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-frico-normale" data-nome="Frico" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Frico"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-frico-maxi" data-nome="Frico maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Frico maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Biancaneve</h4><p>Mozzarella, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-biancaneve-normale" data-nome="Biancaneve" data-prezzo="6.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Biancaneve"><small>normale</small>6,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-biancaneve-maxi" data-nome="Biancaneve maxi" data-prezzo="13.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Biancaneve maxi"><small>maxi</small>13,50 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Pugliese</h4><p>Pomodoro, mozzarella, cipolla, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-pugliese-normale" data-nome="Pugliese" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pugliese"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-pugliese-maxi" data-nome="Pugliese maxi" data-prezzo="17"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pugliese maxi"><small>maxi</small>17,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Porcini</h4><p>Pomodoro, mozzarella, funghi porcini, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-porcini-normale" data-nome="Porcini" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Porcini"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-porcini-maxi" data-nome="Porcini maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Porcini maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Montanara</h4><p>Pomodoro, mozzarella, panna, funghi, speck, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-montanara-normale" data-nome="Montanara" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Montanara"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-montanara-maxi" data-nome="Montanara maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Montanara maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Brie e zucchine</h4><p>Pomodoro, mozzarella, brie, zucchine</p></div><div class="misurePercoto"><span data-piatto data-id="maps-brie-e-zucchine-normale" data-nome="Brie e zucchine" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Brie e zucchine"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-brie-e-zucchine-maxi" data-nome="Brie e zucchine maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Brie e zucchine maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Funghi</h4><p>Pomodoro, mozzarella, funghi, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-funghi-normale" data-nome="Funghi" data-prezzo="7.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Funghi"><small>normale</small>7,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-funghi-maxi" data-nome="Funghi maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Funghi maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Capricciosa</h4><p>Pomodoro, mozzarella, prosciutto, funghi, carciofini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-capricciosa-normale" data-nome="Capricciosa" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Capricciosa"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-capricciosa-maxi" data-nome="Capricciosa maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Capricciosa maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Quattro Stagioni</h4><p>Pomodoro, mozzarella, prosciutto, funghi, carciofini, olive nere</p></div><div class="misurePercoto"><span data-piatto data-id="maps-quattro-stagioni-normale" data-nome="Quattro Stagioni" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Quattro Stagioni"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-quattro-stagioni-maxi" data-nome="Quattro Stagioni maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Quattro Stagioni maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Carnica</h4><p>Pomodoro, mozzarella, salsiccia, funghi, rucola, grana</p></div><div class="misurePercoto"><span data-piatto data-id="maps-carnica-normale" data-nome="Carnica" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Carnica"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-carnica-maxi" data-nome="Carnica maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Carnica maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Campagnola</h4><p>Pomodoro, mozzarella, gorgonzola, speck, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-campagnola-normale" data-nome="Campagnola" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Campagnola"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-campagnola-maxi" data-nome="Campagnola maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Campagnola maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Carbonara</h4><p>Pomodoro, mozzarella, pancetta, uova</p></div><div class="misurePercoto"><span data-piatto data-id="maps-carbonara-normale" data-nome="Carbonara" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Carbonara"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-carbonara-maxi" data-nome="Carbonara maxi" data-prezzo="17"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Carbonara maxi"><small>maxi</small>17,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Calabrese</h4><p>Pomodoro, acciughe, salamino piccante, olive</p></div><div class="misurePercoto"><span data-piatto data-id="maps-calabrese-normale" data-nome="Calabrese" data-prezzo="9.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Calabrese"><small>normale</small>9,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-calabrese-maxi" data-nome="Calabrese maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Calabrese maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Tonno</h4><p>Pomodoro, mozzarella, tonno</p></div><div class="misurePercoto"><span data-piatto data-id="maps-tonno-normale" data-nome="Tonno" data-prezzo="8"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Tonno"><small>normale</small>8,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-tonno-maxi" data-nome="Tonno maxi" data-prezzo="17"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Tonno maxi"><small>maxi</small>17,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Melissa</h4><p>Pomodoro, mozzarella, gamberetti, zucchine, brie, pomodorini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-melissa-normale" data-nome="Melissa" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Melissa"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-melissa-maxi" data-nome="Melissa maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Melissa maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Gustosa</h4><p>Pomodoro, mozzarella, funghi, speck, scamorza</p></div><div class="misurePercoto"><span data-piatto data-id="maps-gustosa-normale" data-nome="Gustosa" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Gustosa"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-gustosa-maxi" data-nome="Gustosa maxi" data-prezzo="20"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Gustosa maxi"><small>maxi</small>20,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Noce</h4><p>Pomodoro, mozzarella, noci, gorgonzola</p></div><div class="misurePercoto"><span data-piatto data-id="maps-noce-normale" data-nome="Noce" data-prezzo="8"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Noce"><small>normale</small>8,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-noce-maxi" data-nome="Noce maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Noce maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Kevin</h4><p>Pomodoro, mozzarella, prosciutto cotto, panna</p></div><div class="misurePercoto"><span data-piatto data-id="maps-kevin-normale" data-nome="Kevin" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Kevin"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-kevin-maxi" data-nome="Kevin maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Kevin maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Samanta</h4><p>Pomodoro, fiordilatte, peperoni, patate al forno</p></div><div class="misurePercoto"><span data-piatto data-id="maps-samanta-normale" data-nome="Samanta" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Samanta"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-samanta-maxi" data-nome="Samanta maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Samanta maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Raian e Reis</h4><p>Pomodoro, mozzarella, würstel, olive, pomodorini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-raian-e-reis-normale" data-nome="Raian e Reis" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Raian e Reis"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-raian-e-reis-maxi" data-nome="Raian e Reis maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Raian e Reis maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Giulia</h4><p>Pomodoro, prosciutto cotto, ricotta, olio d&#x27;oliva, basilico</p></div><div class="misurePercoto"><span data-piatto data-id="maps-giulia-normale" data-nome="Giulia" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Giulia"><small>normale</small>8,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-giulia-maxi" data-nome="Giulia maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Giulia maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Calzone</h4><p>Pomodoro, mozzarella, prosciutto cotto</p></div><div class="misurePercoto"><span data-piatto data-id="maps-calzone-normale" data-nome="Calzone" data-prezzo="8"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Calzone"><small>prezzo</small>8,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Calzone farcito</h4><p>Pomodoro, mozzarella, prosciutto cotto, funghi</p></div><div class="misurePercoto"><span data-piatto data-id="maps-calzone-farcito-normale" data-nome="Calzone farcito" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Calzone farcito"><small>prezzo</small>8,50 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Calzone Friuli</h4><p>Pomodoro, ricotta fresca, prosciutto</p></div><div class="misurePercoto"><span data-piatto data-id="maps-calzone-friuli-normale" data-nome="Calzone Friuli" data-prezzo="8"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Calzone Friuli"><small>prezzo</small>8,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Calzone Percoto</h4><p>Pomodoro, mozzarella di bufala, salamino piccante, porcini, pomodorini</p></div><div class="misurePercoto"><span data-piatto data-id="maps-calzone-percoto-normale" data-nome="Calzone Percoto" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Calzone Percoto"><small>prezzo</small>10,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Friarielli e salsiccia</h4><p>Mozzarella, friarielli, salsiccia</p></div><div class="misurePercoto"><span data-piatto data-id="maps-friarielli-e-salsiccia-normale" data-nome="Friarielli e salsiccia" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Friarielli e salsiccia"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-friarielli-e-salsiccia-maxi" data-nome="Friarielli e salsiccia maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Friarielli e salsiccia maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Siciliana</h4><p>Pomodoro, mozzarella, acciughe, capperi, olive nere, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-siciliana-normale" data-nome="Siciliana" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Siciliana"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-siciliana-maxi" data-nome="Siciliana maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Siciliana maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Napoletana</h4><p>Pomodoro, mozzarella, acciughe, origano</p></div><div class="misurePercoto"><span data-piatto data-id="maps-napoletana-normale" data-nome="Napoletana" data-prezzo="7.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Napoletana"><small>normale</small>7,50 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-napoletana-maxi" data-nome="Napoletana maxi" data-prezzo="18"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Napoletana maxi"><small>maxi</small>18,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Greca</h4><p>Pomodoro, mozzarella, formaggio greco, pomodorini, olive taggiasche</p></div><div class="misurePercoto"><span data-piatto data-id="maps-greca-normale" data-nome="Greca" data-prezzo="9"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Greca"><small>normale</small>9,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-greca-maxi" data-nome="Greca maxi" data-prezzo="19"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Greca maxi"><small>maxi</small>19,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Pizza kebab</h4><p>Pomodoro, mozzarella, insalata, cipolla, pomodorini, carne di tacchino e pollo, salsa yogurt e piccante</p></div><div class="misurePercoto"><span data-piatto data-id="maps-pizza-kebab-normale" data-nome="Pizza kebab" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza kebab"><small>normale</small>10,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-pizza-kebab-maxi" data-nome="Pizza kebab maxi" data-prezzo="21"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza kebab maxi"><small>maxi</small>21,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Pizza oro verde</h4><p>Pizza bianca: mortadella, burrata, granella di pistacchio</p></div><div class="misurePercoto"><span data-piatto data-id="maps-pizza-oro-verde-normale" data-nome="Pizza oro verde" data-prezzo="11"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza oro verde"><small>normale</small>11,00 €<span class="qta" data-qta></span></button></span><span data-piatto data-id="maps-pizza-oro-verde-maxi" data-nome="Pizza oro verde maxi" data-prezzo="22"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza oro verde maxi"><small>maxi</small>22,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Pizza del giorno</h4><p>A fantasia del pizzaiolo con prodotti freschi di stagione</p></div><div class="misurePercoto"><span data-piatto data-id="maps-pizza-del-giorno-normale" data-nome="Pizza del giorno" data-prezzo="10"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza del giorno"><small>prezzo</small>10,00 €<span class="qta" data-qta></span></button></span></div></article><article class="vocePercoto" data-voce><div><h4>Pizza Nutella</h4><p></p></div><div class="misurePercoto"><span data-piatto data-id="maps-pizza-nutella-normale" data-nome="Pizza Nutella" data-prezzo="8.5"><button class="piu misuraPercoto" data-aggiungi aria-label="Aggiungi Pizza Nutella"><small>prezzo</small>8,50 €<span class="qta" data-qta></span></button></span></div></article></div></div>
+<div class="gruppo" id="kebab" data-gruppo><h3>Kebab</h3><div class="righe"><article class="riga" data-piatto data-id="maps-piatto-kebab" data-nome="Piatto kebab" data-prezzo="8"><div><h4>Piatto kebab</h4><p>Insalata, pomodori, cipolla, patate, salsa yogurt, salsa piccante, carne di pollo e tacchino, focaccia</p></div><span class="prezzo">8,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Piatto kebab">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-panino-kebab" data-nome="Panino kebab" data-prezzo="7.5"><div><h4>Panino kebab</h4><p>Panino fatto con l’impasto della pizza, pomodoro, insalata, cipolla, patate, salsa yogurt, salsa piccante, carne di pollo e tacchino</p></div><span class="prezzo">7,50 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Panino kebab">+<span class="qta" data-qta></span></button></article></div></div>
+<div class="gruppo" id="altro" data-gruppo><h3>Teglie e altro</h3><div class="righe"><article class="riga" data-piatto data-id="maps-teglia-margherita" data-nome="Teglia Margherita" data-prezzo="22"><div><h4>Teglia Margherita</h4><p>50 × 35 cm, altezza 3 cm. Su ordinazione almeno 2 giorni prima</p></div><span class="prezzo">22,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Teglia Margherita">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-teglia-farcita" data-nome="Teglia farcita" data-prezzo="27"><div><h4>Teglia farcita</h4><p>50 × 35 cm, altezza 3 cm. Su ordinazione almeno 2 giorni prima</p></div><span class="prezzo">27,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Teglia farcita">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-patate-fritte" data-nome="Patate fritte" data-prezzo="4"><div><h4>Patate fritte</h4><p></p></div><span class="prezzo">4,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Patate fritte">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-calamari-fritti" data-nome="Calamari fritti" data-prezzo="15"><div><h4>Calamari fritti</h4><p>Solo il venerdì</p></div><span class="prezzo">15,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Calamari fritti">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-focaccia-ripiena" data-nome="Focaccia ripiena" data-prezzo="10"><div><h4>Focaccia ripiena</h4><p>Ripieno da chiedere al locale</p></div><span class="prezzo">10,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Focaccia ripiena">+<span class="qta" data-qta></span></button></article></div></div>
+<div class="gruppo" id="bibite" data-gruppo><h3>Bibite</h3><div class="righe"><article class="riga" data-piatto data-id="maps-acqua-naturale-50-cl" data-nome="Acqua naturale 50 cl" data-prezzo="1.2"><div><h4>Acqua naturale 50 cl</h4><p></p></div><span class="prezzo">1,20 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Acqua naturale 50 cl">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-acqua-frizzante-50-cl" data-nome="Acqua frizzante 50 cl" data-prezzo="1.2"><div><h4>Acqua frizzante 50 cl</h4><p></p></div><span class="prezzo">1,20 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Acqua frizzante 50 cl">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-bibita-in-lattina" data-nome="Bibita in lattina" data-prezzo="2.5"><div><h4>Bibita in lattina</h4><p></p></div><span class="prezzo">2,50 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Bibita in lattina">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-coca-cola-o-fanta-50-cl" data-nome="Coca-Cola o Fanta 50 cl" data-prezzo="3"><div><h4>Coca-Cola o Fanta 50 cl</h4><p></p></div><span class="prezzo">3,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Coca-Cola o Fanta 50 cl">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-birra-33-cl" data-nome="Birra 33 cl" data-prezzo="3"><div><h4>Birra 33 cl</h4><p>Marca da scegliere al locale</p></div><span class="prezzo">3,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Birra 33 cl">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-coca-cola-1-5-l" data-nome="Coca-Cola 1,5 l" data-prezzo="5"><div><h4>Coca-Cola 1,5 l</h4><p></p></div><span class="prezzo">5,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Coca-Cola 1,5 l">+<span class="qta" data-qta></span></button></article><article class="riga" data-piatto data-id="maps-birra-66-cl" data-nome="Birra 66 cl" data-prezzo="5"><div><h4>Birra 66 cl</h4><p>Marca da scegliere al locale</p></div><span class="prezzo">5,00 €</span><button class="piu" data-aggiungi aria-label="Aggiungi Birra 66 cl">+<span class="qta" data-qta></span></button></article></div></div>
+ <p class="esempio">Supplementi da indicare al telefono: bufala +2,50 € normale / +4,00 € maxi; affettati +2,00 € / +4,00 €; integrale su ordinazione +0,50 € / +1,00 €. Non inclusi nel totale della lista.</p>
+ <p class="vuoto-msg" data-vuoto hidden>Niente con questo nome. <button type="button" data-azzera>Mostra tutto il menu</button></p>
+</section>
+
+<section class="sezione giro" id="dove" style="padding-top:20px">
+ <div class="testa-sez" data-rivela><h2>Al banco o a casa tua</h2></div>
+ <div class="info">
+  <div class="scheda" data-rivela style="--i:0">
+   <h3>Orari</h3>
+   <ul class="orari" data-orari-lista></ul>
+   <p class="esempio" style="margin:14px 0 0">Orari d'esempio, da sistemare coi vostri</p>
+  </div>
+  <div class="scheda dove" data-rivela style="--i:1">
+   <h3>Dove</h3>
+   <p class="indirizzo">Via Aquileia 45</p>
+   <p style="margin:0;color:var(--inchiostro);font-weight:600">Percoto · Pavia di Udine (UD)</p>
+   <p style="margin:18px 0 0;line-height:1.5"><strong>Consegne a domicilio, con due auto.</strong><br>Chiama per concordare zona, tempi e costo della consegna.</p>
+   <div class="azioni">
+    <a class="btn scuro" href="https://www.google.com/maps/search/?api=1&query=Pizza+Percoto+Via+Aquileia+45+Percoto" target="_blank" rel="noopener">Indicazioni</a>
+    <a class="btn vuoto" href="tel:+390432686917">0432 686917</a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="giro">
+  <strong>Pizza Percoto</strong>
+  Via Aquileia 45, Percoto · 0432 686917<br>
+  Per gli allergeni chiedete al banco.<br><br>
+  Bozza aggiornata il 18/10/2026: consegne confermate da Mattia; illustrazioni originali. Menu trascritto dalla foto Maps fornita da Mattia (data dello scatto non verificata). Prezzi attuali, orari e recapiti da confermare col locale.
+ </div>
+</footer>
+
+<div class="vassoio" data-vassoio>
+ <div class="foglio" id="ordine" role="dialog" aria-label="Il tuo ordine" tabindex="-1">
+  <h3>Il tuo ordine</h3>
+  <p class="nota">Tienila aperta mentre chiami e leggila così com'è.</p>
+  <ul data-vassoio-lista></ul>
+  <div class="totale"><span>Totale indicativo</span><span data-vassoio-totale></span></div>
+  <div class="azioni"><a class="btn scuro" href="tel:+390432686917">Chiama e leggi l'ordine</a></div>
+  <div class="piccoli"><button type="button" data-copia>Copia</button><button type="button" data-svuota>Svuota</button></div>
+ </div>
+ <div class="barra">
+  <a class="rapido" href="#menu">Menu</a>
+  <a class="rapido" href="https://www.google.com/maps/search/?api=1&query=Pizza+Percoto+Via+Aquileia+45+Percoto" target="_blank" rel="noopener">Indicazioni</a>
+  <button type="button" class="riepilogo" data-vassoio-apri aria-controls="ordine" aria-expanded="false" aria-label="Apri il tuo ordine"><span><b data-vassoio-conta></b><small>Totale <span data-vassoio-totale></span> · tocca per vedere</small></span></button>
+  <a class="chiama" href="tel:+390432686917">Chiama</a>
+ </div>
+</div>
+<script src="../ordine.js" defer></script>
+<script src="../movimento-pizzerie.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><style>
+.ruota,.fetta,.gocc,.cade,.raggi,.scooter,.striscia,.fiamma,.spicchio,.strada{transform-box:fill-box;transform-origin:center}
+.raggi{transform-box:view-box;transform-origin:320px 220px;animation:gira 60s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.fetta{animation:fetta 4s ease-in-out infinite alternate}
+@keyframes fetta{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-9px) rotate(1.5deg)}}
+.gocc{transform-origin:50% 0;animation:gocc 2.4s ease-in-out infinite}
+@keyframes gocc{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1.25)}}
+.cade{animation:cade 5.5s linear infinite;opacity:0}
+@keyframes cade{0%{transform:translateY(-70px) rotate(0);opacity:0}12%{opacity:1}85%{opacity:1}100%{transform:translateY(340px) rotate(220deg);opacity:0}}
+.ruota{animation:gira .7s linear infinite}
+.scooter{animation:scooter .5s ease-in-out infinite alternate}
+@keyframes scooter{from{transform:translateY(0) rotate(0)}to{transform:translateY(-3px) rotate(-.8deg)}}
+.strada{animation:marcia .8s linear infinite}
+@keyframes marcia{to{stroke-dashoffset:-60}}
+.striscia{animation:sale 5s linear infinite}
+@keyframes sale{to{transform:translateY(-80px)}}
+.fiamma{animation:fiamma .9s ease-in-out infinite alternate}
+@keyframes fiamma{from{opacity:.35;transform:scaleY(.85)}to{opacity:1;transform:scaleY(1.1)}}
+.spicchio{animation:spicchio 4.4s ease-in-out infinite}
+@keyframes spicchio{0%,15%{transform:translateY(0) rotate(0)}40%,65%{transform:translateY(-38px) rotate(-2deg)}90%,100%{transform:translateY(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.cade{opacity:0}}
+</style><rect width="640" height="440" fill="#f5d5bd"/><g class="raggi" fill="#fff5df" opacity=".45"><path d="M320 220L1020 220L1011 330Z"/><path d="M320 220L926 570L864 661Z"/><path d="M320 220L670 826L571 874Z"/><path d="M320 220L320 920L210 911Z"/><path d="M320 220L-30 826L-121 764Z"/><path d="M320 220L-286 570L-334 471Z"/><path d="M320 220L-380 220L-371 110Z"/><path d="M320 220L-286 -130L-224 -221Z"/><path d="M320 220L-30 -386L69 -434Z"/><path d="M320 220L320 -480L430 -471Z"/><path d="M320 220L670 -386L761 -324Z"/><path d="M320 220L926 -130L974 -31Z"/></g><ellipse cx="320" cy="398" rx="165" ry="24" fill="#fff5df" stroke="#2a2220" stroke-width="5"/><g class="gocc"><path d="M320 335q-9 26 0 52" fill="none" stroke="#2a2220" stroke-width="19" stroke-linecap="round"/><path d="M320 335q-9 26 0 52" fill="none" stroke="#ffd569" stroke-width="10" stroke-linecap="round"/></g><g class="fetta"><g transform="rotate(0 320 335)"><path d="M320 335L200 125Q320 70 440 125Z" fill="#ffd569" stroke="#2a2220" stroke-width="5" stroke-linejoin="round"/><circle cx="288" cy="190" r="17" fill="#e0472f" stroke="#2a2220" stroke-width="3"/><circle cx="352" cy="212" r="15" fill="#e0472f" stroke="#2a2220" stroke-width="3"/><circle cx="318" cy="150" r="13" fill="#e0472f" stroke="#2a2220" stroke-width="3"/><circle cx="302" cy="265" r="13" fill="#e0472f" stroke="#2a2220" stroke-width="3"/><circle cx="336" cy="288" r="9" fill="#e0472f" stroke="#2a2220" stroke-width="3"/><path d="M200 125Q320 70 440 125" fill="none" stroke="#2a2220" stroke-width="48" stroke-linecap="round"/><path d="M200 125Q320 70 440 125" fill="none" stroke="#e9a95c" stroke-width="38" stroke-linecap="round"/><path d="M0 0q-22-26 4-40q24 18-4 40z" fill="#3b8a4f" stroke="#2a2220" stroke-width="3" stroke-linejoin="round" transform="translate(250 235) rotate(-30) scale(1)"/><path d="M0 0q-22-26 4-40q24 18-4 40z" fill="#3b8a4f" stroke="#2a2220" stroke-width="3" stroke-linejoin="round" transform="translate(380 255) rotate(40) scale(0.9)"/><path d="M0 0q-22-26 4-40q24 18-4 40z" fill="#3b8a4f" stroke="#2a2220" stroke-width="3" stroke-linejoin="round" transform="translate(320 205) rotate(10) scale(0.8)"/></g></g></svg>

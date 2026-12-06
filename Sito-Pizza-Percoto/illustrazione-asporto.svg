@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440"><style>
+.luce,.vap,.mozz,.foglia,.sal,.sem,.vento,.onda,.strada,.ombra,.pizza,.tray,.box,.pane,.spillo{transform-box:fill-box;transform-origin:center}
+.luce{animation:luce 9s ease-in-out infinite alternate}.luce.b{animation-duration:12s;animation-delay:-4s}
+@keyframes luce{from{transform:translate(0,0) scale(1)}to{transform:translate(-14px,10px) scale(1.12)}}
+.vap{animation:vap 3.6s ease-in infinite;opacity:0}
+@keyframes vap{0%{transform:translateY(14px) scaleY(.7);opacity:0}25%{opacity:.75}100%{transform:translateY(-34px) scaleY(1.15);opacity:0}}
+@media (prefers-reduced-motion:reduce){.luce,.vap,.mozz,.foglia,.sal,.sem,.vento,.onda,.strada,.ombra,.pizza,.tray,.box,.pane,.spillo{animation:none!important}.vap{opacity:.45}}
+.pizza{transform-origin:320px 216px;transform-box:view-box;animation:giro 14s ease-in-out infinite alternate}
+@keyframes giro{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+.ombra{animation:ombra 14s ease-in-out infinite alternate}
+@keyframes ombra{from{transform:scale(1)}to{transform:scale(.93);opacity:.08}}
+.mozz{animation:mozz 3.2s ease-in-out infinite}
+@keyframes mozz{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+.foglia{animation:foglia 4.4s ease-in-out infinite}
+@keyframes foglia{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-2px)}}
+.sal{animation:mozz 3.8s ease-in-out infinite}
+.tray{transform-box:view-box;animation:tray 5s ease-in-out infinite alternate}
+@keyframes tray{from{transform:translateY(0)}to{transform:translateY(-8px)}}
+.box{transform-box:view-box;animation:tray 3.4s ease-in-out infinite alternate}.vento{animation:vento 1.6s linear infinite}@keyframes vento{from{transform:translateX(30px);opacity:0}30%{opacity:.8}to{transform:translateX(-50px);opacity:0}}
+</style><rect width="640" height="440" fill="#e2efda"/><circle class="luce" cx="580" cy="35" r="135" fill="#fff5df" opacity=".5"/><circle class="luce b" cx="40" cy="430" r="96" fill="#fff5df" opacity=".4"/><path class="vento" style="animation-delay:-0.2s" d="M40 150h70" stroke="#123a28" stroke-width="5" stroke-linecap="round" opacity=".5"/><path class="vento" style="animation-delay:-0.7s" d="M30 240h100" stroke="#123a28" stroke-width="5" stroke-linecap="round" opacity=".5"/><path class="vento" style="animation-delay:-1.2s" d="M60 320h60" stroke="#123a28" stroke-width="5" stroke-linecap="round" opacity=".5"/><g class="box"><path d="M116 146l291-47 128 96-286 52z" fill="#fff5df" stroke="#123a28" stroke-width="4" stroke-linejoin="round"/><path d="M116 146v112l132 91 287-59v-95l-286 52z" fill="#dbaa74" stroke="#123a28" stroke-width="4" stroke-linejoin="round"/><path d="M249 247v102" stroke="#123a28" stroke-width="4"/><ellipse cx="322" cy="175" rx="63" ry="33" fill="#c8422e" transform="rotate(-9 322 175)"/><path d="M288 166l62 27m-31-45 12 58" stroke="#fff5df" stroke-width="7"/><path d="M390 303l55-10" stroke="#123a28" stroke-width="7" stroke-linecap="round"/></g></svg>
