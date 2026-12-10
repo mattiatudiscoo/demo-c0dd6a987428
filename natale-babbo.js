@@ -1,25 +1,27 @@
-/* Babbo Natale che spunta dal bordo e saluta, più la slitta che attraversa il cielo. Solo decorazione. */
+/* Un solo saluto nell'illustrazione iniziale, senza timer ricorrenti. */
 (() => {
  'use strict';
- const b=document.body;if(!b||!b.dataset.natale)return;
- const rm=matchMedia('(prefers-reduced-motion: reduce)');
- const babbo=document.createElement('div');babbo.className='natale-babbo';babbo.setAttribute('aria-hidden','true');
- babbo.innerHTML='<span class="natale-fumetto">Buone feste!</span><svg viewBox="0 0 170 300"><path d="M40 160Q80 148 170 148V300H34Z" fill="#b3201f"/><path d="M40 160Q80 148 170 148" stroke="#fff" stroke-width="7" fill="none"/><g class="braccio"><path d="M56 170 30 120 50 110 76 160Z" fill="#b3201f"/><rect x="22" y="104" width="34" height="14" rx="7" fill="#fff" transform="rotate(-25 39 111)"/><circle cx="33" cy="98" r="10" fill="#f4c9a5"/><path d="M26 92q-6-8-2-12M33 90q-2-10 3-13M40 92q3-9 8-9" stroke="#f4c9a5" stroke-width="5" stroke-linecap="round" fill="none"/></g><circle cx="81" cy="88" r="36" fill="#f4c9a5"/><path d="M45 92Q48 144 82 156Q116 144 117 92Q100 116 81 110Q62 116 45 92Z" fill="#fff"/><ellipse cx="67" cy="101" rx="14" ry="7" fill="#fff"/><ellipse cx="95" cy="101" rx="14" ry="7" fill="#fff"/><circle cx="81" cy="93" r="6.5" fill="#e58f80"/><circle cx="66" cy="82" r="3.4" fill="#2a1c17"/><circle cx="96" cy="82" r="3.4" fill="#2a1c17"/><path d="M58 74q8-6 15-1M89 73q8-5 15 1" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/><circle cx="58" cy="94" r="6" fill="#e58f80" opacity=".5"/><circle cx="104" cy="94" r="6" fill="#e58f80" opacity=".5"/><path d="M70 112q11 9 22 0" stroke="#7a2b2b" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M38 62Q44 8 88 6Q128 8 128 62Z" fill="#c4221f"/><rect x="30" y="52" width="106" height="24" rx="12" fill="#fff"/><circle cx="116" cy="8" r="12" fill="#fff"/></svg>';
- const slitta=document.createElement('div');slitta.className='natale-slitta';slitta.setAttribute('aria-hidden','true');
- slitta.innerHTML='<svg viewBox="0 0 400 130"><g class="scia"><circle cx="8" cy="64" r="3" fill="#ffd36b"/><circle cx="26" cy="74" r="2.4" fill="#fff"/><circle cx="14" cy="86" r="2" fill="#ffd36b"/><circle cx="38" cy="58" r="2" fill="#fff"/></g><path d="M52 100H170Q188 98 184 80" stroke="#c9972f" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M60 62Q62 96 92 98L150 98Q176 96 176 62Z" fill="#b3201f"/><path d="M60 62H176" stroke="#d6a43a" stroke-width="5"/><ellipse cx="82" cy="52" rx="20" ry="16" fill="#7b4a22"/><circle cx="122" cy="46" r="11" fill="#f4c9a5"/><path d="M110 52Q122 70 134 52Z" fill="#fff"/><path d="M110 42Q114 22 126 24Q136 26 134 42Z" fill="#c4221f"/><circle cx="130" cy="22" r="4.5" fill="#fff"/><path d="M176 74Q230 74 250 74" stroke="#c9972f" stroke-width="2.5"/><g class="alce"><ellipse cx="270" cy="68" rx="26" ry="13" fill="#8a5a2b"/><circle cx="302" cy="52" r="9" fill="#8a5a2b"/><circle cx="310" cy="54" r="4" fill="#e0342f" class="naso"/><path d="M300 44l-4-14m4 14 8-12m-14 0 6 4" stroke="#6a421e" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M252 78l-8 22m16-22-4 22m24-22 8 20m-18-20 2 22" stroke="#6a421e" stroke-width="4" stroke-linecap="round"/></g><g class="alce" style="animation-delay:.18s"><ellipse cx="350" cy="68" rx="26" ry="13" fill="#a06b34"/><circle cx="382" cy="52" r="9" fill="#a06b34"/><circle cx="390" cy="54" r="4" fill="#e0342f" class="naso"/><path d="M380 44l-4-14m4 14 8-12m-14 0 6 4" stroke="#7a4e24" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M332 78l-8 22m16-22-4 22m24-22 8 20m-18-20 2 22" stroke="#7a4e24" stroke-width="4" stroke-linecap="round"/></g></svg>';
- b.append(slitta,babbo);
- const prova=location.hash==='#prova-babbo';if(prova)b.dataset.prova='1';
- const fermo=()=>!prova&&(rm.matches||b.hasAttribute('data-natale-fermo')||document.hidden);
- function saluta(){
-  if(fermo()){setTimeout(saluta,6000);return;}
-  babbo.classList.add('attivo');
-  const a=babbo.animate([{transform:'translateX(105%)'},{transform:'translateX(4%)',offset:.1,easing:'cubic-bezier(.3,1.5,.5,1)'},{transform:'translateX(4%)',offset:.84},{transform:'translateX(105%)'}],{duration:7000,easing:'ease-in-out'});
-  a.onfinish=()=>{babbo.classList.remove('attivo');setTimeout(saluta,24000);};
+ const body=document.body,stage=document.querySelector('.apertura-grafica');
+ if(!body?.dataset.natale||!stage||document.querySelector('.natale-babbo'))return;
+ stage.classList.add('natale-curato');
+ const portrait=document.createElement('div');portrait.className='natale-babbo';portrait.setAttribute('aria-hidden','true');
+ portrait.innerHTML='<svg viewBox="0 0 160 194"><defs><pattern id="incisione-natale" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="currentColor" stroke-width=".45" opacity=".22"/></pattern></defs><circle cx="80" cy="79" r="72" fill="#fff9e9" stroke="#b58a3d" stroke-width="1"/><circle cx="80" cy="79" r="66" fill="none" stroke="#b58a3d" stroke-width=".5"/><path d="M28 140q4-33 42-38h22q35 9 43 38" fill="currentColor"/><path d="M28 140q4-33 42-38h22q35 9 43 38" fill="url(#incisione-natale)" stroke="#fff9e9" stroke-width=".8"/><g class="braccio"><path d="m112 121 13-27 10 5-7 32" fill="currentColor"/><path d="m124 96 4-11q2-4 4 0l1 5 3-10q2-3 4 1l-1 12 3-5q3-1 3 3l-5 12-10 3" fill="#fff9e9" stroke="currentColor" stroke-width="1"/><path d="m125 101 12 5" stroke="#b58a3d" stroke-width="3"/></g><path d="M54 71q-1-26 26-28 25 0 27 27l-5 31-23 23-22-23z" fill="#edd7ba"/><path d="M48 73q6 8 9 10 5-1 8-7 14 9 28 0 7 11 15-3-1 38-28 57-28-19-32-57z" fill="#fffdf3" stroke="#a38966" stroke-width=".8"/><path d="M60 92q6 4 12 1m16 0q7 2 12-2M64 104l9 15m10-17-1 22m9-23-4 17" fill="none" stroke="#c3b28e" stroke-width=".8"/><path d="m67 72 5-1m17 0 5 1" stroke="#47372c" stroke-width="1.7" stroke-linecap="round"/><path d="m80 72-3 9 6 1" fill="none" stroke="#a88b6d" stroke-width=".8"/><path d="M45 59q9-36 37-36 24 0 35 33-27-9-72 3z" fill="currentColor"/><path d="M57 42q19-16 38-9m-29 1 4-5" fill="none" stroke="#fff9e9" stroke-width=".8" opacity=".55"/><path d="M47 58q34-10 65-1l1 11q-33-8-65 0z" fill="#fffdf3" stroke="#b58a3d" stroke-width=".7"/><circle cx="116" cy="54" r="7" fill="#fffdf3" stroke="#b58a3d" stroke-width=".7"/><path d="m17 43 4-9 4 9-4 10zM135 111l3-7 3 7-3 7z" fill="#b58a3d"/><text class="augurio" x="80" y="178" text-anchor="middle">Buone feste</text></svg>';
+ const sleigh=document.createElement('div');sleigh.className='natale-slitta';sleigh.setAttribute('aria-hidden','true');
+ sleigh.innerHTML='<svg viewBox="0 0 260 65" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M9 49h57q12 0 16-8M19 38l4 9m37-9-3 9M12 30q4 13 19 13h31q12-1 14-13H12zM29 30q-5-13 7-14 11 1 11 14m6 0q-1-10 7-10 7 2 7 10M77 34q33-2 48-5m13 1q-12-5-9-14l13-3 13 8 12-3m-38 0-5-6 2-9m0 5-5-3m5 7 7-5m4 23-10 13m17-13 4 12m6-22 8 10 10-1m-45-8-8 4m68 0q-12-5-9-14l13-3 13 8 12-3m-38 0-5-6 2-9m0 5-5-3m5 7 7-5m4 23-10 13m17-13 4 12m6-22 8 10 10-1"/><path d="M0 57h22m215-42h12m-6-6v12" opacity=".5"/></svg>';
+ stage.append(sleigh,portrait);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)'),animations=[];
+ function sync(){
+  const stopped=document.hidden||motion.matches||body.hasAttribute('data-natale-fermo');
+  if(motion.matches)for(const a of animations)a.finish();
+  for(const a of animations){if(a.playState==='finished')continue;stopped?a.pause():a.play();}
+  if(motion.matches){portrait.style.opacity='1';sleigh.style.opacity='0';portrait.classList.remove('attivo');}
  }
- function vola(){
-  if(fermo()){setTimeout(vola,6000);return;}
-  const a=slitta.animate([{transform:'translate(-110%,0)'},{transform:'translate(calc(100vw + 40px),-30px)'}],{duration:9000,easing:'cubic-bezier(.35,.1,.65,.9)'});
-  a.onfinish=()=>setTimeout(vola,42000);
+ if(!motion.matches){
+  animations.push(portrait.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:900,delay:1400,fill:'both',easing:'cubic-bezier(.2,.6,.35,1)'}));
+  portrait.classList.add('attivo');
+  animations.push(sleigh.animate([{opacity:0,transform:'translateX(-20px)'},{opacity:.65,offset:.25},{opacity:.65,offset:.7},{opacity:0,transform:'translateX(65px)'}],{duration:7000,delay:1600,fill:'both',easing:'ease-in-out'}));
  }
- setTimeout(saluta,prova?100:3500);setTimeout(vola,prova?100:15000);
+ new MutationObserver(sync).observe(body,{attributes:true,attributeFilter:['data-natale-fermo']});
+ motion.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);
+ addEventListener('pagehide',()=>animations.forEach(a=>a.pause()));addEventListener('pageshow',sync);sync();
 })();
