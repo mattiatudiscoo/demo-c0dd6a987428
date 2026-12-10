@@ -1,0 +1,21 @@
+/* Babbo Natale che saluta e slitta nel cielo: nessuno strato cattura i clic. */
+.natale-babbo{position:fixed;right:0;top:40%;width:min(170px,34vw);z-index:60;pointer-events:none;transform:translateX(105%)}
+.natale-babbo svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px #0003);-webkit-mask-image:linear-gradient(#000 62%,transparent 97%);mask-image:linear-gradient(#000 62%,transparent 97%)}
+.natale-babbo .braccio{transform-box:view-box;transform-origin:60px 168px}
+.natale-babbo.attivo .braccio{animation:natale-saluta .5s ease-in-out .6s infinite alternate}
+.natale-fumetto{position:absolute;right:86%;top:-6px;white-space:nowrap;padding:8px 13px;border-radius:16px;font:700 15px/1.2 system-ui,sans-serif;background:#fff8e9;color:#a32625;border:2px solid #a32625;box-shadow:3px 3px 0 #0b3d22;opacity:0;transform:scale(.4);transform-origin:100% 100%}
+.natale-fumetto::after{content:"";position:absolute;right:-9px;bottom:6px;width:14px;height:14px;background:inherit;border-right:2px solid #a32625;border-bottom:2px solid #a32625;transform:rotate(-45deg)}
+[data-natale="lemeti"] .natale-fumetto{font:400 22px/1.15 "Instrument Serif",Georgia,serif;background:#fffaf3;color:#773220;border-color:#b88d3d;box-shadow:3px 3px 0 #e9c575}
+[data-natale="lemeti"] .natale-fumetto::after{border-color:#b88d3d}
+.natale-babbo.attivo .natale-fumetto{animation:natale-pop .45s cubic-bezier(.3,1.6,.5,1) .7s forwards}
+@keyframes natale-saluta{from{transform:rotate(-16deg)}to{transform:rotate(14deg)}}
+@keyframes natale-pop{to{opacity:1;transform:scale(1)}}
+.natale-slitta{position:fixed;left:0;top:150px;width:min(280px,62vw);z-index:46;pointer-events:none;transform:translateX(-120%)}
+.natale-slitta svg{display:block;width:100%;height:auto;filter:drop-shadow(0 5px 5px #0002);animation:natale-vola 1.6s ease-in-out infinite alternate}
+.natale-slitta .alce{animation:natale-galoppa .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.natale-slitta .naso{animation:natale-brilla 1s ease-in-out infinite alternate}
+.natale-slitta .scia circle{animation:natale-brilla .7s ease-in-out infinite alternate}
+@keyframes natale-vola{from{transform:translateY(-5px) rotate(-1.5deg)}to{transform:translateY(6px) rotate(1.5deg)}}
+@keyframes natale-galoppa{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
+@media(max-width:600px){.natale-babbo{width:118px;top:46%}.natale-fumetto{font-size:13px;padding:6px 10px}[data-natale="lemeti"] .natale-fumetto{font-size:19px}.natale-slitta{top:130px}}
+@media(prefers-reduced-motion:reduce){body:not([data-prova]) .natale-babbo,body:not([data-prova]) .natale-slitta{display:none!important}}
