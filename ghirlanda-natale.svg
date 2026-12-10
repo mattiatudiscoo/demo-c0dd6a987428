@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 150" fill="none">
+<defs>
+ <g id="ramo" stroke-linecap="round"><path d="M0 25q75 45 185 0" stroke="#34513a" stroke-width="3"/><g stroke="#294c35" stroke-width="2"><path d="m14 32 12-24m0 29 16-24m-2 30 18-21m-5 25 15-27m0 30 12-24m0 25 15-25m0 23 10-24m4 21 5-23m4 21 5-23m9 18 2-23m5 19 5-25m3 20 2-21m10 17 2-20M22 37 9 51m25-10L22 58m27-11-8 19m22-15-6 21m21-17-2 21m18-22 4 22m11-25 8 20m7-24 13 19m4-25 15 18m0-25 15 17m0-24 17 12"/></g><g stroke="#55714b" stroke-width="1"><path d="m6 29 16-16m13 26 21-16m2 24 20-12m7 16 17-17m5 15 20-18m9 11 13-21m6 12 16-21m-139 25-2 18m18-14 4 22m13-17 7 20m10-19 9 18m13-23 13 17m2-23 16 17"/></g><path d="M67 47q-17-29-28-9 5 17 28 9m2-1q17-29 28-9-5 17-28 9" fill="#23432c" stroke="#72815b"/><path d="m67 47 7-6m-7 6-16-8" stroke="#b3a36a"/><g fill="#a9382b"><circle cx="65" cy="47" r="5"/><circle cx="73" cy="51" r="5"/><circle cx="69" cy="58" r="5"/></g></g>
+ <g id="pigna"><path d="M0 0c-18 10-15 35 0 44C15 35 18 10 0 0" fill="#785634" stroke="#c6a474"/><path d="m-8 11 8 6 8-6m-18 11 10 6 10-6m-8 17-2-4-7 1m8-24 1 5m0 11v5" stroke="#c6a474"/></g>
+ <g id="fiocco" fill="#a53229" stroke="#d7a162" stroke-width=".65"><path d="M0 0c-44-35-43 21-1 6-9 14-13 22-13 31l14-10 7 10L8 4c41 16 42-38-8-4Z"/><path d="m-7 3 12 2" stroke="#f5d6a5" stroke-width="3"/></g>
+</defs>
+<path d="M-30 12Q350 115 710 27T1480 12" stroke="#bf9245" stroke-width="1.5"/>
+<g opacity=".98"><use href="#ramo" x="-20"/><use href="#ramo" x="160" y="14"/><use href="#ramo" x="340" y="17"/><use href="#ramo" x="520" y="8"/><use href="#ramo" x="700" y="-6"/><use href="#ramo" x="880" y="-16"/><use href="#ramo" x="1060" y="-17"/><use href="#ramo" x="1240" y="-5"/></g>
+<g stroke="#c5a363"><path d="M245 54v22m374-32v26m421-53v25m246-7v30"/><use href="#pigna" x="619" y="63"/><use href="#pigna" x="1040" y="38"/><circle cx="245" cy="94" r="19" fill="#ad352b"/><path d="M229 90q16-10 32 0m-29 13q13-8 26-1" stroke="#e9c789"/><circle cx="1286" cy="86" r="18" fill="#cead61"/><path d="m1286 73 4 9 10 1-8 6 3 10-9-5-8 5 2-10-7-6 9-1z" fill="#fff1cd"/></g>
+<use href="#fiocco" x="446" y="63"/><use href="#fiocco" x="882" y="37"/>
+</svg>

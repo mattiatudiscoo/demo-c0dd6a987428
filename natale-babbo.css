@@ -14,3 +14,5 @@
 [data-natale-fermo] .natale-babbo .braccio{animation-play-state:paused!important}
 @media(max-width:600px){.natale-babbo{width:98px;right:0;top:4px}.natale-slitta{width:128px;left:4%;top:0}}
 @media(prefers-reduced-motion:reduce){.natale-babbo .braccio{animation:none!important}.natale-babbo{opacity:1}.natale-slitta{display:none}}
+.natale-babbo{filter:drop-shadow(0 6px 10px #38231625)}
+.natale-babbo::before{content:"";position:absolute;inset:3% 3% 19%;border:5px solid #38583c;border-radius:50%;box-shadow:0 0 0 1px #d4ae63,inset 0 0 0 1px #d4ae63;z-index:2;pointer-events:none;background:radial-gradient(circle at 12% 35%,#ae3428 0 3px,transparent 4px),radial-gradient(circle at 88% 40%,#ae3428 0 3px,transparent 4px),radial-gradient(circle at 40% 94%,#ae3428 0 3px,transparent 4px)}

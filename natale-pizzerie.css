@@ -54,3 +54,66 @@
 .vassoio.aperto ~ .natale-interruttore{visibility:hidden}
 [data-natale] .natale-ornamento{animation-duration:7s}
 [data-natale] .natale-luci .luce{filter:none}
+
+/* Natale caldo: vegetazione, luce e una regia iniziale, senza coprire i servizi. */
+[data-natale] .apertura{padding-top:112px;background-color:#a6c34c;background-image:radial-gradient(ellipse at 82% 55%,#f9c36f99,transparent 50%),linear-gradient(120deg,#acd34b 10%,#9fb54b 60%,#446c35 125%)}
+[data-natale="lemeti"] .apertura{background-color:#fff1cf;background-image:radial-gradient(ellipse at 82% 55%,#e9b76688,transparent 57%),linear-gradient(110deg,#fffaf3 5%,#f7e9c9 65%,#c9ad6a 130%)}
+.natale-ghirlanda{position:absolute;inset:-9px 0 auto;height:132px;background:url('ghirlanda-natale.svg') center top/cover no-repeat;z-index:2;pointer-events:none;filter:drop-shadow(0 6px 6px #173a2620)}
+.natale-atmosfera{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#112c1e55,#211d1466);z-index:6;animation:natale-risveglio 3.8s ease-out both}
+[data-natale="lemeti"] .natale-atmosfera{background:linear-gradient(115deg,#5d482b33,#48321f66)}
+[data-natale] .apertura h1{animation:natale-titolo .8s ease-out .85s both}
+[data-natale] .apertura h1::after{content:"✧";display:inline-block;position:absolute;top:-.32em;right:.03em;color:#a86a20;font:400 30px/1 Georgia,serif;text-shadow:0 0 16px #fff2bd;animation:natale-titolo .8s 1.4s both}
+[data-natale="percoto"] .apertura-grafica{background:radial-gradient(ellipse at 50% 63%,#ffc56788,transparent 65%)}
+[data-natale="percoto"] .apertura-grafica::before{border-color:#b4743b88;box-shadow:0 0 45px #f4b65b55,inset 0 0 35px #ffd68a22}
+[data-natale="lemeti"] .apertura-grafica::after{border-color:#b2893980;box-shadow:0 0 50px #e6bb6840}
+.natale-augurio{background:#173f2b;color:#fff4d8;padding:30px 24px;text-align:center;border-block:1px solid #d5b16b;position:relative}
+.natale-augurio small{display:block;color:#ecd198;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
+.natale-augurio h2{font:700 clamp(25px,3vw,40px)/1.2 Barlow,"Barlow Condensed",sans-serif;margin:0}
+[data-natale="lemeti"] .natale-augurio{background:#f1dfb6;color:#633f2c;border-color:#bc9855}
+[data-natale="lemeti"] .natale-augurio small{color:#755328}
+[data-natale="lemeti"] .natale-augurio h2{font:400 clamp(29px,3vw,43px)/1.2 "Instrument Serif",Georgia,serif}
+.natale-menu-nota{color:#7d3325;font:500 13px/1.6 system-ui,sans-serif;max-width:60ch;margin:18px 0;padding-left:14px;border-left:2px solid #bb8b3c}
+[data-natale] .gruppo h3::before{content:"";display:inline-block;width:19px;height:24px;margin-right:8px;flex-shrink:0;background:radial-gradient(circle at 65% 60%,#b83c30 0 3px,transparent 3.5px),radial-gradient(ellipse at 35% 35%,#416544 0 6px,transparent 6.5px),radial-gradient(ellipse at 70% 25%,#71814e 0 5px,transparent 5.5px)}
+[data-natale] .apertura .btn.scuro,[data-natale] .scelta-iniziale a:first-child{box-shadow:0 0 24px #e8bb5b50;transition:box-shadow .3s}
+[data-natale] .apertura .btn.scuro:hover,[data-natale] .scelta-iniziale a:first-child:hover{box-shadow:0 0 30px #e8bb5b90}
+[data-natale] .natale-luci:not(.natale-luci-persistenti) .luce{filter:drop-shadow(0 0 5px #ffe2a6)}
+[data-natale] .natale-festone{color:#294c35;background:url('ghirlanda-natale.svg') center top/600px 65px no-repeat;height:76px;padding-top:35px}
+[data-natale="lemeti"] .natale-festone{color:#b88d3d}
+.natale-augurio h2{animation:natale-titolo .7s ease-out 3.2s both}
+[data-natale-fermo] .natale-atmosfera,[data-natale-fermo] .apertura h1,[data-natale-fermo] .apertura h1::after,[data-natale-fermo] .natale-augurio h2{animation-play-state:paused!important}
+@keyframes natale-risveglio{0%{opacity:.7}40%{opacity:.35}100%{opacity:0}}
+@keyframes natale-titolo{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){[data-natale] .apertura{padding-top:94px}.natale-ghirlanda{height:92px;background-size:auto 100px}.natale-augurio{padding:24px 20px}[data-natale] .apertura h1::after{font-size:23px;top:-.38em}.natale-festone{background-size:500px 54px}}
+@media(prefers-reduced-motion:reduce){.natale-atmosfera{display:none}[data-natale] .apertura h1,[data-natale] .apertura h1::after,.natale-augurio h2{animation:none!important;opacity:1;transform:none}}
+.natale-regia-conclusa .natale-atmosfera{display:none}
+.natale-regia-conclusa .apertura h1,.natale-regia-conclusa .apertura h1::after,.natale-regia-conclusa .natale-augurio h2{animation:none!important;opacity:1;transform:none}
+
+/* Palette natalizia: rosso e oro al posto del verde/arancio di tutti i giorni (Mattia, 10/12: «più rosso natalizio»). */
+[data-natale="percoto"]{--verde:#c8232c;--verde-2:#f2c75c}
+[data-natale="percoto"] .apertura,[data-natale="percoto"] .testata,[data-natale="percoto"] .scheda.dove{color:#fff8e9}
+[data-natale="percoto"] .apertura{background:radial-gradient(120% 90% at 50% 0,#e0343c,#c8232c 55%,#9d1520)}
+[data-natale="percoto"] .scheda.dove,[data-natale="percoto"] .scheda.dove *{color:var(--inchiostro)}
+[data-natale="percoto"] .scheda.dove{background:var(--verde-2)}
+[data-natale="percoto"] .scelto .piu,[data-natale="percoto"] .teglia .piu,[data-natale="percoto"] .barra .chiama,[data-natale="percoto"] .misuraPercoto.piu{color:#fff8e9}
+[data-natale="percoto"] .elenco li:hover .n,[data-natale="percoto"] .elenco li:hover small,[data-natale="percoto"] .elenco li:hover{color:#fff8e9}
+[data-natale="percoto"] .nastro b{color:var(--verde-2)}
+[data-natale="percoto"] .apertura-testo .titolone,[data-natale="percoto"] .apertura h1{color:#fff8e9}
+[data-natale="percoto"] .apertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,#fff8e9 0 14px,#c8232c 14px 28px);z-index:2;pointer-events:none}
+[data-natale="percoto"] .natale-saluto{background:#0b3d22;border-color:var(--verde-2)}
+[data-natale="lemeti"]{--pomodoro:#c1121f;--basilico:#2f5d3a;--pesca:#fde4d0;--pesca-2:#f7c9ad}
+[data-natale="lemeti"] .apertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(-45deg,#fff8e9 0 12px,#c1121f 12px 24px);pointer-events:none}
+[data-natale="lemeti"] .apertura{position:relative}
+[data-natale="percoto"] .titolone .verso>span{color:#fff8e9}
+[data-natale="percoto"] .titolone .verso:nth-child(2)>span,[data-natale="percoto"] .titolone .verso:nth-child(3)>span{color:var(--verde-2)}
+[data-natale="percoto"] .apertura-grafica>figcaption,[data-natale="percoto"] .apertura-grafica>small,[data-natale="percoto"] .apertura-grafica>span{color:#fff8e9}
+[data-natale="percoto"] .natale-babbo{color:#a52c2a}
+[data-natale="percoto"] .natale-babbo .augurio{fill:#fff8e9}
+[data-natale="percoto"] .apertura-grafica text{fill:#fff8e9}
+[data-natale="lemeti"] .scelta-iniziale a:first-child{background:var(--pomodoro);border-color:var(--pomodoro);color:#fff8e9}
+[data-natale="lemeti"] .scelta-iniziale a:first-child *{color:#fff8e9}
+[data-natale="percoto"] .marchio,[data-natale="percoto"] .marchio *{color:#fff8e9}
+[data-natale="percoto"] .marchio b,[data-natale="percoto"] .marchio span{color:var(--verde-2)}
+[data-natale="percoto"] .apertura-grafica .etichetta,[data-natale="percoto"] .apertura-grafica text{fill:#fff8e9;color:#fff8e9}
+[data-natale="percoto"] .marchio{color:#fff8e9!important}
+[data-natale="percoto"] .marchio span{color:var(--verde-2)!important}
+[data-natale="percoto"] .apertura-grafica .scritta,[data-natale="percoto"] .apertura-grafica [class*="insegna"],[data-natale="percoto"] .apertura-grafica>*:not(.natale-babbo):not(.natale-slitta):not(svg):not(img){color:#fff8e9!important}
