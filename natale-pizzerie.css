@@ -39,3 +39,11 @@
 @media(max-width:600px){.natale-luci-persistenti{top:64px;height:28px}.natale-festone{height:48px;margin-bottom:16px}.natale-interruttore{right:12px;padding:10px 12px;font-size:11px}}
 @media(max-width:600px){[data-natale="lemeti"] .natale-luci-persistenti{top:64px}}
 @media(prefers-reduced-motion:reduce){.natale-neve{display:none!important}.natale-stella,[data-natale] .natale-luci .luce,[data-natale] .natale-ornamento{animation:none!important;transform:none!important}}
+
+/* Apertura scenografica: le luci si accendono una a una, poi la neve si posa sul titolo. */
+[data-natale] .natale-luci .luce{animation:natale-accendi .6s ease-out both,natale-luce 3.8s ease-in-out infinite alternate;animation-delay:calc(var(--l,0)*.14s + .3s),calc(var(--l,0)*.14s + .9s)}
+@keyframes natale-accendi{from{opacity:.08;filter:brightness(.45) saturate(.4)}to{opacity:.6;filter:none}}
+[data-natale] .apertura h1{position:relative;width:fit-content;max-width:100%}
+[data-natale] .apertura h1::before{content:"";position:absolute;left:-2px;right:-2px;top:.02em;height:.2em;pointer-events:none;z-index:2;background:radial-gradient(ellipse 13px 8px at 13px 100%,#fff 96%,#fff0) 0 0/26px 100% repeat-x;filter:drop-shadow(0 1px 0 #7f9aa6) drop-shadow(0 -1px 0 #b3c8d1);transform-origin:50% 0;animation:natale-posa 2.6s ease-out 2.4s both}
+@keyframes natale-posa{from{opacity:0;transform:scaleY(0)}to{opacity:1;transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){[data-natale] .natale-luci .luce{animation:none!important;opacity:1}[data-natale] .apertura h1::before{animation:none!important}}

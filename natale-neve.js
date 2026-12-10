@@ -6,7 +6,7 @@
  const canvas=document.createElement('canvas');canvas.className='natale-neve';canvas.setAttribute('aria-hidden','true');body.append(canvas);
  const ctx=canvas.getContext('2d');if(!ctx){canvas.remove();return;}
  const button=document.createElement('button');button.type='button';button.className='natale-interruttore';body.append(button);
- const garland=document.querySelector('.natale-luci')?.cloneNode(true);
+ document.querySelectorAll('.natale-luci .luce').forEach((g,i)=>g.style.setProperty('--l',i));const garland=document.querySelector('.natale-luci')?.cloneNode(true);
  if(garland){garland.classList.add('natale-luci-persistenti');body.append(garland);}
  const scrollState=()=>body.toggleAttribute('data-natale-scorre',scrollY>120);
  addEventListener('scroll',scrollState,{passive:true});scrollState();
