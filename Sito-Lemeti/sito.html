@@ -271,8 +271,9 @@ footer b{font:400 30px/1 "Instrument Serif",Georgia,serif;color:var(--inchiostro
  .scelta-iniziale a:is(:hover,:focus-visible) i{transform:translate(3px,-3px)}
 }
 </style>
+<link rel="stylesheet" href="../natale-pizzerie.css">
 </head>
-<body>
+<body data-natale="lemeti">
 <a class="salta" href="#menu">Vai al menu</a>
 <header class="testata" data-testata>
  <div class="giro">
@@ -283,18 +284,19 @@ footer b{font:400 30px/1 "Instrument Serif",Georgia,serif;color:var(--inchiostro
 </header>
 
 <main>
-<section class="apertura" data-scorre id="apertura">
+<section class="apertura" data-scorre id="apertura"><div class="natale-luci" aria-hidden="true"><svg viewBox="0 0 1200 70" preserveAspectRatio="none"><path d="M-20 8 Q300 85 600 18 T1220 8" fill="none" stroke="#b88d3d" stroke-width="2"/><g class="luce"><path d="M45 10v14" stroke="#b88d3d" stroke-width="2"/><path d="m45 23 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M140 13v14" stroke="#b88d3d" stroke-width="2"/><path d="m140 26 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#a84435"/></g><g class="luce"><path d="M235 17v14" stroke="#b88d3d" stroke-width="2"/><path d="m235 30 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M330 21v14" stroke="#b88d3d" stroke-width="2"/><path d="m330 34 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M425 25v14" stroke="#b88d3d" stroke-width="2"/><path d="m425 38 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#a84435"/></g><g class="luce"><path d="M520 10v14" stroke="#b88d3d" stroke-width="2"/><path d="m520 23 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M615 13v14" stroke="#b88d3d" stroke-width="2"/><path d="m615 26 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M710 17v14" stroke="#b88d3d" stroke-width="2"/><path d="m710 30 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#a84435"/></g><g class="luce"><path d="M805 21v14" stroke="#b88d3d" stroke-width="2"/><path d="m805 34 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M900 25v14" stroke="#b88d3d" stroke-width="2"/><path d="m900 38 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M995 10v14" stroke="#b88d3d" stroke-width="2"/><path d="m995 23 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#a84435"/></g><g class="luce"><path d="M1090 13v14" stroke="#b88d3d" stroke-width="2"/><path d="m1090 26 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g><g class="luce"><path d="M1185 17v14" stroke="#b88d3d" stroke-width="2"/><path d="m1185 30 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#c1943f"/></g></svg></div>
  <svg class="ingrediente pomodoro" style="--w:70px;--v:-260;--r:200" viewBox="0 0 60 60" aria-hidden="true"><path d="M30 12c13 0 24 9 24 22S44 56 30 56 6 47 6 34s11-22 24-22z" fill="#e0412a" stroke="#2a2220" stroke-width="2.5"/><path d="M30 14c-3-6-9-8-13-6 5 1 8 4 9 7M30 14c4-5 10-6 14-3-5 0-9 3-11 5M30 14l1-8" fill="none" stroke="#2a2220" stroke-width="2.5" stroke-linecap="round"/><path d="M20 26c3-3 7-4 10-3" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".6"/></svg>
  <svg class="ingrediente" style="--w:56px;--v:-420;--r:-160;right:6%;top:96px" viewBox="0 0 60 60" aria-hidden="true"><path d="M10 48C8 28 22 10 50 8c2 24-14 42-40 40z" fill="#3d8a3a" stroke="#2a2220" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 46C24 34 34 24 46 12" fill="none" stroke="#2a2220" stroke-width="2" stroke-linecap="round"/></svg>
  <svg class="ingrediente mozzarella" style="--w:64px;--v:-140;--r:120" viewBox="0 0 60 60" aria-hidden="true"><path d="M8 34c0-12 10-20 22-20s22 8 22 19-10 19-22 19S8 45 8 34z" fill="#fff8ec" stroke="#2a2220" stroke-width="2.5"/><path d="M20 28c4-4 10-5 14-3" fill="none" stroke="#2a2220" stroke-width="2" stroke-linecap="round" opacity=".4"/></svg>
  <div class="giro">
   <div class="apertura-testo">
+<p class="natale-saluto"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 2 3.7 9 9.8 1-7.5 6.5 2.3 10-8.3-5.3L7.7 29 10 18.5 2.5 12l9.8-1z" fill="currentColor"/></svg><span>Il gusto di stare insieme. Buone feste.</span></p>
    <p class="luogo">Via Udine 19 · Trivignano Udinese</p>
    <h1>La tua serata.<br>Pizza o kebab?</h1>
    <p>Scegli dal menu e prepara la tua lista. Per ritiro o consegna, ci sentiamo su WhatsApp o al telefono.</p>
    <nav class="scelta-iniziale" aria-label="Cosa vuoi mangiare"><a href="#pizze"><span>Ho voglia di</span><b>Pizza</b><i aria-hidden="true">↗</i></a><a href="#panini"><span>Oggi scelgo</span><b>Kebab</b><i aria-hidden="true">↗</i></a></nav><a class="contatto-apertura" href="tel:+390432999663">Preferisci chiamare? 0432 999663</a>
   </div>
-  <div class="apertura-grafica"><div class="piatti-illustrati" aria-hidden="true"><img class="pizza-illustrata" src="../grafica-pizza.svg" alt="" width="600" height="600" fetchpriority="high"><img class="kebab-illustrato" src="../grafica-kebab.svg" alt="" width="500" height="600"></div><p class="didascalia-grafica">Pizza e kebab, a modo tuo.<small>Illustrazioni originali</small></p><div class="percorso" aria-hidden="true">
+  <div class="apertura-grafica"><svg class="natale-ornamento" viewBox="0 0 100 135" aria-hidden="true"><path d="M50 0v51" stroke="#b88d3d" stroke-width="2"/><path d="M50 32C10-4 5 56 50 39c45 17 40-43 0-7z" fill="#a84435"/><path d="m46 39-12 24 15-6 6 8 3-27" fill="#a84435"/><path d="m50 57 11 22 25 4-18 18 4 25-22-12-22 12 4-25-18-18 25-4z" fill="#e9c575" stroke="#b88d3d" stroke-width="2"/><path d="m50 69 8 17 18 1-13 13 3 15-16-8-16 8 3-15-13-13 18-1z" fill="none" stroke="#fff4d8"/></svg><div class="piatti-illustrati" aria-hidden="true"><img class="pizza-illustrata" src="../grafica-pizza.svg" alt="" width="600" height="600" fetchpriority="high"><img class="kebab-illustrato" src="../grafica-kebab.svg" alt="" width="500" height="600"></div><p class="didascalia-grafica">Pizza e kebab, a modo tuo.<small>Illustrazioni originali</small></p><div class="percorso" aria-hidden="true">
    <svg viewBox="0 0 360 230">
     <path id="via" class="strada" d="M40 190 C 80 120, 140 210, 175 140 S 250 60, 300 95 S 335 70, 330 60"/>
     <path class="fatta" d="M40 190 C 80 120, 140 210, 175 140 S 250 60, 300 95 S 335 70, 330 60" pathLength="100" style="stroke-dasharray:100px;stroke-dashoffset:calc((100 - var(--strada,0) * 100) * 1px)"/>
@@ -485,5 +487,6 @@ footer b{font:400 30px/1 "Instrument Serif",Georgia,serif;color:var(--inchiostro
 </script>
 <script src="../ordine.js" defer></script>
 <script src="../movimento-pizzerie.js" defer></script>
+<script src="../natale-neve.js" defer></script>
 </body>
 </html>

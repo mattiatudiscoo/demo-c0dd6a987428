@@ -1,0 +1,41 @@
+/* Edizione natalizia: decorazione separata dai dati e dai percorsi d'ordine. */
+[data-natale] .apertura{position:relative}
+[data-natale] .apertura-testo{padding-top:14px}
+.natale-luci{position:absolute;inset:0 0 auto;width:100%;height:62px;pointer-events:none;z-index:3;overflow:hidden}
+.natale-luci svg{width:100%;height:100%;display:block}
+.natale-luci .luce{animation:natale-luce 1.4s ease-in-out 2 alternate;transform-box:fill-box;transform-origin:center}
+.natale-luci .luce:nth-of-type(3n){animation-delay:.2s}
+.natale-saluto{display:inline-flex!important;align-items:center;gap:12px;width:fit-content;max-width:100%;margin:0!important;line-height:1.35!important;opacity:1!important;transform:none!important}
+.natale-saluto svg{flex:0 0 24px;width:24px;height:24px}
+[data-natale="percoto"] .natale-saluto{background:#a32625;color:#fff8e9;padding:9px 14px;border:1px solid #fff8e955;font:700 17px/1.35 var(--insegna);letter-spacing:.025em;box-shadow:4px 4px 0 #0b3d22}
+[data-natale="percoto"] .apertura-grafica::before{border:2px dashed #a3262566}
+[data-natale="percoto"] .natale-ornamento{position:absolute;right:5%;top:5%;width:82px;height:104px;z-index:4;pointer-events:none;filter:drop-shadow(0 5px 0 #0b3d2218)}
+[data-natale="lemeti"] .natale-saluto{font:400 25px/1.3 "Instrument Serif",Georgia,serif;color:#773220;padding:8px 0;border-bottom:1px solid #b88d3d88}
+[data-natale="lemeti"] .apertura-grafica::after{content:"";position:absolute;inset:4% 2% 20%;border:1px solid #b88d3d55;border-radius:50%;pointer-events:none;z-index:-1}
+[data-natale="lemeti"] .natale-ornamento{position:absolute;right:5%;top:2%;width:86px;height:115px;z-index:3;pointer-events:none}
+.natale-ornamento{animation:natale-dondola 1.6s ease-in-out 2 alternate;transform-origin:50% 0}
+@keyframes natale-luce{from{opacity:.6}to{opacity:1}}
+@keyframes natale-dondola{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+@media(max-width:600px){.natale-luci{height:38px}[data-natale] .apertura-testo{padding-top:12px}[data-natale="percoto"] .natale-saluto{font-size:15px;padding:8px 12px}[data-natale="lemeti"] .natale-saluto{font-size:23px}[data-natale] .natale-ornamento{width:65px;height:85px;right:3%}}
+@media(prefers-reduced-motion:reduce){.natale-luci .luce,.natale-ornamento{animation:none!important;transform:none!important}}
+
+/* Neve e decorazioni lungo tutta la pagina. Nessuno strato cattura i clic. */
+.natale-neve{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none!important}
+.natale-luci-persistenti{position:fixed;top:66px;height:36px;z-index:35;opacity:0}
+[data-natale-scorre] .natale-luci-persistenti{opacity:.8}
+[data-natale="lemeti"] .natale-luci-persistenti{top:80px}
+[data-natale] .natale-luci .luce{animation:natale-luce 3.8s ease-in-out infinite alternate}
+[data-natale] .natale-ornamento{animation:natale-dondola 4.5s ease-in-out infinite alternate}
+.natale-festone{color:#35513d;display:flex;justify-content:center;clear:both;width:100%;height:58px;margin:0 auto 22px;pointer-events:none}
+.natale-festone svg{display:block;width:min(300px,85%);height:48px;overflow:visible}
+[data-natale="lemeti"] .natale-festone{color:#b88d3d}
+.natale-stella{animation:natale-brilla 4s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.natale-interruttore{position:fixed;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:80;border:1px solid #fff8e966;border-radius:30px;background:#163e2a;color:#fff8e9;box-shadow:0 3px 12px #0002;padding:11px 15px;min-height:44px;font:600 12px/1.3 system-ui,sans-serif;cursor:pointer}
+.natale-interruttore:focus-visible{outline:3px solid #bc7520;outline-offset:3px}
+.natale-interruttore:disabled{opacity:.85;cursor:default}
+[data-natale="lemeti"] .natale-interruttore{background:#fffaf3;color:#713622;border-color:#b88d3d}
+[data-natale-fermo] .natale-luci .luce,[data-natale-fermo] .natale-ornamento,[data-natale-fermo] .natale-stella{animation-play-state:paused!important}
+@keyframes natale-brilla{from{opacity:.65;transform:scale(.92)}to{opacity:1;transform:scale(1.05)}}
+@media(max-width:600px){.natale-luci-persistenti{top:64px;height:28px}.natale-festone{height:48px;margin-bottom:16px}.natale-interruttore{right:12px;padding:10px 12px;font-size:11px}}
+@media(max-width:600px){[data-natale="lemeti"] .natale-luci-persistenti{top:64px}}
+@media(prefers-reduced-motion:reduce){.natale-neve{display:none!important}.natale-stella,[data-natale] .natale-luci .luce,[data-natale] .natale-ornamento{animation:none!important;transform:none!important}}
