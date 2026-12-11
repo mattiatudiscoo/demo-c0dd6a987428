@@ -20,7 +20,7 @@
 @media(prefers-reduced-motion:reduce){.natale-luci .luce,.natale-ornamento{animation:none!important;transform:none!important}}
 
 /* Neve e decorazioni lungo tutta la pagina. Nessuno strato cattura i clic. */
-.natale-neve{position:fixed;inset:0;width:100%;height:100%;z-index:45;pointer-events:none!important}
+.natale-neve{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;z-index:45;pointer-events:none!important}
 .natale-luci-persistenti{position:fixed;top:66px;height:36px;z-index:35;opacity:0}
 [data-natale-scorre] .natale-luci-persistenti{opacity:.8}
 [data-natale="lemeti"] .natale-luci-persistenti{top:80px}
@@ -100,3 +100,10 @@
  [data-natale] .natale-luci:not(.natale-luci-persistenti) .luce{filter:none}
  .natale-atmosfera{display:none}
 }
+
+/* Fiocchi CSS: cadono sul compositor, anche durante lo scorrimento. */
+.natale-neve{overflow:hidden;contain:strict}
+.natale-neve i{position:absolute;top:-20px;border-radius:50%;background:#fffef5;border:1px solid rgba(45,75,90,.6);animation:natale-cade linear infinite;will-change:transform}
+.natale-neve i:nth-child(5n){border-radius:0;background:none;border:0;box-shadow:none;clip-path:none;background:radial-gradient(circle,#fffef5 38%,rgba(45,75,90,.55) 42% 52%,transparent 56%)}
+@keyframes natale-cade{to{transform:translate3d(var(--dx,0px),calc(100lvh + 40px),0)}}
+[data-natale-fermo] .natale-neve i{animation-play-state:paused}
