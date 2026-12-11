@@ -14,24 +14,31 @@
  const sections=[...document.querySelectorAll('main .sezione, main .forno, main .tavolini, main .gruppo')].filter((x,i)=>!x.classList.contains('gruppo')||i%3===0);
  for(const section of sections){const decoration=document.createElement('div');decoration.className='natale-festone';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=twig;section.prepend(decoration);}
  let width=0,height=0,flakes=[],frame=0,last=0,paused=false;
+ // I fiocchi vengono disegnati una volta sola; durante la caduta si spostano bitmap leggere.
+ const sprites=Array.from({length:8},(_,i)=>{
+  const crystal=i>=4,r=2+(i%4),size=36,sprite=document.createElement('canvas');sprite.width=sprite.height=size;
+  const c=sprite.getContext('2d');c.translate(size/2,size/2);c.fillStyle='#fffef5';c.strokeStyle='rgba(45,75,90,.65)';c.lineWidth=.9;
+  if(crystal){c.beginPath();for(let j=0;j<6;j++){const a=j*Math.PI/3;c.moveTo(0,0);c.lineTo(Math.cos(a)*r*2.2,Math.sin(a)*r*2.2);}c.lineWidth=2;c.stroke();c.strokeStyle='#fffef5';c.lineWidth=1;c.stroke();}
+  else{c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.fill();c.stroke();}
+  return sprite;
+ });
  try{paused=localStorage.getItem('natale-effetti-pausa')==='1';}catch{}
  function resize(){
-  width=innerWidth;height=innerHeight;const dpr=Math.min(devicePixelRatio||1,1.5);
+  width=innerWidth;height=innerHeight;const dpr=Math.min(devicePixelRatio||1,width<600?1:1.25);
   canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
-  flakes=Array.from({length:width<600?90:230},(_,i)=>({x:Math.random()*width,y:Math.random()*height,r:2.2+Math.random()*3.6,speed:40+Math.random()*60,phase:Math.random()*Math.PI*2,crystal:i%6===0}));
+  flakes=Array.from({length:width<600?42:120},(_,i)=>({x:Math.random()*width,y:Math.random()*height,sprite:sprites[(i%6===0?4:0)+i%4],speed:36+Math.random()*54,phase:Math.random()*Math.PI*2}));
  }
  function draw(now){
   frame=0;if(paused||reduced.matches||document.hidden)return;
+  // Limitare solo la neve a 30 disegni/s: lo scorrimento e i controlli restano nativi.
+  if(last&&now-last<32){frame=requestAnimationFrame(draw);return;}
   const elapsed=last?Math.min((now-last)/1000,.06):0;last=now;
   ctx.clearRect(0,0,width,height);
   for(const flake of flakes){
    flake.y+=flake.speed*elapsed;flake.x+=Math.sin(now/1800+flake.phase)*elapsed*12;
    if(flake.y>height+14){flake.y=-14;flake.x=Math.random()*width;}
    if(flake.x < -12)flake.x=width+12;if(flake.x>width+12)flake.x=-12;
-   ctx.save();ctx.translate(flake.x,flake.y);ctx.globalAlpha=1;ctx.lineWidth=1.1;ctx.shadowColor="rgba(40,70,90,.35)";ctx.shadowBlur=4;
-   ctx.strokeStyle='rgba(45,75,90,.75)';ctx.fillStyle='#fffef5';
-   if(flake.crystal){const r=flake.r*2.6;ctx.beginPath();for(let j=0;j<6;j++){const a=j*Math.PI/3;ctx.moveTo(0,0);ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}ctx.strokeStyle='rgba(67,100,114,.28)';ctx.lineWidth=1.8;ctx.stroke();ctx.strokeStyle='#fffef5';ctx.lineWidth=.8;ctx.stroke();}
-   else{ctx.beginPath();ctx.arc(0,0,flake.r,0,Math.PI*2);ctx.fill();ctx.stroke();}ctx.restore();
+   ctx.drawImage(flake.sprite,flake.x-18,flake.y-18);
   }
   frame=requestAnimationFrame(draw);
  }

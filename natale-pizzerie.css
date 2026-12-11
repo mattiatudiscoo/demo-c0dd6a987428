@@ -93,3 +93,10 @@
 [data-natale="percoto"] .nastro b{color:#f2c75c}
 [data-natale="lemeti"] .apertura{position:relative}
 [data-natale="lemeti"] .apertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(-45deg,#fff8e9 0 12px,#b63823 12px 24px);pointer-events:none}
+
+/* Telefono: solo gli effetti costosi si fermano (luci e ornamenti statici, niente filtri ridisegnati). La neve resta. */
+@media(max-width:700px){
+ [data-natale] .natale-luci .luce,[data-natale] .natale-ornamento,.natale-stella{animation:none!important}
+ [data-natale] .natale-luci:not(.natale-luci-persistenti) .luce{filter:none}
+ .natale-atmosfera{display:none}
+}
