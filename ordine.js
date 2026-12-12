@@ -98,6 +98,12 @@
   const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   // Una pizza con due misure è una voce; gli altri piatti sono voci autonome.
   const vociMenu = $$('[data-voce], [data-piatto]').filter(p => p.matches('[data-voce]') || !p.closest('[data-voce]'));
+  const conteggioRicerca = $('[data-risultati-ricerca]'), cancellaRicerca = $('[data-cerca-cancella]');
+  function mostraRisultati(n, q) {
+    if (conteggioRicerca) conteggioRicerca.textContent = q ? `${n === 1 ? '1 proposta trovata' : n + ' proposte trovate'}` : `${vociMenu.length} proposte nel menù`;
+    if (cancellaRicerca) cancellaRicerca.hidden = !q;
+  }
+  mostraRisultati(vociMenu.length, '');
   cerca?.addEventListener('input', () => {
     const q = norm(cerca.value.trim());
     let n = 0;
@@ -105,7 +111,9 @@
     vociMenu.forEach(p => { const ok = !q || norm(p.textContent).includes(q); p.hidden = !ok; if (ok) n++; });
     $$('[data-gruppo]').forEach(g => g.hidden = !vociMenu.some(p => g.contains(p) && !p.hidden));
     if (vuoto) vuoto.hidden = n > 0;
+    mostraRisultati(n, q);
   });
+  cancellaRicerca?.addEventListener('click', () => { cerca.value = ''; cerca.dispatchEvent(new Event('input')); cerca.focus(); });
   $('[data-azzera]')?.addEventListener('click', () => { cerca.value = ''; cerca.dispatchEvent(new Event('input')); cerca.focus(); });
 
   // --- l'ordine ---

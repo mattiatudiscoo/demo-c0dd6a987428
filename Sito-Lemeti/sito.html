@@ -6,7 +6,8 @@
 <title>Lemeti · pizza e kebab a domicilio · Trivignano Udinese</title>
 <meta name="description" content="Pizza e kebab a Trivignano Udinese, Via Udine 19. Sopra i 10 euro la consegna è gratis: ordina su WhatsApp o chiama lo 0432 999663.">
 <meta name="theme-color" content="#fff0b5">
-<link rel="preload" href="../caratteri/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../caratteri/young-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../caratteri/karla-400-700.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/json" id="locale">{"nome":"Lemeti","chiave":"lemeti","whatsapp":"393271598927","sogliaConsegna":10,"orari":{"2":[["11:00","13:30"],["17:00","22:00"]],"3":[["11:00","13:30"],["17:00","22:00"]],"4":[["11:00","13:30"],["17:00","22:00"]],"5":[["11:00","13:30"],["17:00","22:00"]],"6":[["11:00","13:30"],["17:00","22:00"]],"0":[["11:00","13:30"],["17:00","22:00"]]}}</script>
 <style>
 @font-face{font-family:"Young Serif";src:url(../caratteri/young-serif-400.woff2) format("woff2");font-display:swap}
@@ -304,6 +305,27 @@ em,.tavolini figcaption,.gruppo>h3,.apertura h1 em{font-style:normal}
 
 @media(max-width:420px){[data-natale="lemeti"] .voce{grid-template-columns:minmax(0,1fr);gap:10px}[data-natale="lemeti"] .voce .misure{justify-self:start}[data-natale="lemeti"] .voce .misura .piu{min-width:82px}[data-natale="lemeti"] .voce p{max-width:38ch}}
 </style>
+<style id="rifinitura-uso">
+/* Ricerca e riepilogo: controlli leggibili anche con tastiera e schermi piccoli. */
+.cerca{min-width:0;gap:8px}.cerca input{min-width:0;width:100%;font-size:16px}
+.cerca [data-cerca-cancella]{flex:0 0 40px;width:40px;height:40px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font:600 24px/1 system-ui;cursor:pointer}
+.cerca [data-cerca-cancella]:hover{background:#0000000a}
+.risultati-ricerca{margin:0 0 22px;font-size:13px;color:var(--tenue);line-height:1.5}
+.foglio [data-vassoio-lista]{padding-bottom:8px}.foglio .passo button{min-width:44px;min-height:44px}
+.foglio .piccoli button{min-height:44px}.foglio .prezzo{font-variant-numeric:tabular-nums}
+.ordine-nota{font-size:13px;line-height:1.5;max-width:48ch;color:var(--tenue);margin:0 0 18px}
+.testata.scorre{background:var(--carta,var(--crema,#fffaf3));backdrop-filter:none;-webkit-backdrop-filter:none}
+@media(max-width:600px){.foglio{border-radius:14px;max-height:68dvh;padding:18px}.testata.scorre{background:var(--carta,var(--crema,#fffaf3))}}
+
+[data-natale="lemeti"] .comandi .cerca{flex:1 1 270px}
+[data-natale="lemeti"] .apertura h1{font-size:clamp(42px,5.1vw,76px);line-height:1.13;letter-spacing:-.025em;max-width:13ch;text-wrap:balance}
+[data-natale="lemeti"] .natale-saluto{font:600 16px/1.5 "Karla",system-ui,sans-serif}
+[data-natale="lemeti"] .testa h2{line-height:1.15;font-size:clamp(34px,4.8vw,60px)}
+[data-natale="lemeti"] .gruppo>h3{line-height:1.2;font-size:clamp(28px,3vw,38px)}
+[data-natale="lemeti"] .scelta-iniziale b{font-size:30px;line-height:1.5}
+[data-natale="lemeti"] .foglio h3{font-size:28px;line-height:1.2}
+@media(max-width:600px){[data-natale="lemeti"] .apertura h1{font-size:clamp(34px,10vw,44px)}[data-natale="lemeti"] .natale-saluto{font-size:14px}[data-natale="lemeti"] .scelta-iniziale b{font-size:28px}}
+</style>
 </head>
 <body data-natale="lemeti">
 <a class="salta" href="#menu">Vai al menu</a>
@@ -358,8 +380,9 @@ em,.tavolini figcaption,.gruppo>h3,.apertura h1 em{font-style:normal}
  
  <div class="comandi">
   <nav class="schede" data-schede aria-label="Categorie"><span class="indicatore" data-indicatore></span><a href="#pizze">Pizze</a><a href="#teglia">Teglia</a><a href="#fritti">Fritti</a><a href="#panini">Panini</a><a href="#arrotolati">Arrotolati</a></nav>
-  <label class="cerca"><span aria-hidden="true">⌕</span><input type="search" data-cerca placeholder="Cerca: bufala, speck, kebab…" aria-label="Cerca nel menu"></label>
+  <label class="cerca"><span aria-hidden="true">⌕</span><input type="search" data-cerca placeholder="Cerca: bufala, speck, kebab…" aria-label="Cerca nel menu"><button type="button" data-cerca-cancella aria-label="Cancella la ricerca" hidden>×</button></label>
  </div>
+ <p class="risultati-ricerca" data-risultati-ricerca role="status" aria-live="polite" aria-atomic="true"></p>
  <div class="gruppo" id="pizze" data-gruppo>
   <h3>le pizze <small>normale · maxi</small></h3>
   <div class="lista">
@@ -473,9 +496,10 @@ em,.tavolini figcaption,.gruppo>h3,.apertura h1 em{font-style:normal}
   <h3>Il tuo ordine</h3>
   <p class="soglia" data-soglia-testo></p>
   <div class="soglia-barra"><i></i></div>
+  <p class="ordine-nota">Invia una richiesta su WhatsApp. Il locale conferma disponibilità, totale e ritiro o consegna.</p>
   <ul data-vassoio-lista></ul>
   <div class="totale"><span>Totale indicativo</span><span data-vassoio-totale></span></div>
-  <div class="azioni"><a class="btn verde" data-whatsapp href="#" target="_blank" rel="noopener">Manda l'ordine su WhatsApp</a><a class="btn bordo" href="tel:+390432999663">Oppure chiama</a></div>
+  <div class="azioni"><a class="btn verde" data-whatsapp href="#" target="_blank" rel="noopener">Chiedi conferma su WhatsApp</a><a class="btn bordo" href="tel:+390432999663">Oppure chiama</a></div>
   <div class="piccoli"><button type="button" data-svuota>Svuota</button></div>
  </div>
  <div class="barra">
@@ -483,7 +507,7 @@ em,.tavolini figcaption,.gruppo>h3,.apertura h1 em{font-style:normal}
   <a class="rapido" href="tel:+390432999663">Chiama</a>
   <button type="button" class="riepilogo" data-vassoio-apri aria-controls="ordine" aria-expanded="false" aria-label="Apri il tuo ordine"><span><b data-vassoio-conta></b><small data-soglia-testo></small></span></button>
   <a class="whatsapp rapido" href="https://wa.me/393271598927" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="whatsapp invia" data-whatsapp href="#" target="_blank" rel="noopener">Invia</a>
+  <a class="whatsapp invia" data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp</a>
  </div>
 </div>
 
