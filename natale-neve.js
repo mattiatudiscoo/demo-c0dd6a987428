@@ -28,7 +28,7 @@
   if(stopped)body.classList.add('natale-regia-conclusa');
   body.toggleAttribute('data-natale-fermo',stopped);canvas.hidden=stopped;
   button.disabled=reduced.matches;button.setAttribute('aria-pressed',String(!paused&&!reduced.matches));
-  button.textContent=reduced.matches?'❄ Effetti ridotti':paused?'❄ Attiva la neve':'❄ Ferma gli effetti';
+  const label=reduced.matches?'❄ Effetti ridotti':paused?'❄ Attiva la neve':'❄ Ferma gli effetti';button.textContent=label;button.setAttribute('aria-label',label.slice(2));
  }
  button.addEventListener('click',()=>{paused=!paused;try{localStorage.setItem('natale-effetti-pausa',paused?'1':'0');}catch{}sync();});
  reduced.addEventListener('change',sync);document.addEventListener('visibilitychange',sync);

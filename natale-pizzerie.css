@@ -107,3 +107,8 @@
 .natale-neve i:nth-child(5n){border-radius:0;background:none;border:0;box-shadow:none;clip-path:none;background:radial-gradient(circle,#fffef5 38%,rgba(45,75,90,.55) 42% 52%,transparent 56%)}
 @keyframes natale-cade{to{transform:translate3d(var(--dx,0px),calc(100lvh + 40px),0)}}
 [data-natale-fermo] .natale-neve i{animation-play-state:paused}
+
+/* Telefono: l'interruttore diventa un cerchio con il solo fiocco, così non copre il testo */
+@media(max-width:600px){.natale-interruttore{width:44px;height:44px;padding:0;font-size:0;display:grid;place-items:center;border-radius:50%;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.natale-interruttore::before{content:"❄";font-size:20px;line-height:1}
+.natale-interruttore[aria-pressed="false"]{opacity:.7}.natale-interruttore[aria-pressed="false"]::before{content:"❄";text-decoration:line-through;opacity:.6}}
