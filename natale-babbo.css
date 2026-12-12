@@ -5,7 +5,7 @@
 .natale-babbo.attivo .braccio{animation:natale-saluto-editoriale 1.8s ease-in-out 2 alternate}
 .natale-babbo .augurio{font-family:Georgia,serif;font-size:12px;letter-spacing:.04em;fill:#6b392a}
 [data-natale="lemeti"] .natale-babbo{color:#7b382a}
-[data-natale="lemeti"] .natale-babbo .augurio{font-family:"Instrument Serif",Georgia,serif;font-size:15px;fill:#755328}
+[data-natale="lemeti"] .natale-babbo .augurio{font-family:"Young Serif",Georgia,serif;font-size:15px;fill:#755328}
 .natale-curato .natale-ornamento{display:none}
 .natale-slitta{position:absolute;left:8%;top:-12px;width:180px;z-index:3;pointer-events:none;color:#576944;opacity:0}
 .natale-slitta svg{display:block;width:100%;height:auto}

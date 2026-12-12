@@ -1,0 +1,50 @@
+# Bozza Lemeti
+
+## Design corrente
+
+`natale-babbo.js/css` integra il medaglione illustrato e un passaggio di slitta solo nell'apertura: nessun fumetto o personaggio fisso sopra il menu. Conservare il controllo pausa anche sulle animazioni WAAPI, il movimento ridotto e la priorità dei pulsanti d'ordine.
+
+`../natale-neve.js` aggiunge neve su canvas fisso, festoni lungo la pagina e comando pausa; rispetta movimento ridotto e visibilità della scheda. Nessuna interazione d'ordine nel modulo. Rimuoverne anche lo script per disattivare completamente la veste natalizia.
+
+La veste stagionale di Natale usa `body[data-natale="lemeti"]`, decorazioni SVG nell'apertura e `../natale-pizzerie.css`; per rimuoverla togliere il collegamento CSS, l'attributo e gli elementi `natale-*`, senza intervenire su dati o ordine. Conservare stelle oro, fiocco e tipografia serif distinti da Percoto.
+
+Movimento aggiuntivo in `../movimento-pizzerie.js`: ingresso sfalsato delle illustrazioni, scelta pizza/kebab con risposta delle immagini a mouse e tastiera, riscontro elastico sui prezzi. Nessun dato o logica d'ordine in questo modulo. Rispettare movimento ridotto e cancellare le animazioni quando la pagina è nascosta.
+
+`sito.html` usa crema, accento giallo delle tende, oliva e rosso; Instrument Serif per i titoli. Apertura con accessi distinti pizza/panini kebab e composizione illustrata (`../grafica-pizza.svg`, `../grafica-kebab.svg`). Il percorso della consegna rimane compatto; contatti e orari sono pannelli dritti, senza maschere da scontrino. Categorie sticky allineate all'altezza della testata. Ricerca e lista restano in `../ordine.js`. Conservare prezzi/dati e la compatibilità con file locali sul Mac; loghi e foto richiedono materiale dei titolari. Dettagli e prove correnti in [[Pizzerie — identità e direzione artistica]].
+
+
+**17/10 — verifica foto (Codex):** 9 prove DOM passate, SVG rasterizzati e tavola aperta; rendering integrato non certificato (Chrome SIGABRT). tutte le foto del `sito.html` attuale sostituite con SVG originali `illustrazione-*.svg`, dichiarati come illustrazioni. Nessuna foto certificata per riuso/attualità; Percoto proviene dalla gestione precedente, Lemeti ha identità parzialmente leggibile ma diritti e data non verificati. Originali conservati intatti, non più richiamati dal sito attuale; `bozza.html` resta archivio storico con foto di riferimento. Registro individuale con hash e fonti in [[Foto pizzerie — verifica e sostituzioni]]. Percoto mantiene il verde; Lemeti usa un segnaposto grafico al posto della facciata.
+
+**15/10 sera, rendering reale:** `verifica-pizzerie.mjs` passata a 1440/768/390/320 px su `sito.html`; immagini della mappa a inizio, metà e fine corsa aperte a 390 px: mappa intera, nessun taglio; foto senza fascia scura. Corretto il movimento ridotto (`data-rivela` visibili). La nota precedente su `verifica-siti.mjs` riguardava `bozza.html`.
+
+**15/10 — completamento Codex:** `sito.html` usa la corsa della mappa limitata al padding disponibile (200/180 px massimi), ricalcolata al resize e con movimento ridotto rispettato. Tolto dalla fila lo scatto `f-quadri.jpg`, che contiene una fascia scura nella fotografia originale (file conservato): restano 5 foto. Corrette ricerca di tutte le sezioni, schede nascoste e accessibilità della lista tramite `../ordine.js`. Nove prove DOM/logica passate sui due HTML reali; nessuna nuova verifica di rendering: Chrome termina con SIGABRT prima di DevTools. La prova `verifica-siti.mjs` citata nella nota precedente riguardava **bozza.html**, inclusi pesi e screenshot, non questi siti. Per il rendering attuale usare `../verifica-pizzerie.mjs`; verifica visiva desktop/mobile ancora aperta. Menu e prezzi Lemeti provengono dal Canva, ma attualità e autorizzazioni vanno confermate dal locale.
+
+**15/10 sera — rifinitura:** tolto il vuoto sotto l’apertura (padding 420→240 px mobile, 340→210 desktop) e lo spazio bianco sotto le didascalie dei riquadri foto (`align-items:flex-start`). Prova completa `verifica-siti.mjs` passata (184 KB, 6 richieste); screenshot a 1440 e 390 px aperti.
+
+**15/10/2026 — menu completo dal loro sito Canva:** 42 pizze in misura normale e maxi, più calzone, tegamino, teglia, fritti, panini e piadine, arrotolati, coi prezzi del Canva. Abbinamento prezzo-nome fatto sulla posizione dei testi nella pagina, non sull'ordine del testo, che è mescolato. Orari dal Canva: 11:00–13:30 e 17:00–22:00, lunedì chiuso. Sul menu c'è una pizza «Velox», come il locale di prima. Prezzi e orari da confermare col locale prima della consegna, perché non so quando è stato aggiornato il Canva.
+
+**14/10 notte — foto delle pizze e percorso più lento:** fila «Dal nostro forno» con 6 foto come stampe sul tavolino (`f-*.jpg`), solo quelle con il nome LEMETI: sulla stessa pagina di Restaurant Guru molte foto sono di **Velox Pizza**, il locale di prima allo stesso indirizzo, e vanno escluse. La mappa della consegna resta ferma sotto la barra per 380 px (300 su computer) mentre la scatola viaggia.
+
+**14/10/2026 sera — nuovo sito, concept «consegna» (`sito.html`):** il loro volantino dice **«Dopo i 10 euro la consegna è gratuita!»** e porta lo **0432 999663**; il cellulare 327 159 8927 è su WhatsApp. Look del locale: fondo pesca, ingredienti disegnati, insegna con le grazie, tende chiare e tavolini fuori. Il sito: pesca e crema, Instrument Serif come l'insegna, ingredienti disegnati che si muovono a velocità diverse, **strada della consegna che si disegna scorrendo con la scatola che arriva a casa**, la frase del volantino com'è, scelta Pizza o Kebab, ordine con **barra verso i 10 € della consegna gratis** e invio su WhatsApp già scritto. Piatti e ingredienti veri dal loro Canva; **prezzi e orari d'esempio**, scritti in pagina. Facciata ritagliata senza il pupazzo di Restaurant Guru. `bozza.html` resta come prima versione.
+
+**11/10/2026 22:33 — browser recuperato e siti rifiniti:** fotografie reali di riferimento nell’apertura di Percoto/Lemeti, galleria ingrandibile con dialogo nativo/Escape/ritorno focus, barra rapida menu/indicazioni/chiamata sul mobile. Ricerca e reset condivisi in `pizzerie.js`, stile in `pizzerie.css`; reset escluso correttamente dai pulsanti categoria. `anteprime.html` rinnovato: schede progetto, dati mancanti, collegamenti diretti e computer/tablet/390/320 px; corretto allargamento della griglia sul mobile. Prove Chrome isolato a 1440/768/390/320 px passate per tutte le proposte; immagini aperte, nessun overflow/errore JS/HTTP. Piadineria: icona SVG leggera, trasferimenti misurati circa 551 KB; font/foto/logo e saluto approvato conservati. Nessun sito pubblicato né contatto ai locali. Vero iPhone, dati finali e foto autorizzate restano aperti. [[Pizzerie locali — ricerca e bozze]], [[Sito Piadineria — completamento e verifiche]], [[Demo — presentazione e prossimi passi]].
+
+La bozza usa ora i due file condivisi `../pizzerie.css` e `../pizzerie.js`: per spostarla conservare anche quei file. L’illustrazione generica è stata sostituita nell’apertura dalle foto pubbliche già presenti; le immagini originali non sono state modificate.
+
+**09/10 18:39, ripresa Codex:** rifinita `bozza.html`: navigazione completa sul mobile, titoli adattabili, controlli da almeno 44 px, ricerca/filtri azzerabili con ritorno focus, dimensioni immagini esplicite. Scenari DOM e CSS passati (non rendering). Nuovo selettore comune in `../anteprime.html`. Chrome e WebKit automatici falliscono nella sessione; prova visiva desktop/iPhone resta aperta. Dettagli in [[Pizzerie locali — ricerca e bozze]].
+
+Prima proposta locale di Codex, 09/10/2026, autorizzata da Mattia. `bozza.html` è autonoma e apribile nel browser. Nessuna pubblicazione o contatto.
+
+Riferimenti: esterno del locale e sito Canva identificato dal collegamento pubblico di Restaurant Guru. Testi del menu letti dalla pagina pubblica Canva con titolo «Lemeti»; anteprima grafica del sito originale non ottenuta. Non dichiarare un confronto visivo completo col vecchio sito.
+
+Direzione grafica: crema, verde oliva, rosso pomodoro, titoli con grazie, illustrazione originale della pizza in SVG incorporata. Galleria di riferimento con foto pubbliche intere, fonte esplicita. Menu campione pizza/kebab con nomi e ingredienti letti nel Canva, ricerca e categorie; niente prezzi, allergeni o disponibilità inventati. Numeri telefonici pubblici 3271598927 e 0432999663 presenti anche nei link del Canva; da confermare prima della consegna.
+
+Verifica: struttura, dati del campione e risorse controllati; Chrome automatico non parte nella sandbox. Prova visiva desktop/mobile ancora aperta.
+
+Collegato a [[Pizzerie locali — ricerca e bozze]], [[Clienti — la lista]], [[Agenzia AI]].
+
+**17/10 — illustrazioni animate (Claude):** le SVG hanno CSS interno (vapore, pizza che dondola, foglie e mozzarella che pulsano, scatola in corsa, strada e spillo per Lemeti); ferme con movimento ridotto. Generate da `../animazioni-svg.py` (idempotente). Riquadri ora 640:440 con `cover`, senza bande. Prova browser 8/8 passata, immagini aperte a 1440 e 390; Safari/iPhone non provati.
+
+**17/10 — illustrazioni di Lemeti rifatte (Claude):** stile «adesivo» con contorno scuro e raggi, distinto da Percoto (geometrico, verde, dall'alto): fetta con formaggio che cola, kebab con spiedo e fiamme, pizza da cui esce uno spicchio, rucola che cade, scooter con ruote che girano. Generate da `../illustrazioni-lemeti.py`; `illustrazione-indirizzo.svg` invariata. Suite browser e prova movimento/movimento ridotto passate.
+
+**17/10 — siti resi diversi (Claude):** Percoto = banco e tabellone: elenco gusti a righe giganti numerate al posto del carosello, teglie in blocchi scuri con prezzi grandi, spigoli vivi, orari su «lavagna» verde scura. Lemeti = consegna e scontrini: orari e numeri come ricevute con bordo a zigzag in carattere monospazio su pannello pesca, facciata come polaroid, carosello polaroid e serif. Struttura JS/ARIA invariata. Prova browser 8/8 passata a 1440/768/390/320; la prova «dove» ora inquadra `.info,.locale` (prima prendeva il JSON `#locale`, quindi non guardava la sezione). Safari/iPhone non provati.
