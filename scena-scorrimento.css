@@ -1,0 +1,40 @@
+/* Scena guidata dallo scorrimento — comune a Percoto e Lemeti, colori e caratteri dal locale */
+.ss{position:relative;height:260svh;color:var(--ss-testo)}
+.ss-palco{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate;background:var(--ss-fondo)}
+.ss-fondo{position:absolute;left:0;right:0;bottom:3%;text-align:center;font:var(--ss-fontgrande);font-size:clamp(110px,24vw,360px);line-height:.8;letter-spacing:-.03em;color:var(--ss-ombra);white-space:nowrap;pointer-events:none;z-index:-1;text-transform:uppercase}
+.ss-testo{position:absolute;left:max(5vw,24px);top:20%;width:min(42vw,540px)}
+.ss-passo{position:absolute;inset:0 auto auto 0;width:100%;opacity:0;transform:translate3d(0,22px,0);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ss-passo.attivo{opacity:1;transform:none;pointer-events:auto}
+.ss-passo small{display:block;margin:0 0 16px;font:600 13px/1.3 var(--ss-fontcorpo);letter-spacing:.14em;text-transform:uppercase;color:var(--ss-accento)}
+.ss-passo h2{margin:0 0 18px;font:var(--ss-fonttitolo);font-size:clamp(64px,9vw,128px);line-height:.92;letter-spacing:-.01em;color:var(--ss-titolo)}
+.ss-passo p{margin:0 0 26px;max-width:30ch;font:400 clamp(17px,1.6vw,21px)/1.45 var(--ss-fontcorpo)}
+.ss-azioni{display:flex;flex-wrap:wrap;gap:12px}
+.ss-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font:700 15px/1 var(--ss-fontcorpo);text-decoration:none;background:var(--ss-btn);color:var(--ss-btntesto)}
+.ss-btn.vuoto{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.ss-btn:focus-visible{outline:3px solid var(--ss-accento);outline-offset:3px}
+.ss-oggetto{position:absolute;left:52vw;top:12svh;width:44vw;height:76svh;margin:0;will-change:transform,opacity}
+.ss-oggetto img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 28px 30px rgba(0,0,0,.28))}
+.ss-barra{position:absolute;left:max(5vw,24px);right:max(5vw,24px);bottom:7%;height:2px;background:var(--ss-linea)}
+.ss-barra i{display:block;height:100%;background:var(--ss-accento);transform:scaleX(0);transform-origin:left;will-change:transform}
+.ss-guida{position:absolute;left:max(5vw,24px);bottom:calc(7% + 14px);font:600 12px/1 var(--ss-fontcorpo);letter-spacing:.04em;color:var(--ss-accento)}
+.ss::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;z-index:3;background:repeating-linear-gradient(-45deg,#fff8e9 0 14px,var(--ss-striscia) 14px 28px)}
+.ss.percoto{--ss-fondo:#0b3d22;--ss-testo:#f4faee;--ss-titolo:#f4faee;--ss-accento:#acd34b;--ss-ombra:#ffffff08;--ss-linea:#f4faee26;--ss-btn:#acd34b;--ss-btntesto:#0c1f14;--ss-striscia:#c8232c;
+ --ss-fonttitolo:800 1em/1 "Barlow Condensed",sans-serif;--ss-fontgrande:800 1em/1 "Barlow Condensed",sans-serif;--ss-fontcorpo:"Barlow",system-ui,sans-serif}
+.ss.percoto .ss-passo h2{text-transform:uppercase}
+.ss.percoto .ss-passo:nth-child(3) h2{color:#acd34b}
+.ss.lemeti{--ss-fondo:linear-gradient(135deg,#fbe3cf,#f6d2b6);--ss-testo:#2a2220;--ss-titolo:#2a2220;--ss-accento:#a8321f;--ss-ombra:#e0412a12;--ss-linea:#2a222022;--ss-btn:#c93a24;--ss-btntesto:#fffaf3;--ss-striscia:#b63823;
+ --ss-fonttitolo:400 1em/1 "Young Serif",Georgia,serif;--ss-fontgrande:400 1em/1 "Young Serif",Georgia,serif;--ss-fontcorpo:"Karla",system-ui,sans-serif}
+.ss.lemeti .ss-passo h2{font-size:clamp(58px,8vw,110px)}
+@media(max-width:700px){
+ .ss{height:240svh}
+ .ss-oggetto{left:6vw;top:7svh;width:88vw;height:44svh}
+ .ss-testo{left:22px;right:22px;width:auto;top:55%}
+ .ss-passo h2{font-size:clamp(54px,17vw,84px)}.ss.lemeti .ss-passo h2{font-size:clamp(46px,14vw,70px)}
+ .ss-passo p{font-size:16px;margin-bottom:18px}.ss-passo small{margin-bottom:10px}
+ .ss-barra,.ss-guida{left:22px}.ss-barra{right:22px;bottom:calc(88px + env(safe-area-inset-bottom,0px))}.ss-guida{display:none}
+}
+.ss-fermo{height:auto}.ss-fermo .ss-palco{position:relative;height:auto;padding:70px 24px 60px}
+.ss-fermo .ss-testo,.ss-fermo .ss-passo{position:static;width:auto;transform:none;opacity:1}
+.ss-fermo .ss-passo{margin-bottom:34px}
+.ss-fermo .ss-oggetto{position:static;width:min(420px,80vw);height:auto;margin:0 auto 24px;display:inline-block;transform:none!important;opacity:1!important}
+.ss-fermo .ss-barra,.ss-fermo .ss-guida,.ss-fermo .ss-fondo{display:none}

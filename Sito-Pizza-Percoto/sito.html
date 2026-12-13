@@ -321,7 +321,7 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.elenco li:hover img,.elenco li:focus-within img{transform:translateX(-6px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.elenco img{transform:none!important}}
 </style>
-<link rel="stylesheet" href="../natale-pizzerie.css"><link rel="stylesheet" href="../natale-babbo.css">
+<link rel="stylesheet" href="../natale-pizzerie.css"><link rel="stylesheet" href="../natale-babbo.css"><link rel="stylesheet" href="../scena-scorrimento.css">
 <style id="finitura-su-misura">
 
 /* Insegna e listino: gerarchia netta, prezzi allineati e meno rumore attorno. */
@@ -403,6 +403,16 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
  <div class="banco-vetro" aria-hidden="true"></div>
  <div class="banco-legno" aria-hidden="true"></div>
 </section><aside class="natale-augurio"><small>Buone feste da Pizza Percoto</small><h2>Buon Natale dalla nostra tavola</h2></aside>
+<section class="ss percoto" aria-label="Al taglio, tonda, kebab" data-ss='{"passi":[0.3,0.62],"oggetti":{"pizza":[[0,38,0,-40,1.9,1],[0.3,0,0,90,1,1],[0.62,-4,0,200,0.95,1],[0.84,-60,8,300,0.7,0],[1,-60,8,300,0.7,0]],"kebab":[[0.52,70,6,24,0.8,0],[0.8,0,0,-8,1,1],[1,0,-2,-4,1.04,1]]}}'>
+<div class="ss-palco"><div class="ss-fondo" aria-hidden="true">Percoto</div>
+<figure class="ss-oggetto" data-o="pizza"><img src="../grafica-pizza.svg" alt="" width="600" height="600" loading="lazy" decoding="async"></figure>
+<figure class="ss-oggetto" data-o="kebab" style="opacity:0"><img src="../grafica-kebab.svg" alt="" width="500" height="600" loading="lazy" decoding="async"></figure>
+<div class="ss-testo">
+<div class="ss-passo attivo"><small>Dal nostro banco</small><h2>Al taglio.</h2><p>Pizza al taglio: scegli i gusti dal menù.</p><div class="ss-azioni"><a class="ss-btn" href="#menu">Guarda il menù</a></div></div>
+<div class="ss-passo" inert><small>Dal nostro banco</small><h2>Tonda.</h2><p>Pizza tonda, anche maxi.</p><div class="ss-azioni"><a class="ss-btn" href="#menu">Guarda il menù</a></div></div>
+<div class="ss-passo" inert><small>Dal nostro banco</small><h2>Kebab.</h2><p>Nel menù trovi anche il kebab. Prepara la lista e chiama.</p><div class="ss-azioni"><a class="ss-btn" href="#menu">Prepara l'ordine</a><a class="ss-btn vuoto" href="tel:+390432686917">0432 686917</a></div></div>
+</div>
+<p class="ss-guida" aria-hidden="true">Scorri ↓</p><div class="ss-barra" aria-hidden="true"><i></i></div></div></section>
 
 <div class="nastro" aria-hidden="true"><div data-nastro-css>
  <span>Al taglio</span><b>/</b><span>Tonde</span><b>/</b><span>Kebab</span><b>/</b><span>Asporto e consegne</span><b>/</b><span>Via Aquileia 45</span><b>/</b>
@@ -494,6 +504,6 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
 </div>
 <script src="../ordine.js" defer></script>
 <script src="../movimento-pizzerie.js" defer></script>
-<script src="../natale-neve.js" defer></script><script src="../natale-babbo.js" defer></script>
+<script src="../natale-neve.js" defer></script><script src="../natale-babbo.js" defer></script><script src="../scena-scorrimento.js" defer></script>
 </body>
 </html>
