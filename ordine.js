@@ -54,17 +54,31 @@
     // si parte da 0 a pagina ferma in cima: un elemento già visibile all'apertura non deve partire a metà animazione
     scorrono.forEach(e => {
       const r = e.getBoundingClientRect(), crudo = (h - r.top) / (h + r.height), inizio = Math.max(0, (h - r.top - scrollY) / (h + r.height));
-      e.style.setProperty('--p', Math.min(1, Math.max(0, (crudo - inizio) / (1 - inizio || 1))).toFixed(4));
+      const v = Math.min(1, Math.max(0, (crudo - inizio) / (1 - inizio || 1))).toFixed(4);
+      if (e._p !== v) { e._p = v; e.style.setProperty('--p', v); }
     });
   }
   if (!fermo) {
     addEventListener('scroll', () => { spinta += Math.abs(scrollY - ultimoY); ultimoY = scrollY; if (!inCorso) { inCorso = true; requestAnimationFrame(passo); } }, { passive: true });
     addEventListener('resize', passo); passo();
-    if (nastri.length) (function giro() {
-      spinta *= 0.9; pos -= 0.6 + Math.min(spinta, 400) * 0.04;
-      nastri.forEach(n => { const w = n.scrollWidth / 2; if (-pos >= w) pos += w; n.style.transform = `translateX(${pos}px)`; });
-      requestAnimationFrame(giro);
-    })();
+    if (nastri.length) {
+      // larghezze lette una volta (non a ogni frame: forzava il ricalcolo del layout) e ciclo fermo quando i nastri non si vedono
+      let larg = [], vedo = new Set(), vivo = false;
+      const misura = () => { larg = nastri.map(n => n.scrollWidth / 2); };
+      misura(); addEventListener('resize', misura); addEventListener('load', misura);
+      function giro() {
+        if (!vedo.size || document.hidden) { vivo = false; return; }
+        spinta *= 0.9; pos -= 0.6 + Math.min(spinta, 400) * 0.04;
+        nastri.forEach((n, i) => { const w = larg[i]; if (w && -pos >= w) pos += w; n.style.transform = `translateX(${pos}px)`; });
+        requestAnimationFrame(giro);
+      }
+      const parti = () => { if (!vivo && vedo.size && !document.hidden) { vivo = true; requestAnimationFrame(giro); } };
+      document.addEventListener('visibilitychange', parti);
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(v => { v.forEach(x => x.isIntersecting ? vedo.add(x.target) : vedo.delete(x.target)); parti(); });
+        nastri.forEach(n => io.observe(n));
+      } else { nastri.forEach(n => vedo.add(n)); parti(); }
+    }
   } else scorrono.forEach(e => e.style.setProperty('--p', .5));
 
   // --- comparse ---
