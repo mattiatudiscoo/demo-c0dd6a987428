@@ -38,3 +38,51 @@
 .ss-fermo .ss-passo{margin-bottom:34px}
 .ss-fermo .ss-oggetto{position:static;width:min(420px,80vw);height:auto;margin:0 auto 24px;display:inline-block;transform:none!important;opacity:1!important}
 .ss-fermo .ss-barra,.ss-fermo .ss-guida,.ss-fermo .ss-fondo{display:none}
+
+/* Due regie: Percoto presenta il prodotto al banco; Lemeti mantiene visibili le due scelte. */
+.apertura h1,.apertura h1 .verso>span{animation:none!important;opacity:1!important;transform:none!important}
+.ss.percoto{height:220svh}.ss.lemeti{height:260svh}
+.ss .ss-passo small{text-transform:none;letter-spacing:0;font-size:14px;line-height:1.5}
+.ss .ss-passo h2{line-height:.98}
+.ss .ss-btn{border-radius:4px;padding-inline:20px}
+.ss .ss-oggetto img{filter:none}
+.ss.percoto .ss-oggetto{left:49%;top:13%;width:48%;height:65%}
+.ss.percoto .ss-testo{top:22%;width:40%}
+.ss.percoto .ss-passo h2{font-size:clamp(62px,7.8vw,112px)}
+.ss.percoto .ss-passo:nth-child(2) h2{color:var(--ss-accento)}
+.ss.lemeti .ss-testo{top:24%;width:40%}
+.ss.lemeti .ss-passo h2{font-size:clamp(40px,5vw,70px);line-height:1.12;letter-spacing:-.03em}
+.ss.lemeti .ss-oggetto[data-o="pizza"]{left:51%;top:12%;width:35%;height:53%}
+.ss.lemeti .ss-oggetto[data-o="kebab"]{left:74%;top:30%;width:24%;height:52%}
+.ss.lemeti .ss-fondo{font-size:clamp(90px,18vw,220px);bottom:13%;letter-spacing:-.05em}
+.ss.lemeti .ss-palco::after{content:"";position:absolute;left:53%;right:5%;top:12%;bottom:22%;border-top:6px solid var(--giallo,#f4c33b);border-bottom:1px solid var(--ss-linea);pointer-events:none;z-index:-1}
+.ss-nota{position:absolute;right:5%;bottom:19%;font:400 12px/1.5 var(--ss-fontcorpo);opacity:.8;margin:0}
+.ss-passo p{max-width:34ch}
+@media(min-width:701px) and (max-width:1000px){.ss.lemeti .ss-passo h2{font-size:42px}.ss .ss-passo p{font-size:17px}.ss .ss-passo h2{overflow-wrap:normal}}
+@media(max-width:700px){
+ .ss.percoto{height:210svh}.ss.lemeti{height:250svh}
+ .ss.percoto .ss-oggetto{left:7%;top:9%;width:86%;height:37%}
+ .ss.percoto .ss-testo{top:51%;left:22px;right:22px;width:auto}
+ .ss.percoto .ss-passo h2{font-size:clamp(48px,14vw,66px);line-height:.94;margin-bottom:12px}
+ .ss.lemeti .ss-oggetto[data-o="pizza"]{left:0;top:11%;width:62%;height:34%}
+ .ss.lemeti .ss-oggetto[data-o="kebab"]{left:55%;top:10%;width:43%;height:37%}
+ .ss.lemeti .ss-testo{left:22px;right:22px;top:52%;width:auto}
+ .ss.lemeti .ss-passo h2{font-size:clamp(32px,9vw,44px);line-height:1.1;margin-bottom:12px}
+ .ss .ss-passo small{font-size:13px;margin-bottom:8px}.ss .ss-passo p{font-size:16px;line-height:1.4;margin-bottom:16px;max-width:35ch}
+ .ss .ss-azioni{gap:8px}.ss .ss-btn{font-size:14px;min-height:44px;padding-inline:16px}
+ .ss-nota{left:22px;right:22px;top:46%;bottom:auto;text-align:center;font-size:11px}
+ .ss.lemeti .ss-palco::after{left:22px;right:22px;top:10%;bottom:51%}
+ .ss.lemeti .ss-fondo{display:none}
+ .ss .ss-barra{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+}
+.ss.ss-fermo{height:auto}.ss.ss-fermo .ss-palco{height:auto}
+.ss.ss-fermo .ss-testo,.ss.ss-fermo .ss-oggetto,.ss.ss-fermo .ss-nota{position:static;inset:auto;width:auto;height:auto}
+.ss.ss-fermo .ss-oggetto{width:min(360px,75vw);margin:0 auto 20px;display:inline-block}
+.ss.ss-fermo .ss-palco::after{display:none}
+@media(max-width:700px) and (max-height:740px){
+ .ss.percoto .ss-oggetto{top:10%;height:29%}.ss.lemeti .ss-oggetto[data-o="pizza"]{top:10%;height:29%}.ss.lemeti .ss-oggetto[data-o="kebab"]{top:9%;height:32%}
+ .ss .ss-nota{top:40%}.ss.percoto .ss-testo,.ss.lemeti .ss-testo{top:46%}
+ .ss.percoto .ss-passo h2{font-size:44px}.ss.lemeti .ss-passo h2{font-size:28px}
+ .ss .ss-passo h2{margin-bottom:10px}.ss .ss-passo small{font-size:12px;margin-bottom:6px}
+ .ss .ss-passo p{font-size:14px;line-height:1.35;margin-bottom:12px}.ss .ss-btn{padding-inline:13px;font-size:13px}
+}
