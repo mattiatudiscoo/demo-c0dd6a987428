@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portfolio — siti web per le attività del territorio</title>
+<meta name="description" content="Una raccolta dei siti web che abbiamo progettato per locali e attività della zona.">
+<style>
+@font-face{font-family:"Young Serif";src:url(../caratteri/young-serif-400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Karla";src:url(../caratteri/karla-400-700.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--carta:#f7f1e8;--inchiostro:#1f1a17;--tenue:#6d6058;--accento:#c93a24;--linea:rgba(31,26,23,.14);--dolce:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--carta);color:var(--inchiostro);font:17px/1.55 "Karla",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.testata{padding:clamp(3rem,10vw,7rem) clamp(1.2rem,6vw,5rem) clamp(2rem,6vw,4rem);max-width:78rem;margin:auto}
+.etichetta{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tenue);font-weight:700}
+h1{font:400 clamp(2.4rem,8vw,5.6rem)/1.02 "Young Serif",Georgia,serif;margin:.6rem 0 1.2rem;max-width:14ch}
+h1 em{font-style:normal;color:var(--accento)}
+.testata p{max-width:38rem;color:var(--tenue);font-size:1.12rem}
+.elenco{max-width:78rem;margin:auto;padding:0 clamp(1.2rem,6vw,5rem) 4rem;display:grid;gap:clamp(2.5rem,6vw,4.5rem)}
+.progetto{display:grid;gap:1.2rem;grid-template-columns:1fr;align-items:center;border-top:1px solid var(--linea);padding-top:clamp(1.5rem,4vw,2.5rem)}
+@media(min-width:860px){.progetto{grid-template-columns:1.25fr 1fr;gap:3rem}.progetto:nth-child(even) .immagine{order:2}}
+.progetto>*{min-width:0}
+.immagine{display:block;overflow:hidden;border-radius:14px;background:#e8dfd2;aspect-ratio:1200/630}
+.immagine img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--dolce)}
+a.immagine:hover img,a.immagine:focus-visible img{transform:scale(1.035)}
+.numero{font:400 .95rem "Young Serif",serif;color:var(--accento)}
+h2{font:400 clamp(1.7rem,4.5vw,2.8rem)/1.1 "Young Serif",Georgia,serif;margin:.3rem 0 .7rem}
+.progetto p{color:var(--tenue);max-width:30rem}
+.dati{display:flex;flex-wrap:wrap;gap:.45rem;margin:1rem 0 1.3rem;padding:0;list-style:none}
+.dati li{border:1px solid var(--linea);border-radius:99px;padding:.2rem .75rem;font-size:.85rem}
+.vai{display:inline-flex;align-items:center;gap:.5rem;font-weight:700;color:var(--inchiostro);text-decoration:none;border-bottom:2px solid var(--accento);padding-bottom:.15rem}
+.vai:hover{color:var(--accento)}
+.riserva{display:grid;place-items:center;background:#1f1a17;color:#f7f1e8;font:400 clamp(1.2rem,3vw,1.8rem) "Young Serif",serif}
+.riservato{font-size:.9rem;color:var(--tenue);font-style:italic}
+footer{max-width:78rem;margin:auto;padding:2rem clamp(1.2rem,6vw,5rem) 4rem;border-top:1px solid var(--linea);color:var(--tenue);font-size:.92rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.entra{opacity:0;transform:translateY(18px);transition:opacity .9s var(--dolce),transform .9s var(--dolce)}
+.entra.visto,.nojs .entra{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<header class="testata">
+  <span class="etichetta">Portfolio · siti per le attività del territorio</span>
+  <h1>Siti che <em>vendono</em> la vostra attività.</h1>
+  <p>Menu, orari, contatti e ordini a portata di telefono, con un'identità che riconosce il locale. Qui trovate i progetti che abbiamo realizzato.</p>
+</header>
+
+<main class="elenco">
+  <article class="progetto entra">
+    <a class="immagine" href="../Sito-Pizza-Percoto/sito.html"><img src="percoto.webp" width="1200" height="630" alt="Anteprima del sito della pizzeria di Percoto" loading="lazy"></a>
+    <div>
+      <span class="numero">01</span>
+      <h2>Pizza Percoto</h2>
+      <p>Pizza al taglio e kebab da asporto. Un sito pensato per chi ordina dal telefono: menu per ingrediente, lista pronta da leggere o da inviare, scena a scorrimento con le pizze in primo piano.</p>
+      <ul class="dati"><li>Pizzeria</li><li>Menu e ordine</li><li>Animazione allo scorrimento</li><li>Mobile first</li></ul>
+      <a class="vai" href="../Sito-Pizza-Percoto/sito.html">Apri il sito →</a>
+    </div>
+  </article>
+
+  <article class="progetto entra">
+    <a class="immagine" href="../Sito-Lemeti/sito.html"><img src="lemeti.webp" width="1200" height="630" alt="Anteprima del sito della pizzeria Lemeti" loading="lazy"></a>
+    <div>
+      <span class="numero">02</span>
+      <h2>Lemeti</h2>
+      <p>Pizzeria e kebab con consegna. Illustrazioni su misura, menu consultabile con ricerca e filtri, riepilogo dell'ordine pronto da mandare su WhatsApp.</p>
+      <ul class="dati"><li>Pizzeria e kebab</li><li>Illustrazioni su misura</li><li>Ricerca nel menu</li><li>Ordine su WhatsApp</li></ul>
+      <a class="vai" href="../Sito-Lemeti/sito.html">Apri il sito →</a>
+    </div>
+  </article>
+
+  <article class="progetto entra">
+    <div class="immagine riserva" role="img" aria-label="Anteprima riservata"><span>Anteprima riservata</span></div>
+    <div>
+      <span class="numero">03</span>
+      <h2>La Lanterna</h2>
+      <p>Ristorante: restyling del sito con menu completo e QR dei tavoli, scena a scorrimento e identità conservata.</p>
+      <ul class="dati"><li>Ristorante</li><li>Menu con ricerca</li><li>QR sul tavolo</li></ul>
+      <span class="riservato">Anteprima riservata al titolare: la mostriamo su richiesta.</span>
+    </div>
+  </article>
+</main>
+
+<footer>Ogni sito è fatto su misura per l'attività, ottimizzato per il telefono e consegnato con assistenza dopo la messa online. Per un progetto simile parlatene con chi vi ha mandato questo link.</footer>
+
+<script>
+(function(){
+  var els=[].slice.call(document.querySelectorAll('.entra'));
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){els.forEach(function(e){e.classList.add('visto')});return}
+  var io=new IntersectionObserver(function(l){l.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visto');io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
