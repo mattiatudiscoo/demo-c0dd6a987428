@@ -14,13 +14,10 @@
  const sections=[...document.querySelectorAll('main .sezione, main .forno, main .tavolini, main .gruppo')].filter((x,i)=>!x.classList.contains('gruppo')||i%3===0);
  for(const section of sections){const decoration=document.createElement('div');decoration.className='natale-festone';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=twig;section.prepend(decoration);}
  let paused=false;
- // Neve in CSS: la anima il compositor del browser, quindi non si ferma durante lo scorrimento col dito (il disegno in JS sì, su iPhone).
- const flakes=[];
+ // Tre strati ripetibili: numero fisso di animazioni, senza un layer per fiocco.
  function build(){
-  const count=innerWidth<600?34:70;canvas.textContent='';
-  for(let i=0;i<count;i++){const f=document.createElement('i'),size=5+Math.random()*7;
-   f.style.cssText='left:'+(Math.random()*100).toFixed(1)+'%;width:'+size.toFixed(1)+'px;height:'+size.toFixed(1)+'px;--dx:'+((Math.random()-.5)*90).toFixed(0)+'px;animation-duration:'+(9+Math.random()*9).toFixed(1)+'s;animation-delay:-'+(Math.random()*18).toFixed(1)+'s';
-   canvas.append(f);}
+  canvas.textContent='';
+  for(let i=0;i<3;i++){const layer=document.createElement('span');layer.className='natale-neve-strato';canvas.append(layer);}
  }
  try{paused=localStorage.getItem('natale-effetti-pausa')==='1';}catch{}
  function sync(){

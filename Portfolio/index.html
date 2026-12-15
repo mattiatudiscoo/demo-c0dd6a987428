@@ -35,6 +35,7 @@ h2{font:400 clamp(1.7rem,4.5vw,2.8rem)/1.1 "Young Serif",Georgia,serif;margin:.3
 .riserva{display:grid;place-items:center;background:#1f1a17;color:#f7f1e8;font:400 clamp(1.2rem,3vw,1.8rem) "Young Serif",serif}
 .riservato{font-size:.9rem;color:var(--tenue);font-style:italic}
 footer{max-width:78rem;margin:auto;padding:2rem clamp(1.2rem,6vw,5rem) 4rem;border-top:1px solid var(--linea);color:var(--tenue);font-size:.92rem}
+.prezzi{border-top:1px solid var(--linea);padding-top:2rem}.prezzi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:1.5rem 0}.prezzo{border-top:3px solid var(--accento);padding-top:1rem}.prezzo h3{font-size:1.15rem}.prezzo strong{display:block;font:400 1.8rem/1.3 "Young Serif",Georgia,serif;margin:.6rem 0}.prezzo p{color:var(--tenue);font-size:.95rem}.prezzi .condizioni{color:var(--tenue);font-size:.9rem;max-width:65ch}@media(max-width:700px){.prezzi-grid{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 .entra{opacity:0;transform:translateY(18px);transition:opacity .9s var(--dolce),transform .9s var(--dolce)}
 .entra.visto,.nojs .entra{opacity:1;transform:none}
@@ -80,6 +81,16 @@ footer{max-width:78rem;margin:auto;padding:2rem clamp(1.2rem,6vw,5rem) 4rem;bord
       <span class="riservato">Anteprima riservata al titolare: la mostriamo su richiesta.</span>
     </div>
   </article>
+<section class="prezzi" aria-labelledby="prezzi-titolo">
+  <span class="etichetta">Progetti e investimento</span>
+  <h2 id="prezzi-titolo">Un punto di partenza chiaro.</h2>
+  <div class="prezzi-grid">
+    <article class="prezzo"><h3>Essenziale</h3><strong>Da 790 €</strong><p>Una pagina su misura, animazione leggera, contatti, mappa e menù base. Due giri di revisioni.</p></article>
+    <article class="prezzo"><h3>Completo</h3><strong>Da 1.190 €</strong><p>Fino a tre pagine, scena a scorrimento su misura, menù con ricerca e ottimizzazione delle foto fornite. Due giri di revisioni.</p></article>
+    <article class="prezzo"><h3>Su misura</h3><strong>Da 1.790 €</strong><p>Per progetti più articolati: definiamo insieme pagine, interazioni e integrazioni, poi prepariamo il preventivo.</p></article>
+  </div>
+  <p class="condizioni">Prezzi indicativi di realizzazione. Preventivo con inclusioni, imposte applicabili e totale prima dell'avvio. Dominio, hosting, foto e servizi esterni separati. Assistenza facoltativa da 29 €/mese; nuove pagine e funzionalità si concordano a parte.</p>
+</section>
 </main>
 
 <footer><strong>Tudisco Studio</strong> — ogni sito è fatto su misura per l'attività, ottimizzato per il telefono e consegnato con assistenza dopo la messa online. Per un progetto simile parlatene con chi vi ha mandato questo link.</footer>

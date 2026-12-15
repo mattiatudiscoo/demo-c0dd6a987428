@@ -16,7 +16,19 @@
   if(photo)img.src=photo;
  });
  const cuts=cfg.passi,clamp=n=>Math.min(1,Math.max(0,n)),ease=t=>t*t*(3-2*t);
- let frame=0,visible=true,current=-1;
+ const nativeMotion=typeof ViewTimeline==='function';let nativeAnimations=[];
+ function nativeSetup(){
+  nativeAnimations.forEach(a=>a.cancel());nativeAnimations=[];
+  if(!nativeMotion||reduced.matches)return;
+  try{
+   const timeline=new ViewTimeline({subject:sec,axis:'block'}),options={timeline,rangeStart:'contain 0%',rangeEnd:'contain 100%',fill:'both'};
+   for(const {el,k} of items)nativeAnimations.push(el.animate(k.map(([offset,x,y,r,s,o])=>({offset,transform:`translate3d(${x}%,${y}%,0) rotate(${r}deg) scale(${s})`,opacity:o,easing:'ease-in-out'})),options));
+   if(bar)nativeAnimations.push(bar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],options));
+  }catch{nativeAnimations.forEach(a=>a.cancel());nativeAnimations=[];}
+ }
+ let frame=0,visible=true,current=-1,start=0,distance=1,previousP=-1;
+ let viewportWidth=innerWidth,viewportHeight=innerHeight;
+ function measure(){start=sec.getBoundingClientRect().top+scrollY;distance=Math.max(1,sec.offsetHeight-innerHeight);previousP=-1;queue();}
  function pose(k,p){
   if(!k.length)return[0,0,0,1,1];
   if(p<=k[0][0])return k[0].slice(1);
@@ -25,19 +37,22 @@
  }
  function draw(){
   frame=0;if(!visible||document.hidden||reduced.matches)return;
-  const r=sec.getBoundingClientRect(),p=clamp(-r.top/Math.max(1,sec.offsetHeight-innerHeight));
-  for(const {el,k} of items){const [x,y,rot,s,o]=pose(k,p);el.style.transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) rotate(${rot.toFixed(1)}deg) scale(${s.toFixed(3)})`;el.style.opacity=o.toFixed(2);}
+  const p=clamp((scrollY-start)/distance);if(p===previousP)return;previousP=p;
+  if(!nativeAnimations.length)for(const item of items){const {el,k}=item,[x,y,rot,s,o]=pose(k,p),transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) rotate(${rot.toFixed(1)}deg) scale(${s.toFixed(3)})`,opacity=o.toFixed(2);if(item.transform!==transform){el.style.transform=transform;item.transform=transform;}if(item.opacity!==opacity){el.style.opacity=opacity;item.opacity=opacity;}}
   let n=0;while(n<cuts.length&&p>=cuts[n])n++;
   if(n!==current){current=n;steps.forEach((s,i)=>{s.classList.toggle('attivo',i===n);s.inert=i!==n;});}
-  if(bar)bar.style.transform=`scaleX(${p.toFixed(3)})`;
+  if(bar&&!nativeAnimations.length)bar.style.transform=`scaleX(${p.toFixed(3)})`;
  }
  const queue=()=>{if(!frame&&visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(draw);};
  function sync(){
-  sec.classList.toggle('ss-fermo',reduced.matches);
+  previousP=-1;items.forEach(item=>{item.transform=null;item.opacity=null;});sec.classList.toggle('ss-fermo',reduced.matches);nativeSetup();
   if(reduced.matches){cancelAnimationFrame(frame);frame=0;items.forEach(({el})=>{el.style.transform='';el.style.opacity='';});steps.forEach(s=>{s.classList.add('attivo');s.inert=false;});}
-  else{current=-1;steps.forEach(s=>{s.classList.remove('attivo');s.inert=true;});queue();}
+  else{current=-1;steps.forEach(s=>{s.classList.remove('attivo');s.inert=true;});measure();}
  }
- addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue,{passive:true});reduced.addEventListener('change',sync);
+ addEventListener('scroll',queue,{passive:true});
+ addEventListener('resize',()=>{if(innerWidth!==viewportWidth||(!matchMedia('(pointer:coarse)').matches&&innerHeight!==viewportHeight)){viewportWidth=innerWidth;viewportHeight=innerHeight;measure();}},{passive:true});reduced.addEventListener('change',sync);
+ if('ResizeObserver' in window)new ResizeObserver(()=>{if(!reduced.matches)measure();}).observe(document.querySelector('main')||document.body);
+ document.fonts?.ready.then(()=>{if(!reduced.matches)measure();});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0;}else queue();});
  if('IntersectionObserver' in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;if(visible)queue();else{cancelAnimationFrame(frame);frame=0;}},{rootMargin:'120px'}).observe(sec);
  sync();
