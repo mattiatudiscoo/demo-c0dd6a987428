@@ -275,7 +275,7 @@ footer b{font:400 30px/1 "Young Serif",Georgia,serif;color:var(--inchiostro);dis
 em,.tavolini figcaption,.gruppo>h3,.apertura h1 em{font-style:normal}
 .apertura h1,.tavolini h2,.testa h2{letter-spacing:-.01em}
 </style>
-<link rel="stylesheet" href="../natale-pizzerie.css?v=15dic-safari2"><link rel="stylesheet" href="../natale-babbo.css"><link rel="stylesheet" href="../scena-scorrimento.css">
+<link rel="stylesheet" href="../natale-pizzerie.css?v=15dic-crossbrowser"><link rel="stylesheet" href="../natale-babbo.css"><link rel="stylesheet" href="../scena-scorrimento.css">
 <style id="finitura-su-misura">
 
 /* La tenda gialla diventa il bordo del menù; serif per l'insegna, sans per la lettura. */
@@ -527,30 +527,35 @@ em,.tavolini figcaption,.gruppo>h3,.apertura h1 em{font-style:normal}
  const lung = via.getTotalLength();
  let attesa = false;
  const ridotto = matchMedia('(prefers-reduced-motion: reduce)');
+ const per=ap.querySelector('.percorso');let FERMA=0,inizio=0,fine=0,precedente=-1;
+ function misura(){
+  FERMA=ridotto.matches?0:Math.max(0,Math.min(innerWidth<900?200:180,parseFloat(getComputedStyle(ap).paddingBottom)-24));
+  const sposta=parseFloat(per.dataset.sposta||0);
+  inizio=Math.max(0,per.getBoundingClientRect().top+scrollY-sposta-90);
+  fine=ap.getBoundingClientRect().bottom+scrollY;precedente=-1;aggiorna();
+ }
  function aggiorna() {
   attesa = false;
-  // La corsa resta sempre nello spazio riservato sotto la mappa, anche dopo resize.
- const FERMA = ridotto.matches ? 0 : Math.max(0, Math.min(innerWidth < 900 ? 200 : 180, parseFloat(getComputedStyle(ap).paddingBottom) - 24));
-  // la mappa si ferma sotto la barra in alto per FERMA px di scorrimento, intanto la scatola viaggia con calma
-  const per = ap.querySelector('.percorso'), sposta = parseFloat(per.dataset.sposta || 0);
-  const naturale = per.getBoundingClientRect().top + scrollY - sposta, inizio = Math.max(0, naturale - 90);
+  // Fuori dall'apertura non ci sono letture di layout né disegni da aggiornare.
+  if(scrollY>fine&&precedente===1)return;
   const ora = Math.min(FERMA, Math.max(0, scrollY - inizio));
-  per.dataset.sposta = ora; per.style.transform = `translateY(${ora}px)`;
   const t = ridotto.matches ? 1 : Math.min(1, Math.max(0, scrollY / (inizio + FERMA || 1)));
+  if(t===precedente)return;precedente=t;
+  per.dataset.sposta = ora; per.style.transform = `translateY(${ora}px)`;
   const pt = via.getPointAtLength(t * lung), dopo = via.getPointAtLength(Math.min(lung, t * lung + 1));
   const ang = Math.atan2(dopo.y - pt.y, dopo.x - pt.x) * 180 / Math.PI;
   sc.setAttribute('transform', `translate(${pt.x} ${pt.y - 4}) rotate(${ang * .25})`);
   ap.style.setProperty('--strada', t.toFixed(3));
   ap.style.setProperty('--arrivo', Math.max(0, (t - .9) * 10).toFixed(3));
  }
- ridotto.addEventListener('change', aggiorna);
- addEventListener('resize', aggiorna);
+ ridotto.addEventListener('change', misura);
+ addEventListener('resize', misura);addEventListener('load',misura);document.fonts?.ready.then(misura);
  addEventListener('scroll', () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
- aggiorna();
+ misura();
 })();
 </script>
-<script src="../ordine.js" defer></script>
+<script src="../ordine.js?v=15dic-crossbrowser" defer></script>
 <script src="../movimento-pizzerie.js" defer></script>
-<script src="../natale-neve.js?v=15dic-safari2" defer></script><script src="../natale-babbo.js" defer></script><script src="../scena-scorrimento.js?v=15dic-safari2" defer></script>
+<script src="../natale-neve.js?v=15dic-crossbrowser" defer></script><script src="../natale-babbo.js" defer></script><script src="../scena-scorrimento.js?v=15dic-crossbrowser" defer></script>
 </body>
 </html>

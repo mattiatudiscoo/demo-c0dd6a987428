@@ -123,8 +123,5 @@
 .natale-interruttore[aria-pressed="false"]{opacity:.7}.natale-interruttore[aria-pressed="false"]::before{content:"❄";text-decoration:line-through;opacity:.6}}
 
 
-/* Scena in vista: un solo strato di neve. Regolatore: pagina lenta, effetti a schermo intero spenti. */
-[data-natale-scena] .natale-neve-strato:nth-child(n+2){display:none}
-[data-natale-leggero] .natale-neve,[data-natale-leggero] .natale-luci-persistenti{display:none!important}
-
-.natale-neve-strato:nth-child(3){display:none}
+/* La neve resta indipendente dallo scroll e visibile: solo pausa esplicita,
+   scheda nascosta o movimento ridotto possono fermarla. */
