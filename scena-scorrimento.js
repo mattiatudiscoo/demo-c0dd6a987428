@@ -19,7 +19,8 @@
  const warm=()=>items.forEach(({el})=>{const img=el.querySelector('img');if(!img)return;img.loading='eager';img.decoding='sync';img.decode?.().catch(()=>{});});
  if(document.readyState==='complete')warm();else addEventListener('load',warm,{once:true});
  const cuts=cfg.passi,clamp=n=>Math.min(1,Math.max(0,n)),ease=t=>t*t*(3-2*t);
- const nativeMotion=typeof ViewTimeline==='function';let nativeAnimations=[];
+ // Animazione nativa solo sui motori Chromium: in Safari l'implementazione di ViewTimeline scatta, meglio il calcolo a ogni frame.
+ const nativeMotion=typeof ViewTimeline==='function'&&navigator.userAgent.includes('Chrome/');let nativeAnimations=[];
  function nativeSetup(){
   nativeAnimations.forEach(a=>a.cancel());nativeAnimations=[];
   if(!nativeMotion||reduced.matches)return;
