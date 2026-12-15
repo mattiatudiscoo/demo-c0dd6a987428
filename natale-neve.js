@@ -10,6 +10,8 @@
  let scrolled;
  const scrollState=()=>{const next=scrollY>120;if(next!==scrolled){scrolled=next;body.toggleAttribute('data-natale-scorre',next);}};
  addEventListener('scroll',scrollState,{passive:true});scrollState();
+ // Durante lo scorrimento la neve si nasconde: niente livelli animati sotto la pagina che si muove, poi riprende da ferma.
+ let idle;addEventListener('scroll',()=>{body.setAttribute('data-natale-scroll','');clearTimeout(idle);idle=setTimeout(()=>body.removeAttribute('data-natale-scroll'),200);},{passive:true});
  const twig='<svg viewBox="0 0 300 48" aria-hidden="true"><path d="M0 24h90m120 0h90M80 24l-15-10m4 10L53 36m180-12 15-10m-15 10 16 12" stroke="currentColor" stroke-width="2" fill="none"/><path class="natale-stella" d="m150 4 6 13 15 2-11 10 3 14-13-7-13 7 3-14-11-10 15-2z" fill="#d5ab4f"/><circle cx="93" cy="24" r="5" fill="#a32625"/><circle cx="207" cy="24" r="5" fill="#a32625"/></svg>';
  const sections=[...document.querySelectorAll('main .sezione, main .forno, main .tavolini, main .gruppo')].filter((x,i)=>!x.classList.contains('gruppo')||i%3===0);
  for(const section of sections){const decoration=document.createElement('div');decoration.className='natale-festone';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=twig;section.prepend(decoration);}

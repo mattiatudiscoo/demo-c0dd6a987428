@@ -121,3 +121,8 @@
 @media(max-width:600px){.natale-interruttore{width:44px;height:44px;padding:0;font-size:0;display:grid;place-items:center;border-radius:50%;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .natale-interruttore::before{content:"❄";font-size:20px;line-height:1}
 .natale-interruttore[aria-pressed="false"]{opacity:.7}.natale-interruttore[aria-pressed="false"]::before{content:"❄";text-decoration:line-through;opacity:.6}}
+
+/* Scorrimento: neve nascosta e ferma finché la pagina si muove. */
+.natale-neve{transition:opacity .35s ease}
+[data-natale-scroll] .natale-neve{opacity:0;transition-duration:.08s}
+[data-natale-scroll] .natale-neve-strato{animation-play-state:paused}
