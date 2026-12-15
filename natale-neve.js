@@ -13,6 +13,13 @@
  const twig='<svg viewBox="0 0 300 48" aria-hidden="true"><path d="M0 24h90m120 0h90M80 24l-15-10m4 10L53 36m180-12 15-10m-15 10 16 12" stroke="currentColor" stroke-width="2" fill="none"/><path class="natale-stella" d="m150 4 6 13 15 2-11 10 3 14-13-7-13 7 3-14-11-10 15-2z" fill="#d5ab4f"/><circle cx="93" cy="24" r="5" fill="#a32625"/><circle cx="207" cy="24" r="5" fill="#a32625"/></svg>';
  const sections=[...document.querySelectorAll('main .sezione, main .forno, main .tavolini, main .gruppo')].filter((x,i)=>!x.classList.contains('gruppo')||i%3===0);
  for(const section of sections){const decoration=document.createElement('div');decoration.className='natale-festone';decoration.setAttribute('aria-hidden','true');decoration.innerHTML=twig;section.prepend(decoration);}
+ // Con la scena a scorrimento in vista resta un solo strato di neve: meno livelli a schermo intero sotto gli oggetti che ruotano.
+ const scena=document.querySelector('.ss');
+ if(scena&&'IntersectionObserver' in window)new IntersectionObserver(e=>body.toggleAttribute('data-natale-scena',e[0].isIntersecting),{rootMargin:'80px'}).observe(scena);
+ // Regolatore: se durante lo scorrimento troppi fotogrammi superano i 40 ms, neve e luci fisse si spengono da sole.
+ {let last=0,bad=0,n=0,on=false,idle;
+  const tick=t=>{if(!on)return;if(last){n++;if(t-last>40)bad++;}last=t;if(n>=60){if(bad>=5)body.setAttribute('data-natale-leggero','');n=0;bad=0;}requestAnimationFrame(tick);};
+  addEventListener('scroll',()=>{if(!on){on=true;last=0;n=0;bad=0;requestAnimationFrame(tick);}clearTimeout(idle);idle=setTimeout(()=>{on=false;},300);},{passive:true});}
  let paused=false;
  // Tre strati ripetibili: numero fisso di animazioni, senza un layer per fiocco.
  function build(){
