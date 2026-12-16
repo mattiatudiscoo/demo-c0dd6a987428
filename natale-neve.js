@@ -18,13 +18,27 @@
  // Tre strati ripetibili: numero fisso di animazioni, senza un layer per fiocco.
  function build(){
   canvas.textContent='';
+  if(snowCanvas){canvas.append(snowCanvas);return;}
   for(let i=0;i<2;i++){const layer=document.createElement('span');layer.className='natale-neve-strato';canvas.append(layer);}
  }
+ // Safari: la neve a strati CSS si fermava a ogni stop dello scroll (Safari ricostruisce i livelli); qui è un canvas disegnato a ogni frame, indipendente dai livelli.
+ let flakes=null,cw=0,ch=0,ctx=null,raf=0,lastT=0;
+ const snowCanvas=body.hasAttribute('data-natale-safari')?document.createElement('canvas'):null;
+ function fit(){if(!snowCanvas)return;const k=innerWidth*innerHeight>1500000?1:Math.min(2,devicePixelRatio||1);cw=Math.round(innerWidth*k);ch=Math.round(innerHeight*k);snowCanvas.width=cw;snowCanvas.height=ch;snowCanvas.style.cssText='position:absolute;inset:0;width:100%;height:100%';ctx=snowCanvas.getContext('2d');ctx.setTransform(k,0,0,k,0,0);flakes=Array.from({length:Math.round(Math.min(90,Math.max(36,innerWidth/18)))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1.4+Math.random()*2.8,v:28+Math.random()*52,a:Math.random()*6.28,w:.4+Math.random()*.9}));}
+ function snowFrame(t){
+  raf=0;if(!ctx||body.hasAttribute('data-natale-fermo'))return;
+  const dt=Math.min(.05,(t-(lastT||t))/1000);lastT=t;ctx.clearRect(0,0,innerWidth,innerHeight);
+  ctx.fillStyle='#fffef5';ctx.strokeStyle='rgba(45,75,90,.55)';ctx.lineWidth=1;
+  for(const f of flakes){f.y+=f.v*dt;f.a+=f.w*dt;if(f.y>innerHeight+8){f.y=-8;f.x=Math.random()*innerWidth;}const x=f.x+Math.sin(f.a)*14;ctx.beginPath();ctx.arc(x,f.y,f.r,0,6.283);ctx.fill();ctx.stroke();}
+  raf=requestAnimationFrame(snowFrame);
+ }
+ function snowSync(){if(!snowCanvas)return;if(body.hasAttribute('data-natale-fermo')){cancelAnimationFrame(raf);raf=0;lastT=0;}else if(!raf){lastT=0;raf=requestAnimationFrame(snowFrame);}}
+ if(snowCanvas){fit();addEventListener('resize',fit,{passive:true});}
  try{paused=localStorage.getItem('natale-effetti-pausa')==='1';}catch{}
  function sync(){
   const stopped=paused||reduced.matches||document.hidden;
   if(stopped)body.classList.add('natale-regia-conclusa');
-  body.toggleAttribute('data-natale-fermo',stopped);canvas.hidden=stopped;
+  body.toggleAttribute('data-natale-fermo',stopped);canvas.hidden=stopped;snowSync();
   button.disabled=reduced.matches;button.setAttribute('aria-pressed',String(!paused&&!reduced.matches));
   const label=reduced.matches?'❄ Effetti ridotti':paused?'❄ Attiva la neve':'❄ Ferma gli effetti';button.textContent=label;button.setAttribute('aria-label',label.slice(2));
  }
