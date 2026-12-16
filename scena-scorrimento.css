@@ -52,8 +52,8 @@
 .ss.percoto .ss-passo:nth-child(2) h2{color:var(--ss-accento)}
 .ss.lemeti .ss-testo{top:24%;width:40%}
 .ss.lemeti .ss-passo h2{font-size:clamp(40px,5vw,70px);line-height:1.12;letter-spacing:-.03em}
-.ss.lemeti .ss-oggetto[data-o="pizza"]{left:51%;top:12%;width:35%;height:53%}
-.ss.lemeti .ss-oggetto[data-o="kebab"]{left:74%;top:30%;width:24%;height:52%}
+.ss.lemeti .ss-oggetto[data-o="pizza"]{left:53%;top:15%;width:35%;height:50%}
+.ss.lemeti .ss-oggetto[data-o="kebab"]{left:75%;top:31%;width:22%;height:45%}
 .ss.lemeti .ss-fondo{font-size:clamp(90px,18vw,220px);bottom:13%;letter-spacing:-.05em}
 .ss.lemeti .ss-palco::after{content:"";position:absolute;left:53%;right:5%;top:12%;bottom:22%;border-top:6px solid var(--giallo,#f4c33b);border-bottom:1px solid var(--ss-linea);pointer-events:none;z-index:-1}
 .ss-nota{position:absolute;right:5%;bottom:19%;font:400 12px/1.5 var(--ss-fontcorpo);opacity:.8;margin:0}

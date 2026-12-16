@@ -29,11 +29,15 @@
   raf=0;if(!ctx||body.hasAttribute('data-natale-fermo'))return;
   const dt=Math.min(.05,(t-(lastT||t))/1000);lastT=t;ctx.clearRect(0,0,innerWidth,innerHeight);
   ctx.fillStyle='#fffef5';ctx.strokeStyle='rgba(45,75,90,.55)';ctx.lineWidth=1;
-  for(const f of flakes){f.y+=f.v*dt;f.a+=f.w*dt;if(f.y>innerHeight+8){f.y=-8;f.x=Math.random()*innerWidth;}const x=f.x+Math.sin(f.a)*14;ctx.beginPath();ctx.arc(x,f.y,f.r,0,6.283);ctx.fill();ctx.stroke();}
+  for(const f of flakes){f.y+=f.v*dt;f.a+=f.w*dt;if(f.y>innerHeight+8){f.y=-8;f.x=Math.random()*innerWidth;}const x=f.x+Math.sin(f.a)*14,R=f.r*1.9;ctx.save();ctx.translate(x,f.y);ctx.rotate(f.a*.5);ctx.beginPath();for(let k=0;k<3;k++){const a=k*1.0472;ctx.moveTo(Math.cos(a)*R,Math.sin(a)*R);ctx.lineTo(-Math.cos(a)*R,-Math.sin(a)*R);}ctx.lineWidth=f.r>2.6?2.4:1.8;ctx.strokeStyle='rgba(45,75,90,.5)';ctx.lineCap='round';ctx.stroke();ctx.lineWidth=f.r>2.6?1.3:.9;ctx.strokeStyle='#fffef5';ctx.stroke();ctx.restore();}
   raf=requestAnimationFrame(snowFrame);
  }
  function snowSync(){if(!snowCanvas)return;if(body.hasAttribute('data-natale-fermo')){cancelAnimationFrame(raf);raf=0;lastT=0;}else if(!raf){lastT=0;raf=requestAnimationFrame(snowFrame);}}
  if(snowCanvas){fit();addEventListener('resize',fit,{passive:true});}
+ // Safari: la fascia scorrevole in CSS si fermava durante lo scroll; qui la muove un ciclo a ogni frame.
+ const nastri=snowCanvas?[...document.querySelectorAll('.nastro [data-nastro-css]')]:[];
+ if(nastri.length&&!reduced.matches){nastri.forEach(n=>{n.style.animation='none';n.style.willChange='transform';});
+  let nt=0,nlast=0;const nloop=t=>{if(!document.hidden&&!body.hasAttribute('data-natale-fermo')){nt+=nlast?Math.min(80,t-nlast):0;nastri.forEach(n=>{n.style.transform='translate3d('+(-(nt/36000%1)*50).toFixed(3)+'%,0,0)';});}nlast=t;requestAnimationFrame(nloop);};requestAnimationFrame(nloop);}
  try{paused=localStorage.getItem('natale-effetti-pausa')==='1';}catch{}
  function sync(){
   const stopped=paused||reduced.matches||document.hidden;
