@@ -126,7 +126,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .schede{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;background:rgba(12,31,20,.06);border-radius:99px;width:max-content;max-width:100%}
 .schede::-webkit-scrollbar{display:none}
 .schede a{position:relative;z-index:1;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:99px;white-space:nowrap;transition:color .3s}
-.schede a[aria-current=true]{color:var(--crema)}
+.schede a[aria-current=true]{color:var(--crema);background:var(--inchiostro)}
+.indicatore{display:none}
 .indicatore{position:absolute;left:0;top:4px;bottom:4px;border-radius:99px;background:var(--inchiostro);transition:transform .45s var(--molla),width .45s var(--molla)}
 .cerca{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--linea);border-radius:14px;padding:0 14px;min-height:48px;max-width:420px;transition:border-color .2s,box-shadow .2s}
 .cerca:focus-within{border-color:var(--verde);box-shadow:0 0 0 4px rgba(172,211,75,.18)}
@@ -321,7 +322,7 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.elenco li:hover img,.elenco li:focus-within img{transform:translateX(-6px) rotate(-2deg)}}
 @media(prefers-reduced-motion:reduce){.elenco img{transform:none!important}}
 </style>
-<link rel="stylesheet" href="../natale-pizzerie.css?v=15dic-safari5"><link rel="stylesheet" href="../natale-babbo.css"><link rel="stylesheet" href="../scena-scorrimento.css">
+<link rel="stylesheet" href="../natale-pizzerie.css?v=15dic-safari7"><link rel="stylesheet" href="../natale-babbo.css"><link rel="stylesheet" href="../scena-scorrimento.css">
 <style id="finitura-su-misura">
 
 /* Insegna e listino: gerarchia netta, prezzi allineati e meno rumore attorno. */
@@ -499,8 +500,8 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
   <a class="chiama" href="tel:+390432686917">Chiama</a>
  </div>
 </div>
-<script src="../ordine.js?v=15dic-safari5" defer></script>
+<script src="../ordine.js?v=15dic-safari7" defer></script>
 <script src="../movimento-pizzerie.js" defer></script>
-<script src="../natale-neve.js?v=15dic-safari5" defer></script><script src="../natale-babbo.js" defer></script><script src="../scena-scorrimento.js?v=15dic-safari5" defer></script>
+<script src="../natale-neve.js?v=15dic-safari7" defer></script><script src="../natale-babbo.js" defer></script><script src="../scena-scorrimento.js?v=15dic-safari7" defer></script>
 </body>
 </html>
