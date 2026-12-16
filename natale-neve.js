@@ -2,6 +2,7 @@
 (() => {
  'use strict';
  if (!document.body.dataset.natale || document.querySelector('.natale-neve')) return;
+ if(/^((?!chrome|chromium|android|edg).)*safari/i.test(navigator.userAgent))document.body.setAttribute('data-natale-safari','');
  const body=document.body, reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const canvas=document.createElement('div');canvas.className='natale-neve';canvas.setAttribute('aria-hidden','true');body.append(canvas);
  const button=document.createElement('button');button.type='button';button.className='natale-interruttore';body.append(button);

@@ -125,3 +125,7 @@
 
 /* La neve resta indipendente dallo scroll e visibile: solo pausa esplicita,
    scheda nascosta o movimento ridotto possono fermarla. */
+
+/* Safari: luci ferme e un solo strato di neve (animazioni SVG e strati sovrapposti a tutto schermo ridisegnano a scatti su schermi Retina grandi). */
+[data-natale-safari] .natale-luci .luce{animation:none!important;opacity:.95!important;filter:none!important}
+[data-natale-safari] .natale-neve-strato:nth-child(n+2){display:none}
