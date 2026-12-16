@@ -21,7 +21,7 @@
 
 /* Neve e decorazioni lungo tutta la pagina. Nessuno strato cattura i clic. */
 .natale-neve{position:fixed;inset:0 0 auto;width:100%;height:100vh;height:100lvh;z-index:45;pointer-events:none!important}
-.natale-luci-persistenti{position:fixed;top:66px;height:36px;z-index:35;opacity:0}
+.natale-luci-persistenti{position:fixed;top:var(--natale-header,80px)!important;height:36px;z-index:35;opacity:0}
 [data-natale-scorre] .natale-luci-persistenti{opacity:.8}
 [data-natale="lemeti"] .natale-luci-persistenti{top:80px}
 [data-natale] .natale-luci .luce{animation:natale-luce 3.8s ease-in-out infinite alternate}
@@ -129,3 +129,7 @@
 /* Safari: luci ferme e un solo strato di neve (animazioni SVG e strati sovrapposti a tutto schermo ridisegnano a scatti su schermi Retina grandi). */
 [data-natale-safari] .natale-luci .luce{animation:none!important;opacity:.95!important;filter:none!important}
 [data-natale-safari] .natale-neve-strato:nth-child(n+2){display:none}
+
+/* Il cavo fisso deve restare leggibile anche sulla scena verde. */
+[data-natale="percoto"] .natale-luci-persistenti svg path{stroke:#fff3c9;stroke-opacity:.72;vector-effect:non-scaling-stroke}
+[data-natale-scorre] .natale-luci-persistenti{opacity:1}

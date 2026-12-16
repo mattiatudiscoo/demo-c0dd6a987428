@@ -87,5 +87,4 @@
  .ss .ss-passo p{font-size:14px;line-height:1.35;margin-bottom:12px}.ss .ss-btn{padding-inline:13px;font-size:13px}
 }
 .ss-passo{will-change:opacity,transform}
-.ss-passo{transition:opacity .14s ease,transform .3s ease}
-.ss-passo.attivo{transition:opacity .35s ease .12s,transform .6s cubic-bezier(.2,.8,.2,1) .08s}
+.ss.ss-guidata .ss-passo{transition:none!important}

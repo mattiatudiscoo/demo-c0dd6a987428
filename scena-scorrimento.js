@@ -19,6 +19,20 @@
  const warm=()=>items.forEach(({el})=>{const img=el.querySelector('img');if(!img)return;img.decoding='async';img.decode?.().catch(()=>{});});
  if(document.readyState==='complete')warm();else addEventListener('load',warm,{once:true});
  const cuts=cfg.passi,clamp=n=>Math.min(1,Math.max(0,n)),ease=t=>t*t*(3-2*t);
+ sec.classList.add('ss-guidata');
+ // Finestre disgiunte: prima esce il testo corrente, poi entra il successivo.
+ // Le pose dipendono solo dallo scroll, senza timer o transizioni accodate.
+ function textPose(p){
+  const band=.065;
+  steps.forEach((s,i)=>{
+   const enter=i===0?1:ease(clamp((p-cuts[i-1])/band));
+   const leave=i===steps.length-1?0:ease(clamp((p-(cuts[i]-band))/band));
+   const opacity=enter*(1-leave),y=(1-enter)*18-leave*18;
+   const o=opacity.toFixed(4),transform=`translate3d(0,${y.toFixed(2)}px,0)`,hidden=String(opacity<.01);
+   if(s.style.opacity!==o)s.style.opacity=o;if(s.style.transform!==transform)s.style.transform=transform;
+   if(s.inert!==(opacity<.05))s.inert=opacity<.05;if(s.getAttribute('aria-hidden')!==hidden)s.setAttribute('aria-hidden',hidden);
+  });
+ }
  // Animazione nativa solo sui motori Chromium: in Safari l'implementazione di ViewTimeline scatta, meglio il calcolo a ogni frame.
  const nativeMotion=typeof ViewTimeline==='function'&&navigator.userAgent.includes('Chrome/');let nativeAnimations=[];
  function nativeSetup(){
@@ -44,13 +58,14 @@
   const p=clamp((scrollY-start)/distance);if(p===previousP)return;previousP=p;
   if(!nativeAnimations.length)for(const item of items){const {el,k}=item,[x,y,rot,s,o]=pose(k,p),transform=`translate3d(${x.toFixed(2)}%,${y.toFixed(2)}%,0) rotate(${rot.toFixed(1)}deg) scale(${s.toFixed(3)})`,opacity=o.toFixed(2);if(item.transform!==transform){el.style.transform=transform;item.transform=transform;}if(item.opacity!==opacity){el.style.opacity=opacity;item.opacity=opacity;}}
   let n=0;while(n<cuts.length&&p>=cuts[n])n++;
-  if(n!==current){current=n;steps.forEach((s,i)=>{s.classList.toggle('attivo',i===n);s.inert=i!==n;});}
+  if(n!==current){current=n;steps.forEach((s,i)=>s.classList.toggle('attivo',i===n));}
+  textPose(p);
   if(bar&&!nativeAnimations.length)bar.style.transform=`scaleX(${p.toFixed(3)})`;
  }
  const queue=()=>{if(!frame&&visible&&!document.hidden&&!reduced.matches)frame=requestAnimationFrame(draw);};
  function sync(){
   previousP=-1;items.forEach(item=>{item.transform=null;item.opacity=null;});sec.classList.toggle('ss-fermo',reduced.matches);nativeSetup();
-  if(reduced.matches){cancelAnimationFrame(frame);frame=0;items.forEach(({el})=>{el.style.transform='';el.style.opacity='';});steps.forEach(s=>{s.classList.add('attivo');s.inert=false;});}
+  if(reduced.matches){cancelAnimationFrame(frame);frame=0;items.forEach(({el})=>{el.style.transform='';el.style.opacity='';});steps.forEach(s=>{s.classList.add('attivo');s.inert=false;s.removeAttribute('aria-hidden');s.style.opacity='';s.style.transform='';});}
   else{current=-1;steps.forEach(s=>{s.classList.remove('attivo');s.inert=true;});measure();}
  }
  addEventListener('scroll',queue,{passive:true});

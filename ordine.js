@@ -48,19 +48,25 @@
   // [data-nastro]: scorre più veloce quando si scorre la pagina.
   const scorrono = $$('[data-scorre]'), nastri = $$('[data-nastro]');
   let ultimoY = scrollY, spinta = 0, pos = 0, inCorso = false;
+  let geometrie=[];
+  function misuraScorrimento(){
+    const h=innerHeight;
+    geometrie=scorrono.map(e=>{let top=0,n=e;while(n){top+=n.offsetTop;n=n.offsetParent;}const height=e.offsetHeight;return{e,top,height,inizio:Math.max(0,(h-top)/(h+height||1))};});
+    passo();
+  }
   function passo() {
     inCorso = false;
     const h = innerHeight;
     // si parte da 0 a pagina ferma in cima: un elemento già visibile all'apertura non deve partire a metà animazione
-    scorrono.forEach(e => {
-      const r = e.getBoundingClientRect(), crudo = (h - r.top) / (h + r.height), inizio = Math.max(0, (h - r.top - scrollY) / (h + r.height));
+    geometrie.forEach(({e,top,height,inizio}) => {
+      const crudo=(h-top+scrollY)/(h+height||1);
       const v = Math.min(1, Math.max(0, (crudo - inizio) / (1 - inizio || 1))).toFixed(4);
       if (e._p !== v) { e._p = v; e.style.setProperty('--p', v); }
     });
   }
   if (!fermo) {
     addEventListener('scroll', () => { spinta += Math.abs(scrollY - ultimoY); ultimoY = scrollY; if (!inCorso) { inCorso = true; requestAnimationFrame(passo); } }, { passive: true });
-    addEventListener('resize', passo); passo();
+    addEventListener('resize', misuraScorrimento);addEventListener('load',misuraScorrimento);document.fonts?.ready.then(misuraScorrimento);misuraScorrimento();
     if (nastri.length) {
       // larghezze lette una volta (non a ogni frame: forzava il ricalcolo del layout) e ciclo fermo quando i nastri non si vedono
       let larg = [], vedo = new Set(), vivo = false;

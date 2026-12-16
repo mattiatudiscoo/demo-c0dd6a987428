@@ -7,7 +7,21 @@
  const canvas=document.createElement('div');canvas.className='natale-neve';canvas.setAttribute('aria-hidden','true');body.append(canvas);
  const button=document.createElement('button');button.type='button';button.className='natale-interruttore';body.append(button);
  document.querySelectorAll('.natale-luci .luce').forEach((g,i)=>g.style.setProperty('--l',i));const garland=document.querySelector('.natale-luci')?.cloneNode(true);
- if(garland){garland.classList.add('natale-luci-persistenti');body.append(garland);}
+ if(garland){garland.classList.add('natale-luci-persistenti');body.append(garland);
+  const sv=garland.querySelector('svg'),lem=document.querySelector('[data-natale]')?.getAttribute('data-natale')==='lemeti';
+  if(sv){garland.style.height='46px';const cols=['#e8392f','#ffd36b','#fff3c9','#5cc476','#f39a43'];
+   const disegna=()=>{const w=Math.max(320,innerWidth),n=Math.max(3,Math.round(w/230)),sg=w/n;let d='M-10 6',b='',k=0;
+    for(let i=0;i<n;i++){const x0=i*sg;d+='Q'+(x0+sg/2).toFixed(1)+' 30 '+(x0+sg).toFixed(1)+' 6';
+     [.27,.73].forEach(t=>{const x=x0+sg*t,y=6*(1-t)*(1-t)+60*t*(1-t)+6*t*t,c=cols[k++%cols.length];
+      b+='<g class="luce"><path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'v8" style="stroke:'+(lem?'#6b4a26':'#1d3a28')+';stroke-width:2;stroke-opacity:1;fill:none"/><ellipse cx="'+x.toFixed(1)+'" cy="'+(y+19).toFixed(1)+'" rx="12" ry="15" fill="'+c+'" opacity=".22"/><ellipse cx="'+x.toFixed(1)+'" cy="'+(y+19).toFixed(1)+'" rx="5.5" ry="8" fill="'+c+'" stroke="rgba(0,0,0,.35)" stroke-width=".8"/></g>';});}
+    sv.setAttribute('viewBox','0 0 '+w+' 46');sv.setAttribute('preserveAspectRatio','none');
+    sv.innerHTML='<path d="'+d+'" style="fill:none;stroke:rgba(20,35,25,.5);stroke-width:4;stroke-opacity:1"/><path d="'+d+'" style="fill:none;stroke:'+(lem?'#e7c37a':'#f6ecc4')+';stroke-width:1.8;stroke-opacity:1"/>'+b;};
+   disegna();addEventListener('resize',disegna,{passive:true});}}
+ const header=document.querySelector('[data-testata]');
+ if(header&&garland){
+  const alignLights=()=>body.style.setProperty('--natale-header',`${Math.ceil(header.getBoundingClientRect().height)+2}px`);
+  alignLights();if('ResizeObserver' in window)new ResizeObserver(alignLights).observe(header);else addEventListener('resize',alignLights,{passive:true});
+ }
  let scrolled;
  const scrollState=()=>{const next=scrollY>120;if(next!==scrolled){scrolled=next;body.toggleAttribute('data-natale-scorre',next);}};
  addEventListener('scroll',scrollState,{passive:true});scrollState();
