@@ -4,7 +4,7 @@
    Prezzo di lancio spento al volo da URL: ?lancio=no */
 window.PREZZI = {
   agenzia: "Tudisco Studio",            // nome provvisorio, marchio non verificato
-  contatto: { nome: "Mattia Tudisco", telefono: "334 578 9468", email: "mattiatudisco44@gmail.com" },
+  contatto: { nome: "Mattia Tudisco", telefono: "334 578 9468", email: "tudiscoostudio@gmail.com" },
   locale: "",
   lancio: true,
   lancioNota: "Prezzo di lancio per i primi tre locali, in cambio di due righe di recensione e del consenso a mostrare il lavoro.",
