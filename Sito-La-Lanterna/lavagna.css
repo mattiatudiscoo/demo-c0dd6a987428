@@ -1,0 +1,193 @@
+/* Lavagna: gesso su ardesia, ripreso dal murales del locale */
+body::before{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.07;mix-blend-mode:screen;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1,h2,h3{text-shadow:0 0 1px #efebe255}
+.piccolo,.luogo{font-family:var(--titolo);letter-spacing:.22em;text-transform:uppercase;font-size:13px}
+.piccolo::before,.luogo::before{content:"";display:inline-block;width:34px;height:2px;margin-right:14px;vertical-align:middle;background:repeating-linear-gradient(90deg,var(--oro) 0 9px,transparent 9px 13px)}
+.scena-prima h1{transform-origin:left bottom}
+.scena-prima h1 br+*,.scena-prima h1{letter-spacing:-.01em}
+.primario,.accessi .accesso-menu{border-radius:0;box-shadow:5px 5px 0 #efebe233;transition:transform .2s,box-shadow .2s}
+.primario:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 #efebe233}
+.gruppo h3{border-bottom:2px dashed #efebe266;color:var(--testo)}
+.prezzo,.piatto .prezzo{color:var(--testo)}
+.piatto{border-bottom:1px dashed #53565d}
+.categorie button[aria-pressed=true]{background:var(--oro);border-color:var(--oro)}
+.info-azioni span{border-bottom:2px solid transparent}
+.info-azioni>a:hover span{border-bottom-color:#efebe288}
+.locale-foto figure{border:0;outline:1px solid #efebe222;outline-offset:8px}
+.locale-foto figcaption{font-family:var(--titolo);letter-spacing:.14em;text-transform:uppercase;font-size:13px;padding:10px 0 0}
+.scena-fondo{color:#efebe209;-webkit-text-stroke:1px #efebe214}
+@media(prefers-reduced-motion:reduce){.primario{transition:none}}
+
+/* Murale intero (composizione grande del locale) come sfondo del menù */
+.menu{position:relative;isolation:isolate}
+.murale-fondo{position:sticky;top:0;z-index:-1;width:100vw;height:100svh;margin:0 calc(50% - 50vw) -100svh;overflow:hidden;pointer-events:none;background:#0f1012 center/cover no-repeat}
+.murale-fondo.pronto{background-image:url(assets/murale-parete.webp);animation:murale-entra .6s ease both}
+@keyframes murale-entra{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.murale-fondo.pronto{animation:none}}
+.murale-fondo::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#0f101299 0,#0f1012cc 70%),linear-gradient(90deg,#0f101266,#0f101200 60%)}
+@media(max-width:850px){.murale-fondo{background-size:100% auto;background-repeat:repeat-y;background-position:top center}.murale-fondo::after{background:#0f101280}}
+
+/* Carattere a gesso (Londrina Solid, OFL) per titoli e nomi, vicino alle scritte del murale */
+@font-face{font-family:Gesso;src:url('assets/londrina-solid-900.woff2') format('woff2');font-weight:900;font-display:block}
+:root{--titolo:Gesso,Barlow,'Arial Narrow',sans-serif}
+h1,h2,h3,h4{font-weight:900;letter-spacing:.005em;line-height:1}
+h1{line-height:.92}
+.piccolo,.luogo,.locale-foto figcaption{font-weight:900}
+.piatto h4{font-size:30px;letter-spacing:.01em}
+.prezzo{font-size:26px}
+.scena-fondo{letter-spacing:0}
+
+/* Sezioni ben separate: Panini · Sfiziosità · Bevande · Gin */
+.tipi{border:0;padding:0;gap:10px;flex-wrap:wrap}
+.tipo{font-family:var(--titolo);font-weight:900;font-size:26px;letter-spacing:.03em;text-transform:uppercase;padding:10px 24px 8px;min-height:56px;border:2px dashed #efebe255;color:var(--testo);background:#17181bcc;transition:transform .2s,background .2s}
+.tipo:hover{transform:translate(-2px,-2px);border-style:solid}
+.tipo.attivo{background:var(--oro);color:var(--fondo);border:2px solid var(--oro);box-shadow:5px 5px 0 #efebe233}
+.sezione-testa{margin:44px 0 6px;padding-bottom:22px;border-bottom:2px dashed #efebe266}
+.sezione-testa h3{font-size:clamp(64px,10vw,128px);line-height:.9;text-transform:uppercase}
+.sezione-testa p{margin:14px 0 0;font-size:18px;color:var(--secondario)}
+.gruppo h3{font-size:44px;text-transform:uppercase;letter-spacing:.04em}
+.gruppo{margin-top:40px}
+.bevande-vuoto{padding:48px 0;max-width:52ch}
+.bevande-vuoto p:not(.piccolo){font-size:18px;line-height:1.6;color:var(--secondario);margin:0 0 28px}
+@media(max-width:850px){.tipi{display:grid;grid-template-columns:1fr 1fr}.tipo{font-size:22px;padding-inline:10px}.sezione-testa{margin-top:30px}.piatto h4{font-size:26px}}
+
+/* Sito da QR: menù subito, bottoni a gesso, tutto allineato alla stessa colonna */
+:root{--lato:max(20px,calc((100vw - 1200px)/2))}
+header,main{max-width:none}
+header{padding:12px var(--lato)}
+.menu,.info,footer{max-width:none;margin:0;padding-inline:var(--lato)}
+.menu{padding-block:28px 56px;border-top:0;scroll-margin-top:0}
+.murale-fondo{margin-inline:calc(50% - 50vw)}
+.intro{padding:34px 0 8px}
+.intro h1{font-size:clamp(76px,11vw,140px);line-height:.88;max-width:none;text-transform:uppercase}
+.intro-testo{margin:16px 0 0;font-size:18px;color:var(--secondario)}
+.comandi{margin-top:26px}
+.sezione-testa{margin-top:30px}
+
+.ico{width:1.15em;height:1.15em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn-gesso{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 20px 6px;border:2px solid var(--oro);background:#17181bcc;color:var(--testo);text-decoration:none;font-family:var(--titolo);font-weight:900;font-size:22px;letter-spacing:.05em;text-transform:uppercase;box-shadow:4px 4px 0 #efebe233;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn-gesso small{font-family:LanternaText,Arial,sans-serif;font-weight:400;font-size:13px;letter-spacing:.02em;text-transform:none;color:var(--secondario);margin-left:4px}
+.btn-gesso:hover,.btn-gesso.pieno{background:var(--oro);color:var(--fondo)}
+.btn-gesso:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #efebe233}
+.btn-gesso.pieno small,.btn-gesso:hover small{color:#17181bb3}
+header .contatto{font-size:22px}header .contatto span{margin:0;color:inherit}
+.accessi{width:min(440px,calc(100% - 24px));gap:10px;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.accessi .btn-gesso{flex:1;min-height:52px;font-size:21px;background:#17181bf2;box-shadow:4px 4px 0 #0008}
+.accessi .btn-gesso.pieno{background:var(--oro)}
+.info-azioni{display:grid;gap:14px;align-content:start}
+.info-azioni>a.btn-gesso{display:grid;justify-items:start;gap:2px;padding:14px 20px 12px;border-bottom:2px solid var(--oro)}
+.info-azioni>a.btn-gesso small{margin:0 0 2px;font-size:12px}
+.info-azioni>a.btn-gesso span{display:inline-flex;align-items:center;gap:10px;font-size:26px;border:0}
+.info{padding-block:56px}
+footer{justify-content:flex-start}
+@media(max-width:600px){header{padding:10px 18px}header .contatto small{display:none}header .contatto{min-height:44px;font-size:20px;padding-inline:16px}.menu{padding-inline:18px}.info,footer{padding-inline:18px}.intro{padding-top:24px}.intro-testo{font-size:16px}}
+
+/* compattazione: tabs e primi piatti subito visibili */
+.intro{padding:22px 0 0}
+.intro h1{font-size:clamp(56px,7vw,96px)}
+.intro-testo{margin-top:10px;font-size:17px}
+.comandi{margin-top:18px}
+.sezione-testa{margin-top:22px;padding-bottom:14px}
+.sezione-testa h3{font-size:clamp(48px,6vw,80px)}
+.sezione-testa p{margin-top:8px;font-size:16px}
+.accessi{flex-direction:row}
+.accessi .btn-gesso{flex-direction:row;padding:6px 14px 4px}
+@media(max-width:600px){.intro h1{font-size:60px}.intro-testo{display:none}.sezione-testa h3{font-size:46px}.sezione-testa p{display:none}.info-azioni>a.btn-gesso{padding:12px 16px 10px}}
+.accessi a.btn-gesso{display:inline-flex;flex-direction:row;place-items:unset;min-height:46px;font-size:20px;padding:6px 14px 4px}
+.accessi a.btn-gesso:hover{outline:0}
+.info,footer{position:relative;z-index:2;background:var(--fondo)}
+.info-azioni>a.btn-gesso{place-items:start;text-align:left}.info-azioni>a.btn-gesso small,.info-azioni>a.btn-gesso span{justify-self:start;margin-left:0}
+@media(max-width:600px){.accessi a.btn-gesso{font-size:18px;white-space:nowrap;padding-inline:10px}}
+
+/* telefono: primo piatto subito visibile */
+@media(max-width:600px){
+.sezione-testa{display:none}
+.intro h1{font-size:48px}.intro{padding-top:14px}.comandi{margin-top:12px;gap:10px}
+.tipo{min-height:0;padding:8px 6px 6px;font-size:20px}
+.campo{margin-top:4px}
+.categorie{margin-top:10px;gap:6px;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.categorie::-webkit-scrollbar{display:none}.categorie button{flex:none;padding:7px 12px;font-size:14px}
+#nota-panini,#risultati{font-size:11px;margin:6px 0 0;color:var(--secondario);opacity:.8}
+.gruppo{margin-top:12px}.gruppo h3{font-size:34px;margin-bottom:0}
+.griglia{padding-bottom:0}.piatto h4{font-size:24px}
+}
+
+/* murale su tutta la pagina, fisso dietro a tutto */
+.murale-fondo{position:fixed;inset:0;width:100%;height:100%;margin:0;z-index:-1}
+html{background:#0f1012}
+.info,footer{background:#0f1012b3;backdrop-filter:none}
+@media(max-width:850px){.murale-fondo{background-size:cover;background-repeat:no-repeat;background-position:center}}
+/* Gin: toni di ginepro e agrumi */
+:root{--ginepro:#7fcdb5;--agrume:#f2a88b}
+.tipo[data-tipo=gin]{border-color:var(--ginepro);color:var(--ginepro)}
+.tipo[data-tipo=gin].attivo{background:var(--ginepro);color:#10201c;border-style:solid}
+.murale-fondo::before{content:"";position:absolute;inset:0;z-index:1;opacity:0;transition:opacity .5s;background:radial-gradient(ellipse at 15% 20%,#2f8f7a55,transparent 55%),radial-gradient(ellipse at 90% 80%,#d9777e33,transparent 50%)}
+body.is-gin .murale-fondo::before{opacity:1}
+body.is-gin .sezione-testa h3,body.is-gin .kicker,body.is-gin .piccolo{color:var(--ginepro)}
+body.is-gin .sezione-testa{border-bottom-color:#7fcdb566}
+body.is-gin #gin a,body.is-gin #gin button{border-color:var(--ginepro)}
+.cambia{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:48px;padding:28px 0 90px;border-top:2px dashed #efebe266}
+.cambia p{flex-basis:100%;text-align:center;margin:0 0 4px;font-family:var(--titolo);font-weight:900;font-size:26px;letter-spacing:.04em;text-transform:uppercase}
+.cambia .btn-gesso{flex:1 1 150px;max-width:240px}
+body.is-gin .cambia .btn-gesso:hover{background:var(--ginepro)}
+
+/* Correzioni di consultazione: controlli, tastiera e lettore su schermi piccoli. */
+@media(max-width:850px){.tipi{align-self:stretch;width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tipo{min-height:44px}
+.info summary{min-height:44px;padding-block:10px}
+body.lettore-aperto{overflow:hidden}
+dialog{overscroll-behavior:contain}
+.dialogo-barra{flex-wrap:wrap;z-index:1;left:0}
+.dialogo-barra h2{flex:1 1 100%;margin:0}
+.dialogo-barra button{font-family:LanternaText,Arial,sans-serif;min-height:44px}
+#pagina-grande{min-width:0;width:100%;max-width:100%}
+#lettore.ingrandito #pagina-grande{width:max(550px,150%);max-width:none}
+html.menu-pronto .menu-ripiego{display:none}
+html:not(.menu-pronto) .comandi,html:not(.menu-pronto) .sezione-testa,
+html:not(.menu-pronto) .categorie,html:not(.menu-pronto) #nota-panini,
+html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
+.menu-ripiego{line-height:1.6;color:var(--secondario)}
+/* murales del panino nell'intestazione del menù: in riga col titolo, non sopra ai comandi */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:24px;align-items:start}
+.intro>*:not(.intro-murales){grid-column:1}
+.intro-murales{grid-column:2;grid-row:1/span 3;justify-self:end;width:clamp(130px,12vw,170px);height:auto;aspect-ratio:1;object-fit:cover;margin:6px 10px 0 0;border:2px solid #efebe2;outline:2px dashed #efebe266;outline-offset:6px;box-shadow:6px 6px 0 #00000080;transform:rotate(2deg);pointer-events:none}
+@media(max-width:850px){.intro-murales{width:130px}}
+@media(max-width:600px){.intro-murales{width:84px;margin:4px 6px 0 0;outline-offset:4px;box-shadow:4px 4px 0 #00000080}}
+
+/* Controlli morbidi, con gli stessi materiali e colori della lavagna. */
+:root{--raggio-pillola:999px;--raggio-campo:14px;--ombra-controllo:0 4px 14px #0005}
+.btn-gesso,.primario,.tipo,.categorie button,.dialogo-barra button{border-radius:var(--raggio-pillola)}
+.btn-gesso,.primario,.tipo.attivo,.accessi .btn-gesso{box-shadow:var(--ombra-controllo)}
+.btn-gesso:hover,.primario:hover,.tipo:hover{transform:translateY(-1px);box-shadow:0 6px 18px #0006}
+.info-azioni>a.btn-gesso{border-radius:var(--raggio-campo)}
+.ricerca,input[type=search],dialog{border-radius:var(--raggio-campo)}
+
+/* Murale A definitivo: l'invito al menù è un collegamento utilizzabile. */
+.intro-murales{display:none}
+.mur{height:calc(100svh - 96px);margin:0 calc(50% - 50vw);position:relative;display:flex;justify-content:center;align-items:stretch;overflow:hidden;border-bottom:2px dashed #efebe266;background:#0f1012b3}
+.mur img{width:min(100%,1040px);height:100%;max-width:none;object-fit:cover;object-position:50% 44%;display:block}
+.mur-menu{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#17181b}
+.mur-menu:hover{transform:translateX(-50%)}
+#menu-titolo{scroll-margin-top:100px}
+@media(max-width:600px){.mur{height:calc(100svh - 150px)}.mur img{width:100%;object-position:50% 50%}}
+@media(min-width:601px){.mur{height:auto}.mur img{width:min(100%,680px);height:auto;object-fit:initial}}
+/* qa25 — desktop: murale come tavola a sinistra, titolo a destra, niente bande vuote */
+@media(min-width:901px){
+.mur{float:left;width:340px;height:auto;margin:34px 56px 28px 0;border:2px solid #efebe2;outline:2px dashed #efebe266;outline-offset:6px;box-shadow:6px 6px 0 #00000080;background:#0f1012}
+.mur img{width:100%;height:auto;object-fit:initial;display:block}
+.mur-menu{bottom:14px}
+.intro{padding-top:min(18svh,150px)}
+.intro h1{font-size:clamp(96px,11vw,150px)}
+.intro-testo{font-size:20px;max-width:30ch}
+.comandi{clear:both}
+}
+/* qa26 — categorie subito in prima schermata, pulsante «Guarda il menù» libero dalla barra fissa */
+@media(max-width:600px){
+.mur{height:clamp(300px,50svh,460px)}
+.mur img{object-fit:cover;object-position:50% 46%}
+.mur-menu{bottom:12px}
+.intro{padding-top:16px}
+}
+@media(min-width:901px){
+.mur{width:250px;margin:24px 52px 20px 0}
+.intro{padding-top:min(12svh,100px)}
+.intro h1{font-size:clamp(88px,9.5vw,130px)}
+}

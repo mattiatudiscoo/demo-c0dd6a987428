@@ -1,0 +1,51 @@
+/* Asporto: gli stessi materiali del menù, senza servizi o pagamenti aggiuntivi. */
+.piatto{padding:22px 0 17px}
+.piatto h4,.piatto .prezzo{font-size:26px}
+.piatto p,.gin-intro p{color:#dedad0;font-size:14px;line-height:1.6}
+/* Velo uniforme aggiuntivo: il contrasto resta alto anche sui tratti chiari. */
+.murale-fondo::after{background:linear-gradient(#0f1012dc,#0f1012dc)}
+.quantita{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.quantita button,.ordine-rimuovi{min-width:44px;min-height:44px;border:1px solid #efebe288;background:#17181bf2;color:var(--testo);font-size:22px;border-radius:2px}
+.quantita button:hover{background:var(--oro);color:var(--fondo)}
+.quantita output{min-width:28px;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.piatto .quantita{justify-content:flex-end;margin-top:8px}
+.ordine-barra{position:fixed;z-index:41;left:50%;transform:translateX(-50%);bottom:calc(max(16px,env(safe-area-inset-bottom)) + 60px);width:min(440px,calc(100% - 24px));min-height:52px;padding:10px 14px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;border:2px solid var(--oro);background:var(--oro);color:var(--fondo);box-shadow:4px 4px 0 #0009;text-align:left}
+.ordine-barra strong{font-family:var(--titolo);font-size:23px;line-height:1.1}
+.ordine-barra span{font-size:14px;font-weight:700;white-space:nowrap}
+body.ha-ordine{padding-bottom:calc(180px + env(safe-area-inset-bottom))}
+html{scroll-padding-bottom:150px}
+body.ordine-aperto{overflow:hidden}
+#ordine{width:min(760px,calc(100vw - 24px));max-height:90dvh;padding:20px;overscroll-behavior:contain}
+.ordine-testata{display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:-20px;z-index:2;background:var(--fondo);padding:16px 0;border-bottom:1px dashed var(--linea)}
+.ordine-testata h2{font-size:32px;line-height:1.1}
+.ordine-testata button{min-width:70px;min-height:44px;background:var(--oro);color:var(--fondo);border:0;font:inherit}
+.ordine-riga{padding:20px 0;border-bottom:1px dashed var(--linea);min-width:0}
+.ordine-riga h3{font-size:25px;line-height:1.2;overflow-wrap:anywhere}
+.ordine-riga-testa{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.ordine-prezzo{font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ordine-riga-azioni{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:12px 0}
+.ordine-rimuovi{font-size:14px;padding:0 12px}
+#ordine label{display:block;font-size:14px;color:var(--testo);margin-top:14px}
+#ordine input,#ordine textarea{display:block;width:100%;padding:12px;border:1px solid #858881;background:#101114;color:var(--testo);border-radius:2px;font:16px/1.5 LanternaText,Arial,sans-serif;min-height:48px}
+#ordine textarea{resize:vertical;min-height:88px}
+.ordine-campi{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.ordine-campi label:last-child{grid-column:1/-1}
+.ordine-totale{font-size:24px;font-family:var(--titolo);margin:24px 0 8px}
+.ordine-azioni{display:grid;gap:14px;margin-top:20px}
+.ordine-azioni a{width:100%;white-space:normal;text-align:center;line-height:1.2;min-height:48px}
+.ordine-azioni [aria-disabled=true]{opacity:.5;pointer-events:none}
+#ordine-svuota{font:inherit;text-decoration:underline;border:0;background:none;color:var(--testo);min-height:44px;padding:10px;justify-self:start}
+#ordine .ordine-nota{font-size:13px;line-height:1.6;color:var(--secondario)}
+@media(max-width:600px){
+ .piatto h4,.piatto .prezzo{font-size:22px}
+ .piatto{padding:19px 0 14px}
+ #ordine{padding:14px}.ordine-testata{top:-14px}
+ .ordine-campi{grid-template-columns:minmax(0,1fr)}
+ .ordine-barra strong{font-size:21px}.ordine-barra span{font-size:13px}
+ .ordine-riga h3{font-size:23px}
+}
+
+/* Controlli coerenti con le categorie e i collegamenti del menù. */
+.quantita button,.ordine-rimuovi,.ordine-testata button{border-radius:var(--raggio-pillola)}
+.ordine-barra{border-radius:var(--raggio-pillola);box-shadow:var(--ombra-controllo);padding-inline:20px}
+#ordine input,#ordine textarea{border-radius:var(--raggio-campo)}

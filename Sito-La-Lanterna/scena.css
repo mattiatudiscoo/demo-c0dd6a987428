@@ -1,0 +1,45 @@
+@font-face{font-family:LanternaText;src:url('assets/barlow-400.woff2') format('woff2');font-weight:400;font-display:swap}
+body{font-family:LanternaText,Arial,sans-serif;line-height:1.5;padding-bottom:90px}
+html{scroll-padding-top:110px}
+header{position:sticky;top:0;z-index:30;background:var(--fondo);padding:19px 48px;max-width:none}
+header .logo{width:158px}.contatto{font-size:15px}.anteprima{font-size:11px}
+main{max-width:none}.scena{position:relative;height:230svh;background:#131417;border-bottom:1px solid var(--linea)}
+.palco{height:100svh;position:sticky;top:0;overflow:hidden;isolation:isolate}
+.scena-fondo{position:absolute;inset:auto 0 2%;font:700 clamp(120px,24vw,380px)/.8 var(--titolo);letter-spacing:-.04em;color:#ffffff04;text-align:center;pointer-events:none;white-space:nowrap;z-index:-1}
+.scena-prima,.scena-dopo{position:absolute;top:13%;left:max(5vw,24px);width:45%;max-width:570px;will-change:transform,opacity}
+.scena-prima h1{font-size:clamp(72px,8.8vw,132px);line-height:.94;max-width:9ch;margin:0 0 28px}
+.scena-prima .luogo{font-size:15px;margin-bottom:26px}.scena-prima .invito{font-size:19px;max-width:30ch;margin:24px 0}
+.scena-dopo{top:24%;width:45%;opacity:0;transform:translateX(70px)}
+.scena-dopo h2{font-size:clamp(44px,6.3vw,82px);line-height:1.02;max-width:10ch}
+.scena-dopo p{max-width:34ch;font-size:18px;color:var(--secondario)}
+.scena-prodotto{position:absolute;right:0;top:0;width:52%;height:100%;margin:0;overflow:hidden;z-index:-1;-webkit-mask-image:linear-gradient(to right,transparent,#000 38%);mask-image:linear-gradient(to right,transparent,#000 38%)}
+.scena-prodotto img{width:100%;height:100%;object-fit:contain;object-position:62% 50%;display:block;will-change:transform;transform-origin:50% 40%}
+.scena-guida{position:absolute;bottom:15%;left:5%;color:var(--oro);font-size:12px;letter-spacing:.02em}
+.scena-binario{position:absolute;left:5%;right:5%;bottom:13%;height:1px;background:#efebe235}
+.scena-binario span{display:block;width:100%;height:2px;background:var(--oro);transform:scaleX(0);transform-origin:left;will-change:transform}
+.menu,.info,footer{max-width:1320px;margin-inline:auto}.menu{scroll-margin-top:100px}
+.menu .testata h2{font-size:clamp(48px,6vw,76px)}
+.menu .nota{max-width:85ch}.piatto .fonte{font-size:11px;opacity:.8}.piatto-intestazione .prezzo{font-variant-numeric:tabular-nums}
+.piatto h4{font-family:var(--titolo);font-size:27px;font-weight:700;letter-spacing:0}
+.piatto p{font-size:16px;line-height:1.5}.categorie{gap:7px}.campo input{font-size:16px}
+.accessi{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;display:flex;align-items:stretch;width:min(460px,calc(100% - 32px));padding:5px;border:1px solid var(--linea);background:#17181b;border-radius:4px;box-shadow:0 8px 26px #0005}
+.accessi a{flex:1;min-height:48px;display:grid;place-items:center;text-decoration:none;font-size:15px}
+.accessi .accesso-menu{background:var(--oro);color:var(--fondo);font-weight:bold}
+.accessi a:hover{outline:1px solid var(--oro);outline-offset:-2px}
+.info{border-top:1px solid var(--linea)}
+@media(max-width:850px){header{padding:16px 24px}.scena-prima h1{font-size:clamp(66px,10vw,90px)}.scena-prodotto{width:62%}.scena-prima{width:51%}.scena-dopo{width:51%}.scena-dopo h2{font-size:52px}}
+@media(max-width:600px){
+ header{padding:12px 20px;gap:12px}header .logo{width:122px}.contatto{font-size:13px}.contatto span{margin-left:7px}
+ .scena{height:210svh}.palco{height:100svh}.scena-prima{top:9%;left:22px;width:calc(100% - 44px)}
+ .scena-prima .luogo{font-size:13px;margin:0 0 18px}.scena-prima h1{font-size:clamp(58px,16vw,76px);max-width:10ch;margin-bottom:14px}
+ .scena-prima .invito{font-size:15px;line-height:1.45;max-width:25ch;margin:16px 0}
+ .scena-prodotto{width:100%;opacity:.42;-webkit-mask-image:none;mask-image:none}
+ .scena-dopo{left:22px;right:auto;top:12%;width:calc(100% - 44px)}.scena-dopo h2{font-size:clamp(44px,13vw,60px);max-width:11ch}.scena-dopo p{font-size:16px;max-width:29ch}
+ .scena-guida{left:22px;bottom:15%;font-size:11px}.scena-binario{left:22px;right:22px}.scena-fondo{bottom:25%;font-size:30vw}
+ .menu{padding:36px 20px}.testata{align-items:flex-start;gap:20px}.testo-link{white-space:normal;line-height:1.5}.gruppo h3{font-size:34px}.piatto h4{font-size:25px}
+ .accessi{bottom:max(10px,env(safe-area-inset-bottom));width:calc(100% - 24px)}
+}
+@media(prefers-reduced-motion:reduce){
+ .scena{height:auto}.palco{height:850px;position:relative}.scena-dopo,.scena-guida,.scena-binario{display:none}.scena-prima,.scena-prodotto,.scena-prodotto img{will-change:auto;transform:none!important;opacity:1!important}
+}
+@media(max-width:600px) and (prefers-reduced-motion:reduce){.palco{height:760px}}
