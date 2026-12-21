@@ -256,3 +256,5 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 .categorie{position:sticky;top:var(--hh,73px);z-index:20;background:#17181bf2;padding:8px 0;margin-top:0}
 .torna-su{position:fixed;right:14px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px);z-index:42;width:40px;height:40px;opacity:.88;border-radius:50%;border:2px solid #efebe2;background:#17181b;color:#efebe2;font:900 20px/1 Londrina,"Londrina Solid",sans-serif;box-shadow:3px 3px 0 #00000080;cursor:pointer}
 .torna-su[hidden]{display:none}
+/* qa32 — solo Mac/desktop: ai lati del murale il fondo è il murale di parete trasparente come nel menù, senza velo scuro in più */
+@media(min-width:601px){.mur{background:transparent}}
