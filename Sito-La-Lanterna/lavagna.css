@@ -258,3 +258,9 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 .torna-su[hidden]{display:none}
 /* qa32 — solo Mac/desktop: ai lati del murale il fondo è il murale di parete trasparente come nel menù, senza velo scuro in più */
 @media(min-width:601px){.mur{background:transparent}}
+/* qa33 — sorprendimi / condividi */
+.extra-azioni{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+.extra-azioni .btn-gesso{min-height:44px;font-size:15px;padding:8px 16px}
+.piatto.sorpresa{outline:2px dashed #efebe2;outline-offset:6px;border-radius:6px;animation:sorpresa 1s ease 2}
+@keyframes sorpresa{50%{background:#efebe222}}
+@media(prefers-reduced-motion:reduce){.piatto.sorpresa{animation:none;background:#efebe222}}
