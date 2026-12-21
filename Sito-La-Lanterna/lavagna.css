@@ -211,3 +211,19 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 .mur img{width:auto;height:100%;object-fit:contain}
 .mur-menu{display:none}
 }
+/* qa28 — murale del panino GRANDE come prima schermata, su desktop e telefono; il menù sotto */
+.mur{float:none;display:flex;justify-content:center;align-items:stretch;width:auto;max-width:none;margin:0 calc(50% - 50vw);height:calc(100svh - 104px);min-height:420px;border:0;outline:0;box-shadow:none;background:#0f1012b3;border-bottom:2px dashed #efebe266;overflow:hidden}
+.mur img{width:min(100%,760px);height:100%;max-width:none;object-fit:cover;object-position:50% 40%}
+.mur-menu{display:inline-flex;bottom:92px}
+.intro{text-align:left;padding-top:28px}
+@media(min-width:901px){
+.mur{margin:0 calc(50% - 50vw);float:none;width:auto;height:calc(100svh - 130px)}
+.mur img{width:min(100%,780px);height:100%;object-fit:cover;object-position:50% 38%}
+.mur-menu{bottom:96px}
+.intro{text-align:left}
+.intro h1{font-size:clamp(76px,9vw,130px)}
+.intro-testo{margin:16px 0 0;max-width:none}
+.intro h1,.intro-testo,.intro .piccolo{margin-inline:0;width:auto;text-align:left}
+}
+@media(max-width:600px){.mur{height:calc(100svh - 104px)}.mur img{width:100%;object-position:50% 46%}.mur-menu{bottom:88px}}
+@media(min-width:901px){.mur img{width:min(100%,570px);object-position:50% 44%}}
