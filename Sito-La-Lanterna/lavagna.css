@@ -227,3 +227,10 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 }
 @media(max-width:600px){.mur{height:calc(100svh - 104px)}.mur img{width:100%;object-position:50% 46%}.mur-menu{bottom:88px}}
 @media(min-width:901px){.mur img{width:min(100%,570px);object-position:50% 44%}}
+/* qa29 — telefono: murale INTERO, non tagliato; pulsante sotto l'immagine, sopra la barra fissa */
+@media(max-width:900px){
+.mur{flex-direction:column;align-items:center;justify-content:flex-start;height:calc(100svh - 188px);min-height:380px;padding:10px 0 0}
+.mur img{width:auto;max-width:100%;height:auto;flex:1 1 0;min-height:0;object-fit:contain;object-position:50% 50%}
+.mur-menu{position:static;transform:none;margin:10px 0 12px;flex:none}
+.mur-menu:hover{transform:none}
+}
