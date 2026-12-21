@@ -246,3 +246,13 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 .mur img{align-self:stretch}
 .mur-menu,.mur-menu:hover{position:static;transform:none;margin:14px 0 18px}
 }
+/* qa31 — niente fascia scura sopra il murale; voci più compatte; categorie fisse; torna su */
+.menu{padding-top:0}
+.piatto{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:end}
+.piatto-intestazione{grid-column:1/-1}
+.piatto>p{grid-column:1;margin:0}
+.piatto>.quantita{grid-column:2;margin:0;align-self:end}
+.piatto>.quantita:only-child{grid-column:1/-1}
+.categorie{position:sticky;top:var(--hh,73px);z-index:20;background:#17181bf2;padding:8px 0;margin-top:0}
+.torna-su{position:fixed;right:14px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 76px);z-index:42;width:40px;height:40px;opacity:.88;border-radius:50%;border:2px solid #efebe2;background:#17181b;color:#efebe2;font:900 20px/1 Londrina,"Londrina Solid",sans-serif;box-shadow:3px 3px 0 #00000080;cursor:pointer}
+.torna-su[hidden]{display:none}
