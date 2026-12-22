@@ -13,10 +13,10 @@
  const mk=(t,c)=>{const b=document.createElement('button');b.type='button';b.className='btn-gesso '+c;b.textContent=t;return b};
  const sorp=mk('Non so cosa scegliere: sorprendimi','sorprendimi');
  sorp.addEventListener('click',()=>{
-  const tab=document.querySelector('.tipi [data-tipo="panini"]');if(tab&&tab.getAttribute('aria-pressed')!=='true')tab.click();
+  const cat=document.querySelector('.categorie');if(!cat||cat.hidden||document.querySelector('#food').hidden)document.querySelector('.tipi [data-tipo="panini"]').click();
   const az=document.querySelector('#azzera');if(az&&!az.hidden)az.click();
   requestAnimationFrame(()=>{
-   const l=[...document.querySelectorAll('.piatto')].filter(x=>x.offsetParent&&/^Panini::/.test(x.dataset.voce||''));if(!l.length)return;
+   const l=[...document.querySelectorAll('.piatto')].filter(x=>x.offsetParent&&/^(Panini|Club sandwich|Piatti caldi|Novità 2027)::/.test(x.dataset.voce||''));if(!l.length)return;
    const p=l[Math.floor(Math.random()*l.length)];
    document.querySelectorAll('.piatto.sorpresa').forEach(x=>x.classList.remove('sorpresa'));
    p.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});p.classList.add('sorpresa');
