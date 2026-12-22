@@ -19,7 +19,7 @@
    const grid=el('div','griglia');
    for(const [group,title,price,description,page,prezzoTesto] of filtered.filter(x=>x[0]===name)){
     const card=el('article','piatto'), heading=el('div','piatto-intestazione');
-    card.dataset.voce=group+'::'+title;
+    card.dataset.voce=group+'::'+title;if(group==='Novità 2027'){card.classList.add('novita');card.append(el('span','etichetta-novita','Novità 2027'));}
     heading.append(el('h4','',title),el('span','prezzo',prezzoTesto||euro.format(price)));card.append(heading);
     if(description)card.append(el('p','',description));
     grid.append(card);

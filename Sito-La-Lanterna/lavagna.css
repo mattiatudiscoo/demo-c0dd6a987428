@@ -278,3 +278,9 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 .hero-logo .mur img{width:min(78vw,520px)!important;height:auto!important;flex:none!important;object-fit:contain!important;content:url(assets/logo.webp);align-self:center!important}
 .hero-logo .mur::after{content:"Paninoteca & Drink · Sivigliano";font:700 15px/1 var(--titolo);letter-spacing:.18em;text-transform:uppercase;color:var(--secondario)}
 .hero-logo .mur-menu{position:static!important;transform:none!important;margin-top:6px}
+
+/* qa38 — etichetta «Novità 2027» sulle voci nuove e sul filtro */
+.piatto.novita{position:relative}
+.etichetta-novita{display:inline-block;order:-1;margin:0 0 6px;padding:3px 10px 2px;border-radius:999px;background:var(--oro);color:var(--fondo);font:900 12px/1.2 var(--titolo);letter-spacing:.12em;text-transform:uppercase}
+.piatto.novita{display:flex;flex-direction:column;align-items:stretch}.piatto.novita .etichetta-novita{align-self:flex-start}
+.categorie button[data-categoria="Novità 2027"]{border-color:var(--oro);color:var(--oro)}.categorie button[data-categoria="Novità 2027"][aria-pressed=true]{color:var(--fondo)}
