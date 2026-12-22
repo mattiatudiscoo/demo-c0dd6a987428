@@ -268,3 +268,7 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 /* qa34: apertura dal QR = menù in sola lettura (niente ordine, chiama, come arrivare) */
 .solo-menu .contatto,.solo-menu .accessi,.solo-menu #ordine-barra,.solo-menu #ordine,.solo-menu .quantita,.solo-menu .info-azioni{display:none!important}
 .solo-menu .torna-su{bottom:max(16px,env(safe-area-inset-bottom))}
+
+/* qa35 — scorciatoie Club sandwich e Piatti caldi tra le sezioni (richiesta del titolare) */
+.tipo.scorciatoia{font-size:22px}
+@media(max-width:850px){.tipi{grid-template-columns:repeat(3,minmax(0,1fr))}.tipo,.tipo.scorciatoia{font-size:15px;letter-spacing:.01em;padding-inline:4px}}
