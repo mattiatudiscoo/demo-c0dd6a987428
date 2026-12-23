@@ -274,7 +274,7 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 @media(max-width:850px){.tipi{grid-template-columns:repeat(3,minmax(0,1fr))}.tipo,.tipo.scorciatoia{font-size:15px;letter-spacing:.01em;padding-inline:4px}}
 
 /* anteprima prima schermata con logo (?hero=logo) — proposta dopo il parere del titolare */
-.hero-logo .mur{height:calc(100svh - 104px)!important;min-height:440px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:28px;padding:0!important;position:relative;background:linear-gradient(#17181bb3,#17181be6 72%,#17181b),url(assets/locale-bancone.webp) 50% 45%/cover!important}
+.hero-logo .mur{height:calc(100svh - 104px)!important;min-height:440px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:28px;padding:0!important;position:relative;background:linear-gradient(#17181bb3,#17181be6 72%,#17181b),url(assets/locale-hero.webp) 50% 30%/cover!important}
 .hero-logo .mur img{width:min(78vw,520px)!important;height:auto!important;flex:none!important;object-fit:contain!important;content:url(assets/logo.webp);align-self:center!important}
 .hero-logo .mur::after{content:"Paninoteca & Drink · Sivigliano";font:700 15px/1 var(--titolo);letter-spacing:.18em;text-transform:uppercase;color:var(--secondario)}
 .hero-logo .mur-menu{position:static!important;transform:none!important;margin-top:6px}
