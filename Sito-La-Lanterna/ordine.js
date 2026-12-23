@@ -5,7 +5,7 @@
  const catalogo=new Map(MENU.map(row=>[row[0]+'::'+row[1],row]));
  const righe=new Map(), dialog=$('#ordine'), barra=$('#ordine-barra');
  const campi={nome:$('#ordine-nome'),ritiro:$('#ordine-ritiro'),altro:$('#ordine-altro')};
- const limiti={nome:80,ritiro:80,altro:500};let focusPrima=null;
+ const limiti={nome:80,ritiro:80,altro:500};let focusPrima=null,persone=1;
  const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(n/100).replace(/[\u00a0\u202f]/g,' ');
  const testo=(s,max)=>typeof s==='string'?s.slice(0,max):'';
  const pulisci=s=>s.replace(/[\r\n\t]+/g,' ').trim();
@@ -15,7 +15,7 @@
  function stato(msg){$('#ordine-stato').textContent=msg;}
  function salva(){
   try{
-   const data={v:1,items:[...righe].map(([id,r])=>({id,qty:r.qty,note:r.note})),...Object.fromEntries(Object.entries(campi).map(([k,e])=>[k,e.value]))};
+   const data={v:1,persone,items:[...righe].map(([id,r])=>({id,qty:r.qty,note:r.note})),...Object.fromEntries(Object.entries(campi).map(([k,e])=>[k,e.value]))};
    localStorage.setItem(key,JSON.stringify(data));
   }catch{$('#ordine-salvataggio').textContent='Il browser non permette il salvataggio: tieni aperta questa pagina per conservare la selezione.';}
  }
@@ -28,6 +28,7 @@
     righe.set(r.id,{qty:r.qty,note:testo(r.note,200)});
    }
    for(const [k,e] of Object.entries(campi))e.value=testo(data[k],limiti[k]);
+   if(Number.isInteger(data.persone)&&data.persone>=1&&data.persone<=20)persone=data.persone;
   }catch{$('#ordine-salvataggio').textContent='La selezione salvata non è disponibile. Puoi comporre un nuovo ordine qui.';}
  }
  function conto(){let n=0,cents=0,da=false;for(const [id,r] of righe){n+=r.qty;cents+=r.qty*prezzo(id);da||=intervallo(id);}return {n,cents,da};}
@@ -38,6 +39,7 @@
    if(pulisci(r.note))lines.push(`  (${pulisci(r.note)})`);
   }
   lines.push('',`Totale: ${c.da?'da ':''}${euro(c.cents)}`);
+  if(persone>1)lines.push(`Conto diviso in ${persone}: circa ${euro(Math.ceil(c.cents/persone))} a testa`);
   for(const [k,label] of [['nome','Nome'],['ritiro','Ritiro'],['altro','Altro']]){
    const s=pulisci(campi[k].value);if(s)lines.push(`${label}: ${s}`);
   }
@@ -47,6 +49,8 @@
   const c=conto();barra.hidden=!c.n;document.body.classList.toggle('ha-ordine',c.n>0);
   $('#ordine-conteggio').textContent=`${c.n} ${c.n===1?'voce':'voci'} · ${c.da?'da ':''}${euro(c.cents)}`;
   $('#ordine-totale').textContent=`Totale: ${c.da?'da ':''}${euro(c.cents)}`;
+  $('#ordine-persone').textContent=String(persone);$('#ordine-persone-meno').disabled=persone<=1;$('#ordine-persone-piu').disabled=persone>=20;
+  $('#ordine-testa').textContent=persone>1&&c.n?`≈ ${euro(Math.ceil(c.cents/persone))} a testa`:'';
   const link=$('#ordine-whatsapp');link.setAttribute('aria-disabled',String(!c.n));link.tabIndex=c.n?0:-1;
   if(c.n)link.href='https://wa.me/393299120807?text='+encodeURIComponent(messaggio());else link.removeAttribute('href');
   $('#ordine-svuota').disabled=!c.n&&!Object.values(campi).some(e=>e.value);
@@ -91,6 +95,7 @@
   if(b)b.focus({preventScroll:true});else if(dialog.open)$('#ordine-chiudi').focus({preventScroll:true});
   if(b&&!dialog.open){const r=b.getBoundingClientRect();if(r.bottom>barra.getBoundingClientRect().top-10||r.top<document.querySelector('header').getBoundingClientRect().bottom)b.scrollIntoView({block:'center',behavior:'instant'});}
  }
+ for(const [id,passo] of [['#ordine-persone-meno',-1],['#ordine-persone-piu',1]])$(id).addEventListener('click',()=>{persone=Math.min(20,Math.max(1,persone+passo));salva();riepilogo();});
  document.addEventListener('lanterna:menu',aggiornaControlli);
  document.addEventListener('click',e=>{const b=e.target.closest('[data-ordine-azione]');if(b)cambia(b.dataset.id,b.dataset.ordineAzione);});
  $('#ordine-voci').addEventListener('input',e=>{const id=e.target.dataset.nota;if(!righe.has(id))return;righe.get(id).note=testo(e.target.value,200);salva();riepilogo();});
@@ -100,6 +105,6 @@
  dialog.addEventListener('close',()=>{document.body.classList.remove('ordine-aperto');(focusPrima?.isConnected&&!focusPrima.hidden?focusPrima:document.querySelector('.tipo.attivo')).focus({preventScroll:true});});
  dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
  $('#ordine-whatsapp').addEventListener('click',e=>{if(!righe.size)e.preventDefault();});
- $('#ordine-svuota').addEventListener('click',()=>{righe.clear();Object.values(campi).forEach(e=>e.value='');try{localStorage.removeItem(key);}catch{}aggiornaControlli();disegnaOrdine();stato('Ordine svuotato.');$('#ordine-chiudi').focus();});
+ $('#ordine-svuota').addEventListener('click',()=>{righe.clear();persone=1;Object.values(campi).forEach(e=>e.value='');try{localStorage.removeItem(key);}catch{}aggiornaControlli();disegnaOrdine();stato('Ordine svuotato.');$('#ordine-chiudi').focus();});
  carica();aggiornaControlli();riepilogo();
 })();
