@@ -287,3 +287,29 @@ html:not(.menu-pronto) #risultati,html:not(.menu-pronto) #cambia{display:none}
 /* qa39 — «Novità 2027» in giallo acceso, come l'oro del logo ma più vivo */
 .etichetta-novita{background:#ffc21a;color:#1a1300;box-shadow:0 0 0 2px #ffc21a40,0 4px 14px #ffc21a55}
 .categorie button[data-categoria="Novità 2027"]{border-color:#ffc21a;color:#ffc21a}.categorie button[data-categoria="Novità 2027"][aria-pressed=true]{background:#ffc21a;border-color:#ffc21a;color:#1a1300}
+
+/* qa41 — «Aiutami a scegliere» e conto diviso */
+.quiz-apri{white-space:normal}
+#quiz{width:min(560px,calc(100vw - 28px));max-height:calc(100svh - 28px);padding:20px;border:2px solid var(--oro);border-radius:18px;background:var(--fondo);color:var(--testo);overflow:auto}
+#quiz::backdrop{background:#000000b3}
+.quiz-testa{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.quiz-testa h2{margin:0;font:900 28px/1 var(--titolo);text-transform:uppercase}
+.quiz-chiudi,.quiz-ricomincia{background:none;border:1px solid var(--linea);border-radius:999px;color:var(--testo);padding:8px 14px;font:inherit;cursor:pointer}
+.quiz-passo{margin:0;color:var(--secondario);font-size:13px}
+.quiz-domanda{margin:6px 0 14px;font:700 22px/1.2 var(--titolo)}
+.quiz-opzioni{display:grid;gap:10px}.quiz-opzioni .btn-gesso{min-height:48px;justify-content:center}
+.quiz-risultati{display:grid;gap:12px;margin-bottom:14px}
+.quiz-card{border:1px dashed var(--linea);border-radius:14px;padding:12px 14px}.quiz-card p{margin:6px 0 10px;color:var(--secondario);font-size:14px;line-height:1.45}
+.quiz-card-testa{display:flex;justify-content:space-between;gap:10px}.quiz-card-testa h3{margin:0;font:900 22px/1.1 var(--titolo)}
+.ordine-dividi{display:flex;align-items:center;gap:10px;margin:8px 0 14px;flex-wrap:wrap}
+.ordine-dividi button{width:40px;height:40px;border-radius:50%;border:1px solid var(--linea);background:none;color:var(--testo);font-size:20px;cursor:pointer}.ordine-dividi button:disabled{opacity:.35}
+.ordine-dividi output{min-width:1.5em;text-align:center;font:900 22px var(--titolo)}
+#ordine-testa{font-weight:700;color:var(--oro)}
+.solo-menu .quiz-apri{display:inline-flex}
+.quiz-chiudi{white-space:nowrap;flex:none;height:fit-content}
+/* qa43 — quiz migliorato */
+.quiz-barra{height:4px;border-radius:4px;background:var(--linea);margin:0 0 10px;overflow:hidden}.quiz-barra span{display:block;height:100%;background:var(--oro);transition:width .25s}
+.quiz-nota{margin:-6px 0 12px;color:var(--secondario);font-size:13px}
+.quiz-azioni{display:flex;gap:10px;flex-wrap:wrap}
+.quiz-opzioni+.quiz-ricomincia{margin-top:12px}
+@media(prefers-reduced-motion:reduce){.quiz-barra span{transition:none}}
