@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pizza Percoto · al taglio, tonda e kebab · Via Aquileia 45</title>
 <meta name="description" content="Pizza al taglio, pizza tonda e kebab a Percoto, in Via Aquileia 45. Prepara l'ordine dal telefono e chiama per ritiro o consegna a domicilio.">
-<meta name="theme-color" content="#acd34b"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Pizza Percoto"><meta property="og:title" content="Pizza Percoto · al taglio, tonda e kebab · Via Aquileia 45"><meta property="og:description" content="Pizza al taglio, pizza tonda e kebab a Percoto, in Via Aquileia 45. Prepara l'ordine dal telefono e chiama per ritiro o consegna a domicilio."><meta property="og:image" content="https://mattiatudiscoo.github.io/demo-c0dd6a987428/Sito-Pizza-Percoto/anteprima.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pizza Percoto"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="icona.png"><link rel="apple-touch-icon" href="icona.png">
+<meta name="theme-color" content="#e03a22"><meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="Pizza Percoto"><meta property="og:title" content="Pizza Percoto · al taglio, tonda e kebab · Via Aquileia 45"><meta property="og:description" content="Pizza al taglio, pizza tonda e kebab a Percoto, in Via Aquileia 45. Prepara l'ordine dal telefono e chiama per ritiro o consegna a domicilio."><meta property="og:image" content="https://mattiatudiscoo.github.io/demo-c0dd6a987428/Sito-Pizza-Percoto/anteprima.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Pizza Percoto"><meta name="twitter:card" content="summary_large_image"><link rel="icon" type="image/png" href="icona.png"><link rel="apple-touch-icon" href="icona.png">
 <link rel="preload" href="../caratteri/barlow-condensed-800.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="preload" href="../caratteri/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/json" id="locale">{"nome":"Pizza Percoto","chiave":"percoto-maps-20261018","telefono":"+390432686917","orari":{"2":[["11:30","14:00"],["17:30","22:00"]],"3":[["11:30","14:00"],["17:30","22:00"]],"4":[["11:30","14:00"],["17:30","22:00"]],"5":[["11:30","14:00"],["17:30","22:30"]],"6":[["11:30","14:00"],["17:30","22:30"]],"0":[["17:30","22:00"]]}}</script>
@@ -17,8 +17,8 @@
 @font-face{font-family:"Barlow";src:url(../caratteri/barlow-600.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Barlow";src:url(../caratteri/barlow-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{
- --verde:#acd34b;--verde-2:#cce58b;--bosco:#0b3d22;--bosco-2:#062a16;--crema:#f4faee;--carta:#fafcf6;
- --inchiostro:#0c1f14;--tenue:#4f6657;--linea:rgba(12,31,20,.12);--acciaio:#d9d4ce;--ok:#21a25b;
+ --verde:#e03a22;--verde-2:#f0a090;--bosco:#1c1715;--bosco-2:#0f0b0a;--crema:#f7f0e6;--carta:#fcf8f2;
+ --inchiostro:#2b1d19;--tenue:#6b5a52;--linea:rgba(43,29,25,.12);--acciaio:#d9d4ce;--ok:#21a25b;
  --r:18px;--ombra:0 18px 40px -18px rgba(6,42,22,.45);--molla:cubic-bezier(.2,.9,.25,1.15);--dolce:cubic-bezier(.2,.8,.2,1);
  color-scheme:light;
 }
@@ -41,7 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .marchio{font-weight:850;letter-spacing:-.04em;font-size:20px;text-decoration:none;line-height:1;text-transform:uppercase}
 .marchio span{color:var(--bosco)}
 .testata:not(.scorre) .marchio span{color:var(--crema)}
-.stato{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(12,31,20,.06);white-space:nowrap}
+.stato{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(43,29,25,.06);white-space:nowrap}
 .stato i{width:8px;height:8px;border-radius:50%;background:#b8a79c;flex:none}
 .stato.aperto i{background:var(--ok);box-shadow:0 0 0 0 rgba(33,162,91,.5);animation:pulsa 2.2s infinite}
 @keyframes pulsa{70%{box-shadow:0 0 0 9px rgba(33,162,91,0)}100%{box-shadow:0 0 0 0 rgba(33,162,91,0)}}
@@ -91,7 +91,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes arriva{from{transform:translateY(40px) rotate(-60deg) scale(.8);opacity:0}}
 .tonda .disegno{width:100%;height:100%;display:block}
 .tagli{position:absolute;inset:0;width:100%;height:100%}
-.tagli line{stroke:#5c190f;stroke-width:.7;stroke-linecap:round;stroke-dasharray:100px;stroke-dashoffset:calc((100 - clamp(0, (var(--p) - .03 - var(--n) * .045) * 520, 100)) * 1px);opacity:.95;filter:drop-shadow(0 0 1px rgba(12,31,20,.5))}
+.tagli line{stroke:#5c190f;stroke-width:.7;stroke-linecap:round;stroke-dasharray:100px;stroke-dashoffset:calc((100 - clamp(0, (var(--p) - .03 - var(--n) * .045) * 520, 100)) * 1px);opacity:.95;filter:drop-shadow(0 0 1px rgba(43,29,25,.5))}
 .rotella{position:absolute;right:4%;top:6%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--acciaio) 0 30%,#9aa0a4 31% 34%,var(--acciaio) 35% 100%);box-shadow:inset 0 0 0 3px #b8bdc1,0 8px 18px -6px rgba(0,0,0,.4);transform:rotate(calc(var(--p) * -900deg));opacity:clamp(0,(var(--p) - .01) * 10,1)}
 .rotella::after{content:"";position:absolute;left:46%;top:46%;width:90%;height:12%;background:var(--bosco);border-radius:6px;transform-origin:0 50%;transform:rotate(calc(var(--p) * 900deg + 35deg))}
 @media (min-width:900px){.giradisco{margin:-40px -60px -80px auto;width:min(560px,56vh)}}
@@ -121,9 +121,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .testa-sez{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
 .testa-sez h2{margin:0;font-size:clamp(40px,7vw,72px);line-height:.92;letter-spacing:-.05em;font-weight:850;text-transform:uppercase}
 .testa-sez p{margin:0;color:var(--tenue);max-width:36ch}
-.esempio{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;background:#e2f3e5;color:var(--bosco);padding:8px 12px;border-radius:10px;margin-bottom:18px}
-.comandi{position:sticky;top:56px;z-index:20;background:var(--carta);padding:10px 0 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-shadow:0 12px 14px -14px rgba(12,31,20,.25)}
-.schede{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;background:rgba(12,31,20,.06);border-radius:99px;width:max-content;max-width:100%}
+.esempio{display:inline-flex;gap:8px;align-items:center;font-size:12.5px;font-weight:600;background:#fbe3dd;color:var(--bosco);padding:8px 12px;border-radius:10px;margin-bottom:18px}
+.comandi{position:sticky;top:56px;z-index:20;background:var(--carta);padding:10px 0 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;box-shadow:0 12px 14px -14px rgba(43,29,25,.25)}
+.schede{position:relative;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:4px;background:rgba(43,29,25,.06);border-radius:99px;width:max-content;max-width:100%}
 .schede::-webkit-scrollbar{display:none}
 .schede a{position:relative;z-index:1;text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 16px;border-radius:99px;white-space:nowrap;transition:color .3s}
 .schede a[aria-current=true]{color:var(--crema);background:var(--inchiostro)}
@@ -171,7 +171,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .orari li.oggi span:first-child::after{content:" · oggi";font-weight:600}
 .scheda.foto{padding:0;min-height:260px;position:relative}
 .scheda.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scheda.foto span{position:absolute;left:14px;bottom:14px;background:rgba(12,31,20,.75);color:var(--crema);font-size:12px;padding:6px 10px;border-radius:8px;backdrop-filter:blur(6px)}
+.scheda.foto span{position:absolute;left:14px;bottom:14px;background:rgba(43,29,25,.75);color:var(--crema);font-size:12px;padding:6px 10px;border-radius:8px;backdrop-filter:blur(6px)}
 .indirizzo{font-size:30px;line-height:1.05;letter-spacing:-.04em;font-weight:850;margin:0 0 6px}
 .scheda .azioni{opacity:1;animation:none;margin-top:18px}
 .scheda.dove{display:flex;flex-direction:column;background:var(--verde);border-color:transparent}
@@ -203,7 +203,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* il vassoio dell'ordine */
 .vassoio{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:40;width:min(560px,100% - 20px)}
-.barra{display:flex;align-items:center;gap:6px;padding:6px;border-radius:22px;background:rgba(12,31,20,.97);color:var(--crema);box-shadow:0 20px 40px -16px rgba(12,31,20,.6)}
+.barra{display:flex;align-items:center;gap:6px;padding:6px;border-radius:22px;background:rgba(43,29,25,.97);color:var(--crema);box-shadow:0 20px 40px -16px rgba(43,29,25,.6)}
 .barra a,.barra button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:16px;border:0;background:none;color:inherit;text-decoration:none;font-weight:700;font-size:15px}
 .barra .chiama{background:var(--verde);color:var(--inchiostro)}
 .barra .riepilogo{display:none;justify-content:flex-start;padding:0 14px;text-align:left}
@@ -211,7 +211,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vassoio.pieno .rapido{display:none}.vassoio.pieno .riepilogo{display:flex;flex:2}
 .vassoio.urto .barra{animation:urto .45s var(--molla)}
 @keyframes urto{40%{transform:scale(1.04)}}
-.foglio{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:var(--carta);color:var(--inchiostro);border-radius:24px;padding:20px;box-shadow:0 30px 60px -20px rgba(12,31,20,.55);transform:translateY(16px) scale(.98);opacity:0;visibility:hidden;transition:transform .45s var(--molla),opacity .3s,visibility 0s .45s;max-height:min(70vh,560px);overflow:auto}
+.foglio{position:absolute;left:0;right:0;bottom:calc(100% + 10px);background:var(--carta);color:var(--inchiostro);border-radius:24px;padding:20px;box-shadow:0 30px 60px -20px rgba(43,29,25,.55);transform:translateY(16px) scale(.98);opacity:0;visibility:hidden;transition:transform .45s var(--molla),opacity .3s,visibility 0s .45s;max-height:min(70vh,560px);overflow:auto}
 .vassoio.aperto .foglio{transform:none;opacity:1;visibility:visible;transition:transform .45s var(--molla),opacity .3s}
 .foglio h3{margin:0 0 4px;font-size:22px;text-transform:uppercase;letter-spacing:-.03em;font-weight:850}
 .foglio .nota{margin:0 0 12px;color:var(--tenue);font-size:13.5px}
@@ -228,7 +228,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .foglio .piccoli{display:flex;gap:14px;justify-content:center;margin-top:10px}
 .foglio .piccoli button{background:none;border:0;font-size:13.5px;font-weight:600;color:var(--tenue);text-decoration:underline}
 
-.volo{position:fixed;z-index:60;width:34px;height:34px;pointer-events:none;background:var(--verde);clip-path:polygon(50% 100%,0 0,100% 0);border-top:6px solid #e9c48a;filter:drop-shadow(0 6px 8px rgba(12,31,20,.35))}
+.volo{position:fixed;z-index:60;width:34px;height:34px;pointer-events:none;background:var(--verde);clip-path:polygon(50% 100%,0 0,100% 0);border-top:6px solid #e9c48a;filter:drop-shadow(0 6px 8px rgba(43,29,25,.35))}
 .volo::after{content:"";position:absolute;left:30%;top:30%;width:22%;height:22%;border-radius:50%;background:#b8321c;box-shadow:8px 4px 0 #b8321c}
 footer{background:var(--inchiostro);color:rgba(244,250,238,.72);padding:40px 0 130px;font-size:13.5px}
 footer strong{color:var(--crema);font-size:22px;letter-spacing:-.04em;text-transform:uppercase;display:block;margin-bottom:8px}
@@ -259,7 +259,7 @@ footer strong{color:var(--crema);font-size:22px;letter-spacing:-.04em;text-trans
 .apertura::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:linear-gradient(90deg,var(--rosso) 0 33.4%,var(--arancio) 0 66.7%,var(--bosco) 0);z-index:2}
 .gruppo h3{border-bottom:3px solid var(--bosco);padding-bottom:6px;font-size:32px}
 .gruppo h3 small{font-family:"Barlow",sans-serif;letter-spacing:0;text-transform:none;font-weight:600;color:var(--tenue)}
-.vocePercoto{background-image:radial-gradient(circle,rgba(12,31,20,.35) 1.2px,transparent 1.5px);background-size:9px 4px;background-repeat:repeat-x;background-position:0 calc(100% - 1px);border-bottom:0;padding:15px 4px 17px}
+.vocePercoto{background-image:radial-gradient(circle,rgba(43,29,25,.35) 1.2px,transparent 1.5px);background-size:9px 4px;background-repeat:repeat-x;background-position:0 calc(100% - 1px);border-bottom:0;padding:15px 4px 17px}
 .vocePercoto h4{font-family:var(--insegna);font-size:24px;font-weight:700;letter-spacing:.01em;text-transform:uppercase;line-height:1}
 .misuraPercoto.piu{background:var(--bosco);color:var(--crema);border-radius:6px;font-family:var(--insegna);font-size:19px;font-weight:700}
 .misuraPercoto.piu small{font-family:"Barlow",sans-serif;color:var(--verde-2)}
@@ -271,9 +271,9 @@ footer strong{color:var(--crema);font-size:22px;letter-spacing:-.04em;text-trans
 
 /* Composizione su misura: insegna, piatto e listino. */
 .giro{width:min(1240px,100% - 48px)}
-.testata{background:var(--verde);border-bottom:1px solid #0b3d2225}
+.testata{background:var(--verde);border-bottom:1px solid #1c171525}
 .testata .giro{height:76px}.testata:not(.scorre) .marchio span{color:var(--bosco)}
-.marchio{font-size:28px}.stato{font-size:12px;background:transparent;border:1px solid #0b3d2230}
+.marchio{font-size:28px}.stato{font-size:12px;background:transparent;border:1px solid #1c171530}
 .apertura{margin-top:0;padding:58px 0 64px}
 .apertura .giro{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:28px}
 .apertura-testo{position:relative;z-index:2;display:grid;gap:24px}
@@ -284,11 +284,11 @@ footer strong{color:var(--crema);font-size:22px;letter-spacing:-.04em;text-trans
 .btn{border-radius:6px;min-height:50px;font-size:14px;padding-inline:22px}
 .apertura .btn.scuro{background:var(--bosco)}
 .apertura-grafica{position:relative;min-width:0;padding:52px 0 28px;isolation:isolate}
-.apertura-grafica::before{content:"";position:absolute;inset:4% 0 0;border:1px solid #0b3d2230;border-radius:50%;z-index:-1}
+.apertura-grafica::before{content:"";position:absolute;inset:4% 0 0;border:1px solid #1c171530;border-radius:50%;z-index:-1}
 .apertura-grafica::after{content:"Pizza Percoto";display:block;text-align:center;margin-top:28px;font:700 15px/1.4 var(--insegna);letter-spacing:.18em;text-transform:uppercase;color:var(--bosco)}
 .grafica-nota{display:block;text-align:center;font-size:12px;margin-bottom:20px;color:var(--bosco)}
 .giradisco{width:94%;max-width:490px;margin:0 auto;aspect-ratio:1}
-.tonda{box-shadow:0 18px 15px #0b3d2235;transform:rotate(calc(var(--p) * 24deg));animation:appari 1s .25s both}
+.tonda{box-shadow:0 18px 15px #1c171535;transform:rotate(calc(var(--p) * 24deg));animation:appari 1s .25s both}
 .rotella,.tagli,.banco-vetro,.banco-legno{display:none}
 .apertura::after{height:6px}.nastro{font-size:17px;padding:17px 0;background:var(--bosco)}
 .forno{padding:80px 0 28px}.forno h2{font-size:clamp(42px,6vw,76px);max-width:15ch}
@@ -299,14 +299,14 @@ footer strong{color:var(--crema);font-size:22px;letter-spacing:-.04em;text-trans
 .elenco b{font-size:clamp(32px,4vw,55px);line-height:1.05}.elenco b a{text-decoration:none}.elenco b a::after{content:"";position:absolute;inset:0}.elenco li{position:relative}
 .elenco small{font-weight:400;font-size:14px}.elenco img{aspect-ratio:1.6;box-shadow:none;border-radius:3px}
 .testa-sez h2{font-size:clamp(48px,7vw,88px)}.testa-sez p{font-size:15px;line-height:1.6}
-.comandi{gap:12px;padding-block:14px}.schede{border-radius:6px;background:#e9efdf}.schede a,.indicatore{border-radius:4px}.cerca{border-radius:6px;font-size:15px}
+.comandi{gap:12px;padding-block:14px}.schede{border-radius:6px;background:#f1e6d9}.schede a,.indicatore{border-radius:4px}.cerca{border-radius:6px;font-size:15px}
 .righe{border-top:0;column-gap:44px}.vocePercoto{padding:20px 0;background-image:none;border-bottom:1px solid var(--linea);grid-template-columns:minmax(0,1fr) auto}
 .vocePercoto h4{font-size:24px;letter-spacing:0;line-height:1.1}.vocePercoto p{font-size:13px;line-height:1.5;margin-top:5px;max-width:32ch}
-.misuraPercoto.piu{background:transparent;color:var(--bosco);border:1px solid #0b3d2235;font-size:21px;min-width:64px;min-height:58px;border-radius:4px}
+.misuraPercoto.piu{background:transparent;color:var(--bosco);border:1px solid #1c171535;font-size:21px;min-width:64px;min-height:58px;border-radius:4px}
 .misuraPercoto.piu small{color:var(--tenue);font-size:10px}.misuraPercoto.piu:hover,.scelto .misuraPercoto.piu{background:var(--bosco);color:var(--crema)}
 .misuraPercoto.piu:hover small,.scelto .misuraPercoto.piu small{color:var(--verde-2)}
 .scheda{padding:32px}.scheda h3{font-size:30px}.scheda.dove{background:var(--verde-2)}
-.barra{border-radius:10px;padding:5px;box-shadow:0 8px 32px #0b3d2225}.barra a,.barra button{border-radius:6px;font-size:14px}
+.barra{border-radius:10px;padding:5px;box-shadow:0 8px 32px #1c171525}.barra a,.barra button{border-radius:6px;font-size:14px}
 @media(max-width:899px){.apertura .giro{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.apertura{padding-top:40px}.titolone{font-size:clamp(84px,13vw,118px)}.giradisco{width:100%}.apertura-grafica{padding-top:35px}.grafica-nota{font-size:11px}.elenco li{grid-template-columns:24px minmax(0,1fr) 120px}}
 @media(max-width:600px){.giro{width:calc(100% - 40px)}.testata .giro{height:66px}.marchio{font-size:24px}.testata .stato{font-size:11px;padding:6px 8px}.apertura{padding:32px 0 34px}.apertura .giro{grid-template-columns:minmax(0,1fr);gap:20px}.apertura-testo{gap:20px}.titolone{font-size:clamp(84px,26vw,142px)}.apertura p.sotto{font-size:16px;max-width:34ch}.apertura .azioni{gap:8px}.apertura .btn{padding-inline:16px;font-size:13px}.apertura-grafica{width:min(100%,360px);margin:auto;padding-top:24px}.giradisco{width:86%}.apertura-grafica::after{margin-top:18px}.grafica-nota{margin-bottom:14px}.forno{padding-top:48px}.elenco li{grid-template-columns:18px minmax(0,1fr) 86px;gap:12px;padding-block:18px}.elenco b{font-size:31px}.elenco small{font-size:12px}.sezione{padding-block:52px}.vocePercoto{grid-template-columns:minmax(0,1fr);gap:12px}.misurePercoto{justify-content:flex-start}.gruppo h3{font-size:28px;gap:8px}.scheda{padding:24px}.foglio{padding:18px}.cerca input{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.tonda{transform:none;animation:none}.apertura-grafica *{will-change:auto}}
@@ -333,7 +333,7 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
 [data-natale="percoto"] .titolone{letter-spacing:-.015em;line-height:.91}
 [data-natale="percoto"] .grafica-nota{font:600 13px/1.4 "Barlow",system-ui,sans-serif;letter-spacing:0;text-transform:none}
 [data-natale="percoto"] .testa-sez h2{font-size:clamp(42px,6.2vw,72px);text-transform:none;letter-spacing:-.01em}
-[data-natale="percoto"] .gruppo h3{border-bottom:3px solid var(--bosco,#0b3d22);padding-bottom:12px;margin-bottom:4px}
+[data-natale="percoto"] .gruppo h3{border-bottom:3px solid var(--bosco,#1c1715);padding-bottom:12px;margin-bottom:4px}
 [data-natale="percoto"] .vocePercoto{padding-block:18px}
 [data-natale="percoto"] .vocePercoto h4{font-size:clamp(24px,2.4vw,30px);line-height:1.05;letter-spacing:0}
 [data-natale="percoto"] .vocePercoto p{font-size:14px;line-height:1.5;max-width:58ch}
@@ -361,7 +361,7 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
 [data-natale-fermo] .nastro [data-nastro-css]{animation-play-state:paused}
 @media(prefers-reduced-motion:reduce){[data-natale="percoto"] .nastro [data-nastro-css]{animation:none;transform:none}}
 </style>
-<link rel="stylesheet" href="../scena-scorrimento.css?v=premium26"><link rel="stylesheet" href="../premium-pizzerie.css?v=premium26"></head>
+<link rel="stylesheet" href="../scena-scorrimento.css?v=premium27"><link rel="stylesheet" href="../premium-pizzerie.css?v=premium27"></head>
 <body class="premium percoto" data-premium="percoto"><a class="salta" href="#menu">Vai al menu</a><header class="testata" data-testata>
  <div class="giro">
   <a class="marchio" href="#">Pizza <span>Percoto</span></a>
@@ -451,5 +451,5 @@ html{scroll-padding-top:210px}.marchio{white-space:nowrap}
 
 
 
-<script src="../ordine.js?v=15dic-safari9" defer></script><script src="../scena-scorrimento.js?v=premium26" defer></script><script src="../premium-pizzerie.js?v=premium26" defer></script></body>
+<script src="../ordine.js?v=15dic-safari9" defer></script><script src="../scena-scorrimento.js?v=premium27" defer></script><script src="../premium-pizzerie.js?v=premium27" defer></script></body>
 </html>

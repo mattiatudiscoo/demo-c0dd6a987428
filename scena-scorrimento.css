@@ -18,10 +18,10 @@
 .ss-barra i{display:block;height:100%;background:var(--ss-accento);transform:scaleX(0);transform-origin:left;will-change:transform}
 .ss-guida{position:absolute;left:max(5vw,24px);bottom:calc(7% + 14px);font:600 12px/1 var(--ss-fontcorpo);letter-spacing:.04em;color:var(--ss-accento)}
 .ss::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;z-index:3;background:repeating-linear-gradient(-45deg,#fff8e9 0 14px,var(--ss-striscia) 14px 28px)}
-.ss.percoto{--ss-fondo:#0b3d22;--ss-testo:#f4faee;--ss-titolo:#f4faee;--ss-accento:#acd34b;--ss-ombra:#ffffff08;--ss-linea:#f4faee26;--ss-btn:#acd34b;--ss-btntesto:#0c1f14;--ss-striscia:#c8232c;
+.ss.percoto{--ss-fondo:#0b3d22;--ss-testo:#f7f0e6;--ss-titolo:#f7f0e6;--ss-accento:#e03a22;--ss-ombra:#ffffff08;--ss-linea:#f7f0e626;--ss-btn:#e03a22;--ss-btntesto:#0c1f14;--ss-striscia:#c8232c;
  --ss-fonttitolo:800 1em/1 "Barlow Condensed",sans-serif;--ss-fontgrande:800 1em/1 "Barlow Condensed",sans-serif;--ss-fontcorpo:"Barlow",system-ui,sans-serif}
 .ss.percoto .ss-passo h2{text-transform:uppercase}
-.ss.percoto .ss-passo:nth-child(3) h2{color:#acd34b}
+.ss.percoto .ss-passo:nth-child(3) h2{color:#e03a22}
 .ss.lemeti{--ss-fondo:linear-gradient(135deg,#fbe3cf,#f6d2b6);--ss-testo:#2a2220;--ss-titolo:#2a2220;--ss-accento:#a8321f;--ss-ombra:#e0412a12;--ss-linea:#2a222022;--ss-btn:#c93a24;--ss-btntesto:#fffaf3;--ss-striscia:#b63823;
  --ss-fonttitolo:400 1em/1 "Young Serif",Georgia,serif;--ss-fontgrande:400 1em/1 "Young Serif",Georgia,serif;--ss-fontcorpo:"Karla",system-ui,sans-serif}
 .ss.lemeti .ss-passo h2{font-size:clamp(58px,8vw,110px)}
