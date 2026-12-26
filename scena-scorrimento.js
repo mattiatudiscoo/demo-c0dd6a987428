@@ -2,7 +2,7 @@
 (() => {
  'use strict';
  const sec=document.querySelector('.ss');if(!sec)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)'),steps=[...sec.querySelectorAll('.ss-passo')],bar=sec.querySelector('.ss-barra i');
+ const reduced=matchMedia(document.body.hasAttribute('data-premium')?'(prefers-reduced-motion: reduce), (max-height:650px)':'(prefers-reduced-motion: reduce)'),steps=[...sec.querySelectorAll('.ss-passo')],bar=sec.querySelector('.ss-barra i');
  let cfg;try{cfg=JSON.parse(sec.dataset.ss);}catch{return;}
  const items=[...sec.querySelectorAll('.ss-oggetto')].map(el=>({el,k:cfg.oggetti[el.dataset.o]||[]}));
  // Inserire data-foto soltanto dopo aver ricevuto foto autorizzate. Nessuna richiesta a URL vuoti.
