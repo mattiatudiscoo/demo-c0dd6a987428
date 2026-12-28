@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f4ede2">
+<title>Bistrot Bosio — Staranzano e Panzano · bozza di restyling</title>
+<meta name="description" content="Panificio, pasticceria, caffetteria e bistrot a Staranzano e Panzano (Monfalcone). Bozza di restyling non ufficiale.">
+<style>
+@font-face{font-family:"Fraunces";src:url(../caratteri/fraunces-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../caratteri/fraunces-600.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(../caratteri/fraunces-italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Karla";src:url(../caratteri/karla-400-700.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{
+  --crema:#f4ede2;--crema2:#ebe1d1;--inchiostro:#2b2622;--tenue:#7a6e63;
+  --azzurro:#8badc0;--azzurro-s:#5d8499;--terra:#a07c68;--terra-s:#7e5b49;--lavagna:#1b1917;--gesso:#efe9dd;
+  --bg:var(--crema);--fg:var(--inchiostro);--fg2:var(--tenue);--linea:#2b262622;--acc:var(--terra-s)
+}
+body[data-tema="sera"]{--bg:var(--lavagna);--fg:var(--gesso);--fg2:#b9b0a2;--linea:#efe9dd26;--acc:var(--azzurro)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 "Karla",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .9s ease,color .9s ease}
+img{max-width:100%;display:block}
+a{color:inherit}
+.serif{font-family:"Fraunces",Georgia,serif;font-weight:400;letter-spacing:-.015em}
+.wrap{width:min(1180px,100% - 48px);margin-inline:auto}
+.occhiello{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);font-weight:700;margin:0 0 18px;transition:color .9s}
+
+/* testata */
+.testata{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;transition:background .4s,backdrop-filter .4s,color .4s}
+.testata.pieno{background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.testata .marchio{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px/1 "Fraunces",serif;letter-spacing:.02em}
+.testata .marchio img{width:44px;height:44px;object-fit:contain;mix-blend-mode:multiply;border-radius:50%}
+body[data-tema="sera"] .testata .marchio img{mix-blend-mode:normal;background:#f4ede2;padding:3px}
+.testata nav{display:flex;gap:26px;align-items:center;font-size:14px}
+.testata nav a{text-decoration:none;opacity:.82;transition:opacity .2s}
+.testata nav a:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;background:var(--terra-s);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.02em;border:1px solid transparent;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:var(--terra)}
+.btn.vuoto{background:transparent;color:var(--fg);border-color:var(--linea)}
+.btn.vuoto:hover{background:var(--fg);color:var(--bg)}
+.testata .btn{padding:10px 18px}
+
+/* apertura */
+.apertura{position:relative;min-height:100svh;display:grid;align-items:end;color:#fff;overflow:hidden;background:#31404a}
+.apertura img.sfondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 2.4s cubic-bezier(.2,.7,.2,1)}
+.apertura.pronto img.sfondo{transform:scale(1)}
+.apertura::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1f2a3166 0%,#1f2a3100 38%,#1b1917cc 100%)}
+.apertura .wrap{position:relative;z-index:2;padding:0 0 clamp(48px,9vh,96px)}
+.apertura h1{font-size:clamp(46px,8.6vw,124px);line-height:.96;margin:0 0 22px;max-width:11ch}
+.apertura h1 em{font-style:italic;color:#cfe0ea}
+.apertura p{max-width:46ch;font-size:clamp(17px,2vw,21px);margin:0 0 30px;color:#f1ece3}
+.apertura .azioni{display:flex;gap:12px;flex-wrap:wrap}
+.apertura .btn.vuoto{color:#fff;border-color:#ffffff66}
+.apertura .btn.vuoto:hover{background:#fff;color:#1b1917}
+.scorri{position:absolute;right:28px;bottom:34px;z-index:2;font-size:11px;letter-spacing:.24em;text-transform:uppercase;writing-mode:vertical-rl;color:#ffffffb0}
+.scorri::after{content:"";display:block;width:1px;height:54px;margin:12px auto 0;background:#ffffff80;animation:filo 2s ease-in-out infinite;transform-origin:top}
+@keyframes filo{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* giornata */
+.giornata{padding:clamp(80px,12vw,160px) 0 40px}
+.giornata h2,.sezione h2,.sera h2{font-size:clamp(34px,5.4vw,72px);line-height:1.02;margin:0 0 20px;max-width:16ch}
+.giornata .intro{max-width:54ch;color:var(--fg2);font-size:19px}
+.ore{margin-top:70px;border-top:1px solid var(--linea)}
+.ora{display:grid;grid-template-columns:150px 1fr 1.2fr;gap:28px;padding:34px 0;border-bottom:1px solid var(--linea);align-items:baseline}
+.ora .quando{font:italic 400 28px/1.1 "Fraunces",serif;color:var(--acc);transition:color .9s}
+.ora h3{font:400 clamp(26px,3vw,38px)/1.08 "Fraunces",serif;margin:0}
+.ora p{margin:0;color:var(--fg2)}
+
+/* menu */
+.sezione{padding:clamp(70px,10vw,130px) 0}
+.sezione.carta{background:var(--crema2);transition:background .9s}
+body[data-tema="sera"] .sezione.carta{background:transparent}
+.testa-sez{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.testa-sez p{margin:0;max-width:42ch;color:var(--fg2)}
+.schede{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+.schede button{font:700 13px/1 "Karla",sans-serif;letter-spacing:.04em;padding:12px 18px;border-radius:999px;background:transparent;border:1px solid var(--linea);color:var(--fg);cursor:pointer;transition:all .25s}
+.schede button[aria-selected=true]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.schede button:hover{border-color:var(--fg)}
+.pannello{display:none;columns:2 380px;column-gap:56px}
+.pannello.attivo{display:block;animation:entra .5s ease}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gruppo{break-inside:avoid;margin:0 0 34px}
+.gruppo h4{font:600 12px/1 "Karla",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--linea);transition:color .9s}
+.voce{display:flex;justify-content:space-between;gap:18px;padding:9px 0;align-items:baseline}
+.voce span:first-child{font-size:17px}
+.voce small{display:block;color:var(--fg2);font-size:13.5px;line-height:1.4;margin-top:2px}
+.voce .p{font:600 17px "Fraunces",serif;white-space:nowrap;color:var(--fg)}
+.nota{font-size:13px;color:var(--fg2);margin-top:24px}
+
+/* sera */
+.sera{position:relative;padding:clamp(80px,11vw,150px) 0}
+.sera-griglia{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.cornice{position:relative;overflow:hidden;border-radius:4px}
+.cornice img{width:100%;height:100%;object-fit:cover}
+.cornice.alta{aspect-ratio:3/4}
+.cornice.larga{aspect-ratio:3/2}
+.cornice figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;color:#fff;letter-spacing:.06em;text-shadow:0 1px 6px #0009}
+.sera h2{max-width:13ch}
+.esperienze{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:34px}
+.esp{border:1px solid var(--linea);border-radius:4px;padding:26px 24px;text-decoration:none;display:block;transition:transform .35s,border-color .35s,background .35s}
+.esp:hover{transform:translateY(-4px);border-color:var(--acc)}
+.esp h3{font:400 28px/1.05 "Fraunces",serif;margin:0 0 8px}
+.esp p{margin:0 0 14px;color:var(--fg2);font-size:15px}
+.esp .vai{font-size:13px;font-weight:700;color:var(--acc);letter-spacing:.06em}
+.lista-gin{margin:26px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.lista-gin li{font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--linea);color:var(--fg2)}
+
+/* torte */
+.torte-griglia{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px);align-items:center}
+.torte-griglia .cornice{max-width:430px}
+.fatti{display:flex;gap:34px;flex-wrap:wrap;margin:26px 0 30px;padding:0;list-style:none}
+.fatti li{font-size:15px;color:var(--fg2)}
+.fatti b{display:block;font:400 22px "Fraunces",serif;color:var(--fg)}
+
+/* sedi */
+.sedi{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.sede{padding:44px 40px 44px 0}
+.sede+.sede{padding:44px 0 44px 40px;border-left:1px solid var(--linea)}
+.sede h3{font:400 clamp(28px,3.4vw,44px)/1.05 "Fraunces",serif;margin:0 0 14px}
+.sede address{font-style:normal;color:var(--fg2);margin-bottom:20px}
+.sede a.mappa{font-size:14px;font-weight:700;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor}
+
+/* piè */
+.pie{padding:70px 0 130px}
+.pie-riga{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;align-items:flex-start}
+.pie .grande{font:italic 400 clamp(34px,5vw,64px)/1.02 "Fraunces",serif;max-width:14ch;margin:0}
+.pie ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.pie ul a{text-decoration:none;border-bottom:1px solid transparent}
+.pie ul a:hover{border-bottom-color:currentColor}
+.avviso{margin-top:60px;padding-top:22px;border-top:1px solid var(--linea);font-size:12.5px;color:var(--fg2);max-width:80ch}
+
+/* barra mobile */
+.barra{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;display:none;grid-template-columns:1fr 1fr 1fr;border-radius:999px;background:var(--lavagna);border:1px solid #ffffff22;overflow:hidden;box-shadow:0 10px 30px #0004}
+.barra a{padding:14px 6px;text-align:center;font-size:13px;font-weight:700;color:#efe9dd;text-decoration:none}
+.barra a.cta{background:var(--terra-s);color:#fff}
+
+/* movimento */
+[data-rivela]{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+[data-rivela].visto{opacity:1;transform:none}
+.cornice img{transform:scale(1.07);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.cornice.visto img,.visto .cornice img{transform:scale(1)}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  [data-rivela]{opacity:1;transform:none}
+  .apertura img.sfondo,.cornice img{transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .wrap{width:calc(100% - 36px)}
+  .testata{padding:10px 16px}
+  .testata nav a:not(.btn){display:none}
+  .scorri{display:none}
+  .ora{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .pannello{columns:1}
+  .sera-griglia,.torte-griglia,.sedi{grid-template-columns:1fr}
+  .sede,.sede+.sede{padding:34px 0;border-left:0}
+  .sede+.sede{border-top:1px solid var(--linea)}
+  .esperienze{grid-template-columns:1fr}
+  .barra{display:grid}
+  .pie{padding-bottom:140px}
+  .cornice.alta{aspect-ratio:4/5}
+}
+</style>
+</head>
+<body data-tema="giorno">
+
+<header class="testata" id="testata">
+  <a class="marchio" href="#top" aria-label="Bistrot Bosio, torna in cima"><img src="logo.png" alt=""><span>Bistrot Bosio</span></a>
+  <nav aria-label="Principale">
+    <a href="#giornata">La giornata</a>
+    <a href="#menu">Menu</a>
+    <a href="#sera">Gin &amp; Vino</a>
+    <a href="#torte">Torte</a>
+    <a href="#sedi">Dove siamo</a>
+    <a class="btn" href="tel:0481481502">Prenota un tavolo</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="apertura" id="apertura">
+  <img class="sfondo" src="vetro.jpg" alt="Il marchio Bosio con la spiga inciso sulla vetrina del locale" fetchpriority="high">
+  <div class="wrap">
+    <h1 class="serif">Dal primo caffè <em>all’ultimo bicchiere.</em></h1>
+    <p>Panificio e pasticceria al mattino, bistrot a pranzo, aperitivo con drink e vini scelti la sera. A Staranzano e a Panzano.</p>
+    <div class="azioni">
+      <a class="btn" href="#menu">Guarda il menu</a>
+      <a class="btn vuoto" href="tel:0481481502">Prenota · 0481 481502</a>
+    </div>
+  </div>
+  <span class="scorri">Scorri</span>
+</section>
+
+<section class="giornata wrap" id="giornata">
+  <p class="occhiello" data-rivela>Una casa, quattro momenti</p>
+  <h2 class="serif" data-rivela>Si entra per un caffè e si resta.</h2>
+  <p class="intro" data-rivela>Il Bosio cambia faccia con la luce: lo stesso bancone serve la colazione e, qualche ora dopo, il primo spritz.</p>
+  <div class="ore">
+    <article class="ora" data-rivela>
+      <span class="quando">Mattina</span>
+      <h3>Panificio, pasticceria, caffetteria</h3>
+      <p>Brioche e krapfen con marmellata, nutella, crema o pistacchio, croissant, cappuccino anche d’orzo o ginseng. La colazione di tutti i giorni, fatta bene.</p>
+    </article>
+    <article class="ora" data-rivela>
+      <span class="quando">Pranzo</span>
+      <h3>Il bistrot, senza fretta di finire</h3>
+      <p>Una pausa veloce con pasticceria artigianale salata e dolce, quando il tempo è poco ma la voglia di mangiare bene c’è.</p>
+    </article>
+    <article class="ora" data-rivela>
+      <span class="quando">Pomeriggio</span>
+      <h3>Pasticceria artigianale</h3>
+      <p>Mignon, macaron, monoporzioni e fette di torta: dal laboratorio di Staranzano al tavolo.</p>
+    </article>
+    <article class="ora" data-rivela>
+      <span class="quando">Sera</span>
+      <h3>Aperitivo, drink e vini selezionati</h3>
+      <p>Spritz, americani e cocktail alla lavagna, la Gin Experience e la Wine Experience per una serata fuori dal solito.</p>
+    </article>
+  </div>
+</section>
+
+<section class="sezione carta" id="menu" data-tema-sez="giorno">
+  <div class="wrap">
+    <div class="testa-sez">
+      <div>
+        <p class="occhiello" data-rivela>Il menu</p>
+        <h2 class="serif" data-rivela>Tutto quello che serviamo, in ordine.</h2>
+      </div>
+      <p data-rivela>Voci e prezzi sono quelli del menu attuale del locale. Qui sono scelti i principali; l’elenco completo resta sul sito del Bosio.</p>
+    </div>
+
+    <div class="schede" role="tablist" aria-label="Sezioni del menu" data-rivela>
+      <button role="tab" aria-selected="true" aria-controls="p-caffe" id="t-caffe">Caffetteria</button>
+      <button role="tab" aria-selected="false" aria-controls="p-pasticceria" id="t-pasticceria">Pasticceria</button>
+      <button role="tab" aria-selected="false" aria-controls="p-aperitivi" id="t-aperitivi">Aperitivi</button>
+      <button role="tab" aria-selected="false" aria-controls="p-cocktail" id="t-cocktail">Cocktail</button>
+      <button role="tab" aria-selected="false" aria-controls="p-bibite" id="t-bibite">Bibite e birre</button>
+    </div>
+
+    <div class="pannello attivo" id="p-caffe" role="tabpanel" aria-labelledby="t-caffe">
+      <div class="gruppo"><h4>Caffè</h4>
+        <div class="voce"><span>Espresso</span><span class="p">1,40 €</span></div>
+        <div class="voce"><span>Macchiato, gocciato</span><span class="p">1,40 €</span></div>
+        <div class="voce"><span>Cappuccino</span><span class="p">1,80 €</span></div>
+        <div class="voce"><span>Macchiatone</span><span class="p">1,80 €</span></div>
+        <div class="voce"><span>Americano</span><span class="p">1,50 €</span></div>
+        <div class="voce"><span>Caffè corretto</span><span class="p">2,30 €</span></div>
+        <div class="voce"><span>Shakerato</span><span class="p">3,80 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Decaffeinato, ginseng, orzo</h4>
+        <div class="voce"><span>Espresso decaffeinato</span><span class="p">1,50 €</span></div>
+        <div class="voce"><span>Cappuccino decaffeinato</span><span class="p">1,90 €</span></div>
+        <div class="voce"><span>Ginseng</span><span class="p">1,70 €</span></div>
+        <div class="voce"><span>Cappuccino ginseng</span><span class="p">2,20 €</span></div>
+        <div class="voce"><span>Orzo</span><span class="p">1,50 €</span></div>
+        <div class="voce"><span>Cappuccino d’orzo</span><span class="p">1,90 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Latte</h4>
+        <div class="voce"><span>Latte grande, freddo o caldo</span><span class="p">1,60 €</span></div>
+        <div class="voce"><span>Latte macchiato</span><span class="p">2,30 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Speciali</h4>
+        <div class="voce"><span>Marocchino</span><span class="p">2,30 €</span></div>
+        <div class="voce"><span>Crema caffè fredda, piccola / grande</span><span class="p">3,50 / 4,50 €</span></div>
+        <div class="voce"><span>Irish coffee</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Tè, infusi, camomilla</span><span class="p">3,00 €</span></div>
+        <div class="voce"><span>Cioccolata calda</span><span class="p">4,00 €</span></div>
+      </div>
+    </div>
+
+    <div class="pannello" id="p-pasticceria" role="tabpanel" aria-labelledby="t-pasticceria" hidden>
+      <div class="gruppo"><h4>Brioche</h4>
+        <div class="voce"><span>Marmellata, nutella, crema pasticcera</span><span class="p">1,60 €</span></div>
+        <div class="voce"><span>Pistacchio</span><span class="p">2,20 €</span></div>
+        <div class="voce"><span>Croissant francese</span><span class="p">1,30 €</span></div>
+        <div class="voce"><span>Integrale</span><span class="p">1,50 €</span></div>
+        <div class="voce"><span>Croissant speciale</span><span class="p">3,50 €</span></div>
+        <div class="voce"><span>Pain au chocolat</span><span class="p">3,50 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Krapfen</h4>
+        <div class="voce"><span>Marmellata, nutella, crema pasticcera</span><span class="p">1,60 €</span></div>
+        <div class="voce"><span>Pistacchio</span><span class="p">2,20 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Pasticceria</h4>
+        <div class="voce"><span>Mignon</span><span class="p">1,50 €</span></div>
+        <div class="voce"><span>Macaron</span><span class="p">1,50 €</span></div>
+        <div class="voce"><span>Assortita</span><span class="p">3,00 €</span></div>
+        <div class="voce"><span>Monoporzione</span><span class="p">4,50 €</span></div>
+        <div class="voce"><span>Fetta di torta</span><span class="p">3,50 €</span></div>
+      </div>
+    </div>
+
+    <div class="pannello" id="p-aperitivi" role="tabpanel" aria-labelledby="t-aperitivi" hidden>
+      <div class="gruppo"><h4>Aperitivi</h4>
+        <div class="voce"><span>Spritz Aperol<small>aperol, prosecco, soda</small></span><span class="p">4,50 €</span></div>
+        <div class="voce"><span>Spritz Campari<small>campari, prosecco, soda</small></span><span class="p">4,50 €</span></div>
+        <div class="voce"><span>Spritz Hugo<small>St Germain, prosecco, soda</small></span><span class="p">5,00 €</span></div>
+        <div class="voce"><span>Spritz alla veneziana<small>select, prosecco, soda</small></span><span class="p">5,00 €</span></div>
+        <div class="voce"><span>Hugo Black<small>St Germain, prosecco, sciroppo di lampone, soda</small></span><span class="p">5,50 €</span></div>
+        <div class="voce"><span>Spritz bianco o rosso<small>vino, soda</small></span><span class="p">2,50 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Americani e Negroni</h4>
+        <div class="voce"><span>Americano<small>bitter Campari, vermouth Carpano, soda</small></span><span class="p">7,00 €</span></div>
+        <div class="voce"><span>Milano Torino</span><span class="p">7,00 €</span></div>
+        <div class="voce"><span>Negroni</span><span class="p">8,00 €</span></div>
+        <div class="voce"><span>Negroni sbagliato</span><span class="p">8,00 €</span></div>
+      </div>
+    </div>
+
+    <div class="pannello" id="p-cocktail" role="tabpanel" aria-labelledby="t-cocktail" hidden>
+      <div class="gruppo"><h4>Mojito e pestati</h4>
+        <div class="voce"><span>Mojito<small>rum Abuelo añejo, lime, zucchero di canna, menta, soda</small></span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Mojito frutti rossi</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Mojito pesca e zenzero</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Caipirinha</span><span class="p">10,00 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Sour</h4>
+        <div class="voce"><span>Amaretto sour</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Pisco sour</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Earl Grey sour<small>gin, liquore all’Earl Grey, limone</small></span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>Aperol sour</span><span class="p">8,00 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Mule</h4>
+        <div class="voce"><span>Moscow mule</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>London mule<small>Hendrick’s, lime, ginger beer</small></span><span class="p">10,00 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Classici della casa</h4>
+        <div class="voce"><span>Boulevardier</span><span class="p">9,00 €</span></div>
+        <div class="voce"><span>Daiquiri</span><span class="p">10,00 €</span></div>
+        <div class="voce"><span>French 75</span><span class="p">13,00 €</span></div>
+        <div class="voce"><span>Old fashioned</span><span class="p">10,00 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Analcolici</h4>
+        <div class="voce"><span>Mojito virgin</span><span class="p">7,00 €</span></div>
+        <div class="voce"><span>No-gintonic<small>Nordes 00, acqua tonica</small></span><span class="p">7,00 €</span></div>
+        <div class="voce"><span>Cocktail alla frutta di stagione</span><span class="p">7,00 €</span></div>
+      </div>
+    </div>
+
+    <div class="pannello" id="p-bibite" role="tabpanel" aria-labelledby="t-bibite" hidden>
+      <div class="gruppo"><h4>Spremute</h4>
+        <div class="voce"><span>Arancia</span><span class="p">4,00 €</span></div>
+        <div class="voce"><span>Mix agrumi</span><span class="p">4,50 €</span></div>
+        <div class="voce"><span>Pompelmo</span><span class="p">5,00 €</span></div>
+        <div class="voce"><span>Melograno</span><span class="p">6,00 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Bibite e acque</h4>
+        <div class="voce"><span>Acqua naturale o frizzante 0,3 l</span><span class="p">2,00 €</span></div>
+        <div class="voce"><span>Coca Cola, Fanta, Sprite</span><span class="p">3,50 €</span></div>
+        <div class="voce"><span>Chinotto</span><span class="p">3,00 €</span></div>
+        <div class="voce"><span>Succhi di frutta</span><span class="p">3,50 €</span></div>
+      </div>
+      <div class="gruppo"><h4>Birre alla spina</h4>
+        <div class="voce"><span>Scherdel, piccola / grande</span><span class="p">3,50 / 6,00 €</span></div>
+        <div class="voce"><span>Guinness, piccola / grande</span><span class="p">4,00 / 7,00 €</span></div>
+        <div class="voce"><span>Goose IPA, piccola / grande</span><span class="p">4,00 / 6,00 €</span></div>
+      </div>
+    </div>
+    <p class="nota">Prezzi presi dal menu online del locale: da confermare con il Bosio prima di pubblicare.</p>
+  </div>
+</section>
+
+<section class="sera" id="sera" data-tema-sez="sera">
+  <div class="wrap">
+    <div class="sera-griglia">
+      <figure class="cornice alta" data-rivela style="margin:0">
+        <img src="lavagna.jpg" alt="La lavagna dei cocktail del Bosio, scritta a gesso con bicchieri disegnati" loading="lazy">
+        <figcaption>La lavagna dei cocktail</figcaption>
+      </figure>
+      <div>
+        <p class="occhiello" data-rivela>Dopo le sei</p>
+        <h2 class="serif" data-rivela>La sera ha la sua lavagna.</h2>
+        <p data-rivela style="color:var(--fg2);max-width:46ch">Drink fatti al banco, gin da tutta Italia e dal mondo, calici di Collio e vini selezionati. Due percorsi pensati per chi vuole assaggiare e farsi consigliare.</p>
+        <div class="esperienze">
+          <a class="esp" href="https://www.bistrotbosio.it/gin-experience/" data-rivela>
+            <h3>Gin Experience</h3>
+            <p>Etichette italiane, inglesi, scozzesi, spagnole e francesi. Si parte da 10 €.</p>
+            <span class="vai">Guarda la carta →</span>
+          </a>
+          <a class="esp" href="https://www.bistrotbosio.it/wine-experience/" data-rivela>
+            <h3>Wine Experience</h3>
+            <p>Friulano, Malvasia, Ribolla e altri bianchi e rossi del Collio e oltre. Calici da 5 €.</p>
+            <span class="vai">Guarda la carta →</span>
+          </a>
+        </div>
+        <ul class="lista-gin" aria-label="Alcuni gin in carta" data-rivela>
+          <li>Ginterior</li><li>Hendrick’s</li><li>Bombay Sapphire</li><li>Gin Mare</li><li>Malfy</li><li>Roby Marton</li><li>Portofino</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="torte" data-tema-sez="giorno">
+  <div class="wrap torte-griglia">
+    <figure class="cornice alta" data-rivela style="margin:0">
+      <img src="gin.jpg" alt="Fiori di protea in una latta di caffè, accanto al quadro Best place to drink gin" loading="lazy">
+      <figcaption>Un angolo del locale</figcaption>
+    </figure>
+    <div>
+      <p class="occhiello" data-rivela>Su misura</p>
+      <h2 class="serif" data-rivela>Per i giorni che contano.</h2>
+      <p data-rivela style="color:var(--fg2);max-width:48ch">Torte artigianali personalizzate per battesimi, compleanni e feste, e a Natale i panettoni aziendali sfornati a Staranzano con lievito madre e ingredienti selezionati.</p>
+      <ul class="fatti" data-rivela>
+        <li><b>Torte</b>su ordinazione</li>
+        <li><b>Panettoni</b>per aziende</li>
+        <li><b>Lievito madre</b>fatto a mano</li>
+      </ul>
+      <a class="btn" href="tel:0481481502" data-rivela>Chiedi un preventivo</a>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="sedi" data-tema-sez="giorno" style="padding-top:20px">
+  <div class="wrap">
+    <p class="occhiello" data-rivela>Dove siamo</p>
+    <div class="sedi" data-rivela>
+      <div class="sede">
+        <h3>Staranzano</h3>
+        <address>Via Trieste 153<br>34079 Staranzano (GO)</address>
+        <a class="mappa" href="https://www.google.com/maps/search/?api=1&query=Bistrot+Bosio+Via+Trieste+153+Staranzano">Indicazioni</a>
+      </div>
+      <div class="sede">
+        <h3>Panzano · Monfalcone</h3>
+        <address>Via Callisto Cosulich 127<br>34074 Monfalcone (GO)</address>
+        <a class="mappa" href="https://www.google.com/maps/search/?api=1&query=Bistrot+Bosio+Via+Callisto+Cosulich+127+Monfalcone">Indicazioni</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="pie" data-tema-sez="giorno">
+  <div class="wrap">
+    <div class="pie-riga">
+      <p class="grande">Ci vediamo al banco.</p>
+      <ul>
+        <li><a href="tel:0481481502">0481 481502</a></li>
+        <li><a href="https://www.instagram.com/bistrotbosio">Instagram</a></li>
+        <li><a href="https://www.facebook.com/panificiobistrotbosio">Facebook</a></li>
+        <li><a href="https://www.bistrotbosio.it/lavora-con-noi/">Lavora con noi</a></li>
+      </ul>
+    </div>
+    <p class="avviso">Bozza di restyling non ufficiale, preparata come proposta. Testi, menu, prezzi e foto provengono dal sito pubblico bistrotbosio.it; orari di apertura, foto del locale e dettagli vanno confermati con i titolari prima di qualunque uso.</p>
+  </div>
+</footer>
+
+<nav class="barra" aria-label="Azioni rapide">
+  <a href="#menu">Menu</a>
+  <a href="#sedi">Indicazioni</a>
+  <a class="cta" href="tel:0481481502">Chiama</a>
+</nav>
+
+<script>
+(function(){
+  var ap=document.getElementById('apertura');
+  requestAnimationFrame(function(){ap.classList.add('pronto')});
+  var th=document.getElementById('testata');
+  function tt(){th.classList.toggle('pieno',scrollY>40)}
+  tt();addEventListener('scroll',tt,{passive:true});
+
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visto');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('[data-rivela]').forEach(function(el){io.observe(el)});
+
+  var secs=[].slice.call(document.querySelectorAll('[data-tema-sez]'));
+  var tema=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){document.body.dataset.tema=e.target.dataset.temaSez;document.querySelector('meta[name=theme-color]').content=e.target.dataset.temaSez==='sera'?'#1b1917':'#f4ede2'}})
+  },{rootMargin:'-45% 0px -45% 0px'});
+  secs.forEach(function(s){tema.observe(s)});
+
+  var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+  function apri(t){
+    tabs.forEach(function(b){
+      var on=b===t;b.setAttribute('aria-selected',on);
+      var p=document.getElementById(b.getAttribute('aria-controls'));
+      p.hidden=!on;p.classList.toggle('attivo',on);
+    });
+  }
+  tabs.forEach(function(b,i){
+    b.addEventListener('click',function(){apri(b)});
+    b.addEventListener('keydown',function(e){
+      var n=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:null;
+      if(n===null)return;e.preventDefault();var t=tabs[(n+tabs.length)%tabs.length];t.focus();apri(t);
+    });
+  });
+})();
+</script>
+</body>
+</html>
